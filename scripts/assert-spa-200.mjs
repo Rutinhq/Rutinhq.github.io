@@ -835,10 +835,10 @@ if (fs.existsSync('dist/_headers')) {
   const scriptSrc = scriptSrcMatch[1].trim()
   const connectSrc = connectSrcMatch[1].trim()
   const expectedScript =
-    "'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com/beacon.min.js https://static.cloudflareinsights.com/beacon.min.js/"
+    "'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://static.cloudflareinsights.com/beacon.min.js https://static.cloudflareinsights.com/beacon.min.js/"
   if (scriptSrc !== expectedScript) {
     console.error(
-      `dist/_headers script-src must be exactly ${expectedScript} (Turnstile + unversioned beacon.min.js + CSP3 /beacon.min.js/ prefix for /v…; no host wildcard). Got: ${scriptSrc}`,
+      `dist/_headers script-src must be exactly ${expectedScript} (Turnstile + GA4 gtag loader + unversioned beacon.min.js + CSP3 /beacon.min.js/ prefix for /v…; no host wildcard). Got: ${scriptSrc}`,
     )
     process.exit(1)
   }
@@ -853,7 +853,8 @@ if (fs.existsSync('dist/_headers')) {
     )
     process.exit(1)
   }
-  const expectedConnect = "'self' https://challenges.cloudflare.com"
+  const expectedConnect =
+    "'self' https://challenges.cloudflare.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com"
   if (connectSrc !== expectedConnect) {
     console.error(
       `dist/_headers connect-src must stay ${expectedConnect} (automatic Web Analytics POSTs to same-origin /cdn-cgi/rum; do not add cloudflareinsights.com). Got: ${connectSrc}`,
@@ -868,7 +869,11 @@ if (fs.existsSync('dist/_headers')) {
     console.error("dist/_headers script-src must not include 'unsafe-inline'.")
     process.exit(1)
   }
-  if (/\*/.test(scriptSrc) || /\*/.test(connectSrc)) {
+  // GA4 needs exactly two wildcard connect-src hosts (regional collectors).
+  const connectNoGa4Wildcards = connectSrc
+    .replace('https://*.google-analytics.com', '')
+    .replace('https://*.analytics.google.com', '')
+  if (/\*/.test(scriptSrc) || /\*/.test(connectNoGa4Wildcards)) {
     console.error('dist/_headers script-src/connect-src must not use wildcards.')
     process.exit(1)
   }
