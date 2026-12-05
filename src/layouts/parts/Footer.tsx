@@ -47,6 +47,19 @@ export function Footer() {
           <Link to={localized('/agents')} className="hover:text-foreground">
             {t('common.agents')}
           </Link>
+          <button
+            type="button"
+            onClick={() =>
+              (
+                window as unknown as {
+                  rutinhqConsent?: { open: () => void }
+                }
+              ).rutinhqConsent?.open()
+            }
+            className="hover:text-foreground"
+          >
+            {t('footer.cookiePrefs')}
+          </button>
           <a
             href={CALENDLY_URL}
             target="_blank"

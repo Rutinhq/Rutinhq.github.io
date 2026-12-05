@@ -59,9 +59,9 @@
       crossorigin
       fetchpriority="high"
     />
-    <!-- GA4 (G-J87NPL88VJ): config lives in /ga4.js so CSP needs no inline-script hash. -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J87NPL88VJ"></script>
-    <script src="/ga4.js"></script>
+    <!-- Consent Mode v2 + cookie banner (vanilla, first-party). GA4 (G-J87NPL88VJ) is NOT
+         loaded until the visitor accepts; see /consent.js. -->
+    <script src="/consent.js" defer></script>
     <!--ssr-head-->
   </head>
   <body>
