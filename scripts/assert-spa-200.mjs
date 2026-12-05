@@ -99,6 +99,11 @@ const HTML_CACHE_REQUEST_PATHS = [
   '/agents/auth',
   '/es/agents',
   '/es/agents/auth',
+  '/privacidad',
+  '/privacidad/',
+  '/cookies',
+  '/es/privacidad',
+  '/es/cookies',
   '/prerender/gtm-os',
 ]
 
@@ -535,6 +540,14 @@ if (!/\/agents\.md\s+\/agents\.md\s+200/.test(redirects)) {
 for (const pair of [
   ['/agents', '/prerender/agents'],
   ['/agents/auth', '/prerender/agents-auth'],
+  ['/privacidad', '/prerender/privacidad'],
+  ['/privacidad/', '/prerender/privacidad'],
+  ['/cookies', '/prerender/cookies'],
+  ['/cookies/', '/prerender/cookies'],
+  ['/es/privacidad', '/prerender/es-privacidad'],
+  ['/es/privacidad/', '/prerender/es-privacidad'],
+  ['/es/cookies', '/prerender/es-cookies'],
+  ['/es/cookies/', '/prerender/es-cookies'],
   ['/es/agents', '/prerender/es-agents'],
   ['/es/agents/auth', '/prerender/es-agents-auth'],
 ]) {
@@ -605,6 +618,10 @@ const expectedLocs = [
   'https://www.rutinhq.com/es/blog/auditoria-panel-shopify-antes-de-anuncios',
   'https://www.rutinhq.com/blog/agentic-marketing-paper-first-before-ads',
   'https://www.rutinhq.com/es/blog/marketing-agentico-en-papel-antes-de-anuncios',
+  'https://www.rutinhq.com/privacidad',
+  'https://www.rutinhq.com/cookies',
+  'https://www.rutinhq.com/es/privacidad',
+  'https://www.rutinhq.com/es/cookies',
 ]
 const xhtmlCount = (sitemapBody.match(/xhtml:link rel="alternate"/g) || [])
   .length
@@ -619,7 +636,7 @@ if (
   expectedLocs.some((url) => !locs.includes(url))
 ) {
   console.error(
-    `${sitemap} must list exactly the 20 indexable www URLs (hub + 3 SKUs + agents/auth + blog EN/ES, including STORE OS ES and NEXUS OS articles).`,
+    `${sitemap} must list exactly the 24 indexable www URLs (hub + 3 SKUs + agents/auth + blog EN/ES + /privacidad + /cookies).`,
   )
   process.exit(1)
 }
@@ -2180,6 +2197,33 @@ const bodyRoutes = [
     file: 'dist/prerender/es-agents-auth.html',
     needles: ['Qué es público y qué pide acceso.'],
   },
+  {
+    file: 'dist/prerender/privacidad.html',
+    needles: [
+      'Aviso de privacidad integral de rutinhq.com',
+      '[FALTA: domicilio del responsable, lo exige la LFPDPPP; CORTEX lo plantea a Capo]',
+      'strategy@rutinhq.com',
+    ],
+  },
+  {
+    file: 'dist/prerender/cookies.html',
+    needles: [
+      'Política de cookies de rutinhq.com',
+      'rutinhq_consent_v1',
+      '[FALTA: domicilio del responsable, lo exige la LFPDPPP; CORTEX lo plantea a Capo]',
+    ],
+  },
+  {
+    file: 'dist/prerender/es-privacidad.html',
+    needles: [
+      'Aviso de privacidad integral de rutinhq.com',
+      '[FALTA: domicilio del responsable, lo exige la LFPDPPP; CORTEX lo plantea a Capo]',
+    ],
+  },
+  {
+    file: 'dist/prerender/es-cookies.html',
+    needles: ['Política de cookies de rutinhq.com', 'rutinhq_consent_v1'],
+  },
 ]
 
 for (const route of bodyRoutes) {
@@ -2329,6 +2373,10 @@ const twitterShells = [
   'dist/prerender/agents-auth.html',
   'dist/prerender/es-agents.html',
   'dist/prerender/es-agents-auth.html',
+  'dist/prerender/privacidad.html',
+  'dist/prerender/cookies.html',
+  'dist/prerender/es-privacidad.html',
+  'dist/prerender/es-cookies.html',
 ]
 const ogSvg = 'airo-assets/images/logo/horizontal.svg'
 for (const file of twitterShells) {
@@ -2839,6 +2887,10 @@ const ogShells = [
     file: 'dist/prerender/es-agents-auth.html',
     image: 'https://www.rutinhq.com/og/og-hub.png',
   },
+  { file: 'dist/prerender/privacidad.html', image: 'https://www.rutinhq.com/og/og-hub.png' },
+  { file: 'dist/prerender/cookies.html', image: 'https://www.rutinhq.com/og/og-hub.png' },
+  { file: 'dist/prerender/es-privacidad.html', image: 'https://www.rutinhq.com/og/og-hub.png' },
+  { file: 'dist/prerender/es-cookies.html', image: 'https://www.rutinhq.com/og/og-hub.png' },
 ]
 for (const shell of ogShells) {
   const html = fs.readFileSync(shell.file, 'utf8')

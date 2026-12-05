@@ -92,6 +92,22 @@ const shells = [
     h1: 'Qué es público y qué pide acceso.',
   },
   {
+    file: 'dist/prerender/privacidad.html',
+    h1: 'Aviso de privacidad integral de rutinhq.com',
+  },
+  {
+    file: 'dist/prerender/cookies.html',
+    h1: 'Política de cookies de rutinhq.com',
+  },
+  {
+    file: 'dist/prerender/es-privacidad.html',
+    h1: 'Aviso de privacidad integral de rutinhq.com',
+  },
+  {
+    file: 'dist/prerender/es-cookies.html',
+    h1: 'Política de cookies de rutinhq.com',
+  },
+  {
     file: 'dist/404.html',
     h1: 'Page not found',
   },

@@ -39,6 +39,7 @@
       body:
         'Usamos cookies analíticas de Google Analytics para saber cuántas personas visitan este sitio y qué páginas les sirven. Solo se activan si usted las acepta; si las acepta, sus datos de uso se envían a Google LLC (Estados Unidos). Si las rechaza, no se carga Google Analytics y el sitio funciona igual.',
       privacy: 'Aviso de privacidad',
+      cookies: 'Política de cookies',
       accept: 'Aceptar cookies analíticas',
       reject: 'Rechazar cookies analíticas',
       stateOn: 'Su decisión actual: aceptadas.',
@@ -53,6 +54,7 @@
       body:
         'We use Google Analytics cookies to understand how many people visit this site and which pages help them. They only turn on if you accept; if you accept, your usage data is sent to Google LLC (United States). If you reject them, Google Analytics does not load and the site works the same.',
       privacy: 'Privacy notice',
+      cookies: 'Cookie policy',
       accept: 'Accept analytics cookies',
       reject: 'Reject analytics cookies',
       stateOn: 'Your current choice: accepted.',
@@ -224,8 +226,14 @@
     var link = document.createElement('a')
     link.href = '/privacidad'
     link.textContent = t.privacy
+    var sep = document.createTextNode(' · ')
+    var cookies = document.createElement('a')
+    cookies.href = '/cookies'
+    cookies.textContent = t.cookies
     var linkP = document.createElement('p')
     linkP.appendChild(link)
+    linkP.appendChild(sep)
+    linkP.appendChild(cookies)
 
     card.appendChild(title)
     card.appendChild(body)

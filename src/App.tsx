@@ -29,6 +29,7 @@ export const BlogMarketingAgenticoPapelPage = lazyPage(
 )
 export const AgentsPage = lazyPage(() => import('@/pages/agents'))
 export const AgentsAuthPage = lazyPage(() => import('@/pages/agents-auth'))
+export const LegalPage = lazyPage(() => import('@/pages/legal'))
 export const NotFoundPage = lazyPage(() => import('@/pages/not-found'))
 
 const pages = [
@@ -46,6 +47,7 @@ const pages = [
   BlogMarketingAgenticoPapelPage,
   AgentsPage,
   AgentsAuthPage,
+  LegalPage,
   NotFoundPage,
 ]
 
@@ -72,6 +74,10 @@ const pageByPath: Record<string, (typeof pages)[number]> = {
   '/es/agents': AgentsPage,
   '/agents/auth': AgentsAuthPage,
   '/es/agents/auth': AgentsAuthPage,
+  '/privacidad': LegalPage,
+  '/es/privacidad': LegalPage,
+  '/cookies': LegalPage,
+  '/es/cookies': LegalPage,
 }
 
 export async function resolveAllPages() {
@@ -126,6 +132,10 @@ export default function App() {
         <Route path="/es/agents" element={<AgentsPage />} />
         <Route path="/agents/auth" element={<AgentsAuthPage />} />
         <Route path="/es/agents/auth" element={<AgentsAuthPage />} />
+        <Route path="/privacidad" element={<LegalPage />} />
+        <Route path="/es/privacidad" element={<LegalPage />} />
+        <Route path="/cookies" element={<LegalPage />} />
+        <Route path="/es/cookies" element={<LegalPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

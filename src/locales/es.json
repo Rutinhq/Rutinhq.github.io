@@ -302,6 +302,8 @@
     "location": "Tijuana, Baja California, México",
     "linkedin": "LinkedIn",
     "cookiePrefs": "Preferencias de cookies",
+    "privacy": "Aviso de privacidad",
+    "cookiePolicy": "Política de cookies",
     "onePager": "Ficha de una página"
   },
   "notFound": {
@@ -322,6 +324,10 @@
     "agentsDescription": "Rutas y archivos públicos de descubrimiento: catálogo, llms.txt, sitemap y páginas de acceso.",
     "agentsAuthTitle": "RutinHQ — auth para agentes",
     "agentsAuthDescription": "Qué es público y qué va detrás de Cloudflare Access. Sin secretos. Contacto strategy@rutinhq.com.",
+    "privacyTitle": "RutinHQ — Aviso de privacidad integral de rutinhq.com",
+    "privacyDescription": "Aviso de privacidad integral de www.rutinhq.com. Responsable: Rafael Mejía, dueño y operador de RutinHQ. Correo para derechos ARCO: strategy@rutinhq.com.",
+    "cookiesTitle": "RutinHQ — Política de cookies de rutinhq.com",
+    "cookiesDescription": "Política de cookies de www.rutinhq.com. Las cookies analíticas de Google Analytics 4 solo se activan si usted las acepta.",
     "notFoundTitle": "RutinHQ — 404"
   },
   "guide": {

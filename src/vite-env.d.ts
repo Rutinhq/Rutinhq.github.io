@@ -31,3 +31,8 @@ interface TurnstileApi {
 interface Window {
   turnstile?: TurnstileApi
 }
+
+declare module "*.md?raw" {
+  const content: string
+  export default content
+}

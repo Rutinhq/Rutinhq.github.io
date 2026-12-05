@@ -303,6 +303,8 @@
     "location": "Tijuana, Baja California, México",
     "linkedin": "LinkedIn",
     "cookiePrefs": "Cookie preferences",
+    "privacy": "Privacy notice",
+    "cookiePolicy": "Cookie policy",
     "onePager": "One-pager"
   },
   "notFound": {
@@ -323,6 +325,10 @@
     "agentsDescription": "Public endpoints and discovery files for agents: catalog, llms.txt, sitemap, and auth surfaces.",
     "agentsAuthTitle": "RutinHQ — agent auth surfaces",
     "agentsAuthDescription": "What is public vs Access-gated. No secrets. Contact strategy@rutinhq.com.",
+    "privacyTitle": "RutinHQ — Aviso de privacidad integral de rutinhq.com",
+    "privacyDescription": "Aviso de privacidad integral de www.rutinhq.com. Responsable: Rafael Mejía, dueño y operador de RutinHQ. Correo para derechos ARCO: strategy@rutinhq.com.",
+    "cookiesTitle": "RutinHQ — Política de cookies de rutinhq.com",
+    "cookiesDescription": "Política de cookies de www.rutinhq.com. Las cookies analíticas de Google Analytics 4 solo se activan si usted las acepta.",
     "notFoundTitle": "RutinHQ — 404"
   },
   "guide": {

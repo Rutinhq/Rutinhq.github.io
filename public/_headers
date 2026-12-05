@@ -97,6 +97,18 @@
 /agents/*
   Cache-Control: public, max-age=0, must-revalidate
 
+/privacidad
+  Cache-Control: public, max-age=0, must-revalidate
+
+/privacidad/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/cookies
+  Cache-Control: public, max-age=0, must-revalidate
+
+/cookies/
+  Cache-Control: public, max-age=0, must-revalidate
+
 /es
   Cache-Control: public, max-age=0, must-revalidate
 
