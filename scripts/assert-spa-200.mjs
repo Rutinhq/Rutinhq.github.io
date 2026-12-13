@@ -2201,7 +2201,6 @@ const bodyRoutes = [
     file: 'dist/prerender/privacidad.html',
     needles: [
       'Aviso de privacidad integral de rutinhq.com',
-      '[FALTA: domicilio del responsable, lo exige la LFPDPPP; CORTEX lo plantea a Capo]',
       'strategy@rutinhq.com',
     ],
   },
@@ -2210,14 +2209,12 @@ const bodyRoutes = [
     needles: [
       'Política de cookies de rutinhq.com',
       'rutinhq_consent_v1',
-      '[FALTA: domicilio del responsable, lo exige la LFPDPPP; CORTEX lo plantea a Capo]',
     ],
   },
   {
     file: 'dist/prerender/es-privacidad.html',
     needles: [
       'Aviso de privacidad integral de rutinhq.com',
-      '[FALTA: domicilio del responsable, lo exige la LFPDPPP; CORTEX lo plantea a Capo]',
     ],
   },
   {

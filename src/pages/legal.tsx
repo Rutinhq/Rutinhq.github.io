@@ -9,11 +9,10 @@ import avisoSource from '@/content/aviso-privacidad.md?raw'
 import cookiesSource from '@/content/politica-cookies.md?raw'
 
 /**
- * Publishable text extracted verbatim from Writing v1.5
- * (/workspace/rutinhq/privacidad-cookies-2026-12-03/writing-v1.5/,
- * SHA.txt 360335bd…, AVISO a0cfbf4d…, POLITICA 8f719bac…).
+ * Publishable text extracted verbatim from Writing v1.6
+ * (/workspace/rutinhq/privacidad-cookies-2026-12-03/writing-v1.6/, sin domicilio
+ * por decisión de Capo, 7 dic 2026; marcas internas de borrador retiradas, 12 dic 2026).
  * Draft scaffolding and internal notes are not published.
- * The only [FALTA] (domicilio del responsable) is left as written.
  */
 export default function LegalPage() {
   const { t } = useTranslation()
