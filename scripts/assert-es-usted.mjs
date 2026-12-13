@@ -78,6 +78,8 @@ const bannedTu = [
 function maskCopy(html) {
   return html
     .replaceAll(LOCKED_ADS, 'ESTRATEGIA_SOCIAL_ADS')
+    // Legal notices (Writing v1.5, verbatim) mention "Google Ads" by name.
+    .replaceAll('Google Ads', 'GOOGLE_ADS')
     .replace(/https?:\/\/[^\s"'<>]+/gi, ' ')
     .replace(/\b(?:href|src|to|class|id)=["'][^"']*["']/gi, ' ')
     .replace(/\/(?:es\/)?blog\/[a-z0-9-]+/gi, ' ')

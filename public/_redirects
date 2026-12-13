@@ -70,5 +70,13 @@
 /es/agents/ /prerender/es-agents 200
 /es/agents/auth /prerender/es-agents-auth 200
 /es/agents/auth/ /prerender/es-agents-auth 200
+/privacidad /prerender/privacidad 200
+/privacidad/ /prerender/privacidad 200
+/cookies /prerender/cookies 200
+/cookies/ /prerender/cookies 200
+/es/privacidad /prerender/es-privacidad 200
+/es/privacidad/ /prerender/es-privacidad 200
+/es/cookies /prerender/es-cookies 200
+/es/cookies/ /prerender/es-cookies 200
 # No SPA catch-all. Unknown paths must hit dist/404.html (HTTP 404).
 # Every sitemap / client route above already has an exact 200 rewrite.

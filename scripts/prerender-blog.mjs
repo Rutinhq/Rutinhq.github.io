@@ -1029,6 +1029,42 @@ const MARKETING_ROUTES = [
   }),
 ]
 
+
+const LEGAL_ROUTES = [
+  skuRoute({
+    path: '/privacidad',
+    file: 'prerender/privacidad.html',
+    title: enLocale.seo.privacyTitle,
+    description: enLocale.seo.privacyDescription,
+    locale: 'en',
+    image: OG_IMAGE.hub,
+  }),
+  skuRoute({
+    path: '/cookies',
+    file: 'prerender/cookies.html',
+    title: enLocale.seo.cookiesTitle,
+    description: enLocale.seo.cookiesDescription,
+    locale: 'en',
+    image: OG_IMAGE.hub,
+  }),
+  skuRoute({
+    path: '/es/privacidad',
+    file: 'prerender/es-privacidad.html',
+    title: esLocale.seo.privacyTitle,
+    description: esLocale.seo.privacyDescription,
+    locale: 'es',
+    image: OG_IMAGE.hub,
+  }),
+  skuRoute({
+    path: '/es/cookies',
+    file: 'prerender/es-cookies.html',
+    title: esLocale.seo.cookiesTitle,
+    description: esLocale.seo.cookiesDescription,
+    locale: 'es',
+    image: OG_IMAGE.hub,
+  }),
+]
+
 const AGENT_ROUTES = [
   skuRoute({
     path: '/agents',
@@ -1064,7 +1100,7 @@ const AGENT_ROUTES = [
   }),
 ]
 
-ROUTES.push(...MARKETING_ROUTES, ...AGENT_ROUTES)
+ROUTES.push(...MARKETING_ROUTES, ...AGENT_ROUTES, ...LEGAL_ROUTES)
 
 const HUB_JSON_LD = {
   '@context': 'https://schema.org',

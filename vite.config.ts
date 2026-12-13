@@ -323,6 +323,10 @@ export default defineConfig(({ command }) => ({
               name: 'page-agents-auth',
               test: /src[\\/]pages[\\/]agents-auth\.tsx$/,
             },
+            {
+              name: 'page-legal',
+              test: /src[\\/]pages[\\/]legal\.tsx$/,
+            },
           ],
         },
       },
