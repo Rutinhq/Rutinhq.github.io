@@ -15,7 +15,7 @@ export function Footer() {
   const { localized } = usePageLocale()
 
   return (
-    <footer className="relative z-10 border-t border-border bg-background py-10">
+    <footer className="relative z-10 border-t border-border bg-background pt-10 pb-[calc(6rem+env(safe-area-inset-bottom))] md:py-10">
       <div className="container mx-auto flex flex-col gap-4 px-6 font-mono text-[12px] tracking-[0.04em] text-muted-foreground md:flex-row md:items-center md:justify-between md:px-10">
         <p>
           RutinHQ · {t('footer.location')} ·{' '}

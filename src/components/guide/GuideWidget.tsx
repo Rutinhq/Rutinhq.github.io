@@ -245,7 +245,7 @@ export function GuideWidget() {
   }
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] flex justify-end p-4 pb-[4.5rem] md:p-6 md:pb-28">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] flex justify-end p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] md:p-6 md:pb-28">
       {open ? (
         <div
           ref={dialogRef}
@@ -430,7 +430,7 @@ export function GuideWidget() {
           ref={launcherRef}
           type="button"
           onClick={() => setOpen(true)}
-          className="pointer-events-auto inline-flex h-12 items-center gap-2 border border-border bg-background px-4 text-[11px] font-bold uppercase tracking-widest text-foreground hover:border-primary hover:text-primary"
+          className="pointer-events-auto inline-flex h-11 items-center gap-2 border border-border bg-background px-3 text-[11px] shadow-[0_0_0_1px_#111] md:h-12 md:px-4 font-bold uppercase tracking-widest text-foreground hover:border-primary hover:text-primary"
           aria-expanded={false}
           aria-haspopup="dialog"
         >
