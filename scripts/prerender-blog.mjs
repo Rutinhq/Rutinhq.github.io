@@ -1027,6 +1027,45 @@ const MARKETING_ROUTES = [
     image: OG_IMAGE.nexus,
     faq: esLocale.nexus.faq.items,
   }),
+  {
+    path: '/negocios-locales',
+    file: 'prerender/negocios-locales.html',
+    title: 'Más citas para tu negocio en Tijuana · RutinHQ',
+    description:
+      'Configuramos tu perfil de Google, tu página y tu agenda en línea para que quien te busca te encuentre y reserve. Sin rediseño de tu marca y sin anuncios. Tijuana.',
+    ogType: 'website',
+    locale: 'es',
+    image: OG_IMAGE.hub,
+    alternates: [
+      { hreflang: 'es-MX', href: `${SITE}/negocios-locales` },
+      { hreflang: 'es', href: `${SITE}/negocios-locales` },
+      { hreflang: 'x-default', href: `${SITE}/negocios-locales` },
+    ],
+    jsonLd: skuJsonLd(
+      '/negocios-locales',
+      'Más citas para tu negocio en Tijuana · RutinHQ',
+      'Configuramos tu perfil de Google, tu página y tu agenda en línea para que quien te busca te encuentre y reserve. Sin rediseño de tu marca y sin anuncios. Tijuana.',
+      'LOCAL OS',
+      [
+        {
+          q: '¿Tengo que cambiar mi logo o mi diseño?',
+          a: 'No. Trabajamos con tu imagen actual.',
+        },
+        {
+          q: '¿Me amarran a un contrato?',
+          a: 'No. El arreglo es de pago único. La revisión mensual es opcional y se cancela cuando quieras.',
+        },
+        {
+          q: '¿Qué necesito darles?',
+          a: 'Acceso a tu perfil de Google y a tu página, si la tienes. Todo sigue a tu nombre.',
+        },
+        {
+          q: '¿Cuánto tarda?',
+          a: 'El diagnóstico te lo entregamos en 3 días hábiles. El arreglo toma de 1 a 3 semanas, según lo que incluya, y te damos la fecha antes de empezar.',
+        },
+      ],
+    ),
+  },
 ]
 
 
@@ -1297,7 +1336,9 @@ function seoHead(route, { omitRobots = false } = {}) {
     `<meta property="og:type" content="${route.ogType}" />`,
     `<meta property="og:site_name" content="RutinHQ" />`,
     `<meta property="og:locale" content="${ogLocale}" />`,
-    ...(route.alternates?.length
+    ...((route.alternates ?? []).some(
+      (alt) => alt.hreflang === (route.locale === 'es' ? 'en' : 'es'),
+    )
       ? [`<meta property="og:locale:alternate" content="${ogLocaleAlternate}" />`]
       : []),
     `<meta property="og:title" content="${esc(route.title)}" />`,
@@ -1424,6 +1465,8 @@ async function main() {
       const { html, head, htmlAttributes } = await render(route.path, route.locale)
       if (htmlAttributes) {
         page = page.replace(/<html[^>]*>/, `<html ${htmlAttributes}>`)
+      } else if (route.path === '/negocios-locales') {
+        page = page.replace('<html lang="en">', '<html lang="es-MX">')
       } else if (route.locale === 'es') {
         page = page.replace('<html lang="en">', '<html lang="es">')
       }
@@ -1492,6 +1535,7 @@ function stampSitemapLastmod() {
       '2026-11-22',
     'https://www.rutinhq.com/nexus-os': CONTENT_STAMP,
     'https://www.rutinhq.com/es/nexus-os': CONTENT_STAMP,
+    'https://www.rutinhq.com/negocios-locales': CONTENT_STAMP,
     'https://www.rutinhq.com/blog/agentic-marketing-paper-first-before-ads':
       '2026-11-22',
     'https://www.rutinhq.com/es/blog/marketing-agentico-en-papel-antes-de-anuncios':

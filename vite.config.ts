@@ -280,6 +280,10 @@ export default defineConfig(({ command }) => ({
               test: /src[\\/]pages[\\/]nexus-os\.tsx$/,
             },
             {
+              name: 'page-negocios-locales',
+              test: /src[\\/]pages[\\/]negocios-locales\.tsx$/,
+            },
+            {
               name: 'page-blog',
               test: /src[\\/]pages[\\/]blog\.tsx$/,
             },

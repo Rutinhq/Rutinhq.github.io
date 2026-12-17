@@ -2,6 +2,7 @@
   "common": {
     "ctaPrimary": "Talk to RutinHQ",
     "ctaPrimaryShort": "Talk",
+    "ctaPrimarySuffix": " to RutinHQ",
     "ctaSecondary": "Email",
     "ctaEmail": "Email {{email}}",
     "ctaEmailSecondary": "or email",
@@ -297,6 +298,11 @@
       "name": "NEXUS OS",
       "thesis": "Agentic marketing — Strategy → Social → Ads (Ads gated until creatives, mix, and budget are signed).",
       "cta": "View NEXUS OS"
+    },
+    "local": {
+      "name": "LOCAL OS",
+      "thesis": "Para negocios locales. Que quien te busca en Google te encuentre y agende. En español.",
+      "cta": "View LOCAL OS"
     }
   },
   "footer": {

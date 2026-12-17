@@ -44,6 +44,10 @@ const shells = [
     h1: 'Marketing agéntico — primero en papel, anuncios solo con aprobación explícita.',
   },
   {
+    file: 'dist/prerender/negocios-locales.html',
+    h1: 'Tus clientes ya te recomiendan. Hagamos que los nuevos puedan agendar.',
+  },
+  {
     file: 'dist/prerender/blog.html',
     h1: 'Systems you own — filtered for founders who install, not rent',
   },

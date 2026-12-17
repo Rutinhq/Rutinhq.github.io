@@ -65,10 +65,12 @@ export function Header() {
             aria-label={t('common.ctaPrimary')}
             className={cn(buttonVariants({ size: 'sm' }), 'relative z-10 shrink-0 px-3 md:px-4')}
           >
-            <span className="md:hidden" aria-hidden="true">
+            <span>
               {t('common.ctaPrimaryShort')}
+              <span className="hidden md:inline">
+                {t('common.ctaPrimarySuffix')}
+              </span>
             </span>
-            <span className="hidden md:inline">{t('common.ctaPrimary')}</span>
           </a>
         </div>
       </div>

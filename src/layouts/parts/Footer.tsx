@@ -73,10 +73,12 @@ export function Footer() {
             aria-label={t('common.ctaPrimary')}
             className="hover:text-foreground"
           >
-            <span className="md:hidden" aria-hidden="true">
+            <span>
               {t('common.ctaPrimaryShort')}
+              <span className="hidden md:inline">
+                {t('common.ctaPrimarySuffix')}
+              </span>
             </span>
-            <span className="hidden md:inline">{t('common.ctaPrimary')}</span>
           </a>
         </nav>
       </div>

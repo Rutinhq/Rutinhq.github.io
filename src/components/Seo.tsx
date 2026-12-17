@@ -134,6 +134,8 @@ type SeoProps = {
   robots?: 'index, follow' | 'noindex, follow' | 'noindex, nofollow'
   ogType?: 'website' | 'article'
   locale?: 'en' | 'es'
+  /** Override <html lang>. LOCAL OS uses es-MX; other ES pages stay "es". */
+  htmlLang?: string
   alternates?: readonly HreflangLink[]
   /** Absolute PNG 1200×630 from `OG_IMAGE`. Do not pass SVG. */
   image?: string
@@ -158,6 +160,7 @@ export function Seo({
   robots,
   ogType = 'website',
   locale = 'en',
+  htmlLang,
   alternates,
   image,
   datePublished,
@@ -166,6 +169,9 @@ export function Seo({
   const url = `${SITE}${path}`
   const ogLocale = locale === 'es' ? 'es_MX' : 'en_US'
   const ogLocaleAlternate = locale === 'es' ? 'en_US' : 'es_MX'
+  const hasOtherLocale = (alternates ?? []).some(
+    (alt) => alt.hreflang === (locale === 'es' ? 'en' : 'es'),
+  )
   const modified = dateModified ?? datePublished
   const robotsContent =
     robots ?? (noindex ? 'noindex, nofollow' : 'index, follow')
@@ -173,7 +179,7 @@ export function Seo({
   // Do not treat this as client-only: crawlers read the static shell.
   return (
     <Helmet>
-      <html lang={locale} />
+      <html lang={htmlLang ?? locale} />
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
@@ -203,7 +209,7 @@ export function Seo({
       <meta property="og:type" content={ogType} />
       <meta property="og:site_name" content="RutinHQ" />
       <meta property="og:locale" content={ogLocale} />
-      {alternates?.length ? (
+      {hasOtherLocale ? (
         <meta property="og:locale:alternate" content={ogLocaleAlternate} />
       ) : null}
       <meta property="og:title" content={title} />

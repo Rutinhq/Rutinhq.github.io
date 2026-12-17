@@ -58,6 +58,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rutinhq.com/nexus-os" />
   </url>
   <url>
+    <loc>https://www.rutinhq.com/negocios-locales</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://www.rutinhq.com/negocios-locales" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.rutinhq.com/negocios-locales" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rutinhq.com/negocios-locales" />
+  </url>
+  <url>
     <loc>https://www.rutinhq.com/agents</loc>
     <lastmod>2026-11-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.rutinhq.com/agents" />

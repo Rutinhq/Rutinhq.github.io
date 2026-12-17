@@ -7,6 +7,7 @@ export const HubPage = lazyPage(() => import('@/pages/index'))
 export const GtmOsPage = lazyPage(() => import('@/pages/gtm-os'))
 export const StoreOsPage = lazyPage(() => import('@/pages/store-os'))
 export const NexusOsPage = lazyPage(() => import('@/pages/nexus-os'))
+export const NegociosLocalesPage = lazyPage(() => import('@/pages/negocios-locales'))
 export const BlogPage = lazyPage(() => import('@/pages/blog'))
 export const BlogEsPage = lazyPage(() => import('@/pages/blog-es'))
 export const BlogIcpGatedColdOutboundPage = lazyPage(
@@ -37,6 +38,7 @@ const pages = [
   GtmOsPage,
   StoreOsPage,
   NexusOsPage,
+  NegociosLocalesPage,
   BlogPage,
   BlogEsPage,
   BlogIcpGatedColdOutboundPage,
@@ -60,6 +62,7 @@ const pageByPath: Record<string, (typeof pages)[number]> = {
   '/es/store-os': StoreOsPage,
   '/nexus-os': NexusOsPage,
   '/es/nexus-os': NexusOsPage,
+  '/negocios-locales': NegociosLocalesPage,
   '/blog': BlogPage,
   '/es/blog': BlogEsPage,
   '/blog/icp-gated-cold-outbound-without-rented-sdr': BlogIcpGatedColdOutboundPage,
@@ -102,6 +105,7 @@ export default function App() {
         <Route path="/es/store-os" element={<StoreOsPage />} />
         <Route path="/nexus-os" element={<NexusOsPage />} />
         <Route path="/es/nexus-os" element={<NexusOsPage />} />
+        <Route path="/negocios-locales" element={<NegociosLocalesPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route
           path="/blog/icp-gated-cold-outbound-without-rented-sdr"
