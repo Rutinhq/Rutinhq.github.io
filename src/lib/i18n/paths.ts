@@ -8,6 +8,8 @@ export const HUB_PATHS = { en: '/', es: '/es' } as const
 export const GTM_PATHS = { en: '/gtm-os', es: '/es/gtm-os' } as const
 export const STORE_PATHS = { en: '/store-os', es: '/es/store-os' } as const
 export const NEXUS_PATHS = { en: '/nexus-os', es: '/es/nexus-os' } as const
+/** Spanish-only LOCAL OS landing. Never prefix /es. */
+export const LOCAL_OS_PATH = '/negocios-locales'
 export const BLOG_PATHS = { en: '/blog', es: '/es/blog' } as const
 export const AGENTS_PATHS = { en: '/agents', es: '/es/agents' } as const
 export const AGENTS_AUTH_PATHS = {
@@ -26,8 +28,17 @@ export function normalizePathname(pathname: string): string {
   return trimmed === '' ? '/' : trimmed
 }
 
+export function isLocalOsPath(pathname: string): boolean {
+  return normalizePathname(pathname) === LOCAL_OS_PATH
+}
+
+export function htmlLangFromPathname(pathname: string): string {
+  return isLocalOsPath(pathname) ? 'es-MX' : languageFromPathname(pathname)
+}
+
 export function languageFromPathname(pathname: string): PageLocale {
   const path = normalizePathname(pathname)
+  if (isLocalOsPath(path)) return 'es'
   return path === '/es' || path.startsWith('/es/') ? 'es' : 'en'
 }
 
@@ -40,6 +51,7 @@ export function stripLocalePrefix(pathname: string): string {
 
 export function withLocale(pathname: string, lang: PageLocale): string {
   const bare = stripLocalePrefix(pathname)
+  if (bare === LOCAL_OS_PATH) return LOCAL_OS_PATH
   if (lang === 'en') return bare
   return bare === '/' ? '/es' : `/es${bare}`
 }
@@ -47,6 +59,9 @@ export function withLocale(pathname: string, lang: PageLocale): string {
 /** Map the current URL onto the same page in `lang`. Article slugs differ by locale. */
 export function localePath(pathname: string, lang: PageLocale): string {
   const normalized = normalizePathname(pathname)
+  if (normalized === LOCAL_OS_PATH) {
+    return lang === 'es' ? LOCAL_OS_PATH : '/'
+  }
   for (const pair of ARTICLE_PAIRS) {
     if (normalized === pair.en || normalized === pair.es) return pair[lang]
   }

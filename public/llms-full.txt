@@ -4,10 +4,10 @@ Canonical host: https://www.rutinhq.com/
 Optional locale prefix: /es (hub, SKU landings, blog). English is the commercial base.
 
 RutinHQ installs operating systems teams own — not retainers that vanish.
-Three installable operating systems. Pick the bottleneck. One page, one SKU.
+Four installable operating systems. Pick the bottleneck. One page, one system.
 
 This file is factual public copy. It does not publish prices, retainers, or rate cards.
-GROK BOT OS is a public catalog curriculum sheet, not a fourth commercial hub card.
+GROK BOT OS is a public catalog curriculum sheet, not a commercial hub card.
 
 Contact:
 - Email: strategy@rutinhq.com
@@ -40,6 +40,10 @@ Headline: Agentic marketing — paper first, Ads only when signed.
 Subhead: Strategy → Social → Ads. Until creatives, mix, and budget have an explicit sign-off: paper only (no pixel, no spend).
 Catalog: https://docs.rutinhq.com/catalog/nexus-os/
 
+### LOCAL OS
+URL: https://www.rutinhq.com/negocios-locales
+Spanish-only landing (`lang="es-MX"`). For local businesses in Tijuana: Google profile, page, and online booking so new clients can find you and book. No brand redesign and no ads.
+
 ## Public www URLs (current sitemap — hub + SKUs + blog)
 
 - https://www.rutinhq.com/
@@ -50,6 +54,7 @@ Catalog: https://docs.rutinhq.com/catalog/nexus-os/
 - https://www.rutinhq.com/es/gtm-os
 - https://www.rutinhq.com/es/store-os
 - https://www.rutinhq.com/es/nexus-os
+- https://www.rutinhq.com/negocios-locales
 - https://www.rutinhq.com/agents
 - https://www.rutinhq.com/agents/auth
 - https://www.rutinhq.com/es/agents

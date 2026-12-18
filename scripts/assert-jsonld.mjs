@@ -31,6 +31,7 @@ const OFFER_CATALOG_NAMES = [
   'Instalación STORE OS',
   'Sprint GTM OS',
   'Operación mensual',
+  'LOCAL OS',
 ]
 
 /** schema.org types this site is allowed to emit (structural allowlist). */
@@ -265,10 +266,10 @@ function assertEntity(file, entity) {
     offerNames.join('|') !== OFFER_CATALOG_NAMES.join('|')
   ) {
     fail(
-      `${file} hasOfferCatalog must list Diagnóstico STORE OS, Instalación STORE OS, Sprint GTM OS, Operación mensual — names only.`,
+      `${file} hasOfferCatalog must list Diagnóstico STORE OS, Instalación STORE OS, Sprint GTM OS, Operación mensual, LOCAL OS — names only.`,
     )
   }
-  for (const name of ['GTM OS', 'STORE OS', 'NEXUS OS']) {
+  for (const name of ['GTM OS', 'STORE OS', 'NEXUS OS', 'LOCAL OS']) {
     if (!JSON.stringify(entity).includes(name)) {
       fail(`${file} entity must name ${name} exactly.`)
     }

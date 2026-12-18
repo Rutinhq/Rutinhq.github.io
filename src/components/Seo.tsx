@@ -48,6 +48,7 @@ const OFFER_CATALOG_NAMES = [
   'Instalación STORE OS',
   'Sprint GTM OS',
   'Operación mensual',
+  'LOCAL OS',
 ] as const
 
 export function organizationNode(locale: 'en' | 'es' = 'en') {
@@ -67,12 +68,13 @@ export function organizationNode(locale: 'en' | 'es' = 'en') {
     },
     image: OG_IMAGE.hub,
     description: es
-      ? 'RutinHQ es un estudio de sistemas B2B. Instalamos GTM OS, STORE OS y NEXUS OS — sistemas operativos que los equipos poseen, no iguala mensual que desaparece.'
-      : 'RutinHQ is a B2B systems studio. We install GTM OS, STORE OS, and NEXUS OS — operating systems teams own, not retainers that vanish.',
+      ? 'RutinHQ es un estudio de sistemas B2B. Instalamos GTM OS, STORE OS, NEXUS OS y LOCAL OS — sistemas operativos que los equipos poseen, no iguala mensual que desaparece.'
+      : 'RutinHQ is a B2B systems studio. We install GTM OS, STORE OS, NEXUS OS, and LOCAL OS — operating systems teams own, not retainers that vanish.',
     knowsAbout: [
       'GTM OS',
       'STORE OS',
       'NEXUS OS',
+      'LOCAL OS',
       es ? 'prospección en frío B2B' : 'B2B outbound',
     ],
     sameAs: [LINKEDIN_URL],
@@ -134,6 +136,8 @@ type SeoProps = {
   robots?: 'index, follow' | 'noindex, follow' | 'noindex, nofollow'
   ogType?: 'website' | 'article'
   locale?: 'en' | 'es'
+  /** Override <html lang>. LOCAL OS uses es-MX; other ES pages stay "es". */
+  htmlLang?: string
   alternates?: readonly HreflangLink[]
   /** Absolute PNG 1200×630 from `OG_IMAGE`. Do not pass SVG. */
   image?: string
@@ -158,6 +162,7 @@ export function Seo({
   robots,
   ogType = 'website',
   locale = 'en',
+  htmlLang,
   alternates,
   image,
   datePublished,
@@ -166,6 +171,9 @@ export function Seo({
   const url = `${SITE}${path}`
   const ogLocale = locale === 'es' ? 'es_MX' : 'en_US'
   const ogLocaleAlternate = locale === 'es' ? 'en_US' : 'es_MX'
+  const hasOtherLocale = (alternates ?? []).some(
+    (alt) => alt.hreflang === (locale === 'es' ? 'en' : 'es'),
+  )
   const modified = dateModified ?? datePublished
   const robotsContent =
     robots ?? (noindex ? 'noindex, nofollow' : 'index, follow')
@@ -173,7 +181,7 @@ export function Seo({
   // Do not treat this as client-only: crawlers read the static shell.
   return (
     <Helmet>
-      <html lang={locale} />
+      <html lang={htmlLang ?? locale} />
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
@@ -203,7 +211,7 @@ export function Seo({
       <meta property="og:type" content={ogType} />
       <meta property="og:site_name" content="RutinHQ" />
       <meta property="og:locale" content={ogLocale} />
-      {alternates?.length ? (
+      {hasOtherLocale ? (
         <meta property="og:locale:alternate" content={ogLocaleAlternate} />
       ) : null}
       <meta property="og:title" content={title} />
@@ -266,8 +274,8 @@ export function hubJsonLd(
       name: 'RutinHQ',
       description:
         locale === 'es'
-          ? 'RutinHQ instala sistemas operativos B2B — GTM OS, STORE OS y NEXUS OS — que los equipos fundadores poseen.'
-          : 'RutinHQ installs B2B operating systems — GTM OS, STORE OS, and NEXUS OS — that founding teams own.',
+          ? 'RutinHQ instala sistemas operativos B2B — GTM OS, STORE OS, NEXUS OS y LOCAL OS — que los equipos fundadores poseen.'
+          : 'RutinHQ installs B2B operating systems — GTM OS, STORE OS, NEXUS OS, and LOCAL OS — that founding teams own.',
       inLanguage: ['en', 'es'],
       publisher: { '@id': `${SITE}/#organization` },
     },

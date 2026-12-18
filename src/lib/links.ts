@@ -9,6 +9,7 @@ export const WWW_NEXUS_URL = `${SITE_URL}/nexus-os`
 export const WWW_GTM_ES_URL = `${SITE_URL}/es/gtm-os`
 export const WWW_STORE_ES_URL = `${SITE_URL}/es/store-os`
 export const WWW_NEXUS_ES_URL = `${SITE_URL}/es/nexus-os`
+export const WWW_LOCAL_OS_URL = `${SITE_URL}/negocios-locales`
 export const AGENTS_URL = `${SITE_URL}/agents`
 export const AGENTS_AUTH_URL = `${SITE_URL}/agents/auth`
 export const AUTH_MD_URL = `${SITE_URL}/auth.md`
@@ -35,6 +36,7 @@ export const MAILTO_NEXUS = mailto('NEXUS OS — fit call')
 export const MAILTO_GTM_ES = mailto('GTM OS — llamada de encaje')
 export const MAILTO_STORE_ES = mailto('STORE OS — llamada de encaje')
 export const MAILTO_NEXUS_ES = mailto('NEXUS OS — llamada de encaje')
+export const MAILTO_LOCAL = mailto('LOCAL OS — diagnóstico')
 
 export function talkMailtoForPath(pathname: string): string {
   const es = pathname === '/es' || pathname.startsWith('/es/')
@@ -42,6 +44,7 @@ export function talkMailtoForPath(pathname: string): string {
   if (pathname.includes('/store-os')) return es ? MAILTO_STORE_ES : MAILTO_STORE
   if (pathname.includes('/nexus-os')) return es ? MAILTO_NEXUS_ES : MAILTO_NEXUS
   const path = pathname.split('?')[0]?.replace(/\/$/, '') || '/'
+  if (path === '/negocios-locales') return MAILTO_LOCAL
   if (path === '/' || path === '/es') return MAILTO_HUB
   return MAILTO_EMAIL
 }

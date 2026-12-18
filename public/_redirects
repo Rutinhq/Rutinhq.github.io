@@ -54,6 +54,8 @@
 /es/store-os/ /prerender/es-store-os 200
 /es/nexus-os /prerender/es-nexus-os 200
 /es/nexus-os/ /prerender/es-nexus-os 200
+/negocios-locales /prerender/negocios-locales 200
+/negocios-locales/ /prerender/negocios-locales 200
 /es/blog /prerender/es-blog 200
 /es/blog/ /prerender/es-blog 200
 /es/blog/outbound-frio-con-icp-sin-sdr-rentado /prerender/es-blog-outbound-frio-con-icp-sin-sdr-rentado 200

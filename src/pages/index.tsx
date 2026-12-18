@@ -11,9 +11,10 @@ import { DOCS_CATALOG_URL, talkMailtoForPath } from '@/lib/links'
 import { cn } from '@/lib/utils'
 
 const CARDS = [
-  { key: 'gtm', href: '/gtm-os' },
-  { key: 'store', href: '/store-os' },
-  { key: 'nexus', href: '/nexus-os' },
+  { key: 'gtm', href: '/gtm-os', localize: true },
+  { key: 'store', href: '/store-os', localize: true },
+  { key: 'nexus', href: '/nexus-os', localize: true },
+  { key: 'local', href: '/negocios-locales', localize: false },
 ] as const
 
 export default function HubPage() {
@@ -49,15 +50,18 @@ export default function HubPage() {
       </Section>
 
       <Section>
-        <div className="grid grid-cols-1 lg:grid-cols-3">
+        <div className="grid grid-cols-1 md:grid-cols-2">
           {CARDS.map((card, index) => (
             <article
               key={card.key}
-              className={`flex flex-col py-8 ${
-                index > 0
-                  ? 'border-t border-border lg:border-t-0 lg:border-l lg:border-border lg:px-8'
-                  : 'lg:pr-8'
-              }`}
+              className={cn(
+                'flex flex-col py-8',
+                index > 0 && 'border-t border-border',
+                index % 2 === 1 && 'md:border-l md:border-border md:pl-8',
+                index % 2 === 0 && 'md:pr-8',
+                index < 2 && 'md:border-t-0',
+                index >= 2 && 'md:border-t md:border-border',
+              )}
             >
               <h2 className="text-2xl font-heading font-extrabold tracking-[-0.03em]">
                 {t(`cards.${card.key}.name`)}
@@ -66,7 +70,7 @@ export default function HubPage() {
                 {t(`cards.${card.key}.thesis`)}
               </p>
               <Link
-                to={localized(card.href)}
+                to={card.localize ? localized(card.href) : card.href}
                 className={cn(buttonVariants({ size: 'lg' }), 'mt-8 self-start')}
               >
                 {t(`cards.${card.key}.cta`)}

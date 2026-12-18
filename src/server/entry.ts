@@ -25,7 +25,12 @@ async function start() {
         template = await vite.transformIndexHtml(url, template)
         const { render } = await vite.ssrLoadModule('/src/entry-server.tsx')
         const pathname = url.split('?')[0] ?? '/'
-        const lang = pathname === '/es' || pathname.startsWith('/es/') ? 'es' : 'en'
+        const lang =
+          pathname === '/negocios-locales' ||
+          pathname === '/es' ||
+          pathname.startsWith('/es/')
+            ? 'es'
+            : 'en'
         const { html, head, htmlAttributes } = await render(url, lang)
         const page = template
           .replace(

@@ -79,6 +79,12 @@
 /nexus-os/
   Cache-Control: public, max-age=0, must-revalidate
 
+/negocios-locales
+  Cache-Control: public, max-age=0, must-revalidate
+
+/negocios-locales/
+  Cache-Control: public, max-age=0, must-revalidate
+
 /blog
   Cache-Control: public, max-age=0, must-revalidate
 

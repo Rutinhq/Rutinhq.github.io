@@ -69,10 +69,24 @@ localeSku(localesEn, 'locale', 'gtm', 'https://www.rutinhq.com/gtm-os', 'GTM OS'
 localeSku(localesEn, 'locale', 'store', 'https://www.rutinhq.com/store-os', 'STORE OS')
 localeSku(localesEn, 'locale', 'nexus', 'https://www.rutinhq.com/nexus-os', 'NEXUS OS')
 addDoc(
+  'locale-local-os',
+  'https://www.rutinhq.com/negocios-locales',
+  'LOCAL OS (site copy)',
+  [
+    'LOCAL OS',
+    localesEn.cards?.local?.name,
+    localesEn.cards?.local?.thesis,
+    'Spanish-only landing for local businesses in Tijuana: Google profile, page, and online booking so new clients can find you and book. No brand redesign and no ads.',
+  ]
+    .filter(Boolean)
+    .join('\n'),
+  'locale',
+)
+addDoc(
   'locale-hub',
   'https://www.rutinhq.com/',
   'RutinHQ hub (site copy)',
-  [localesEn.hub?.headline, localesEn.hub?.subhead, localesEn.cards?.gtm?.thesis, localesEn.cards?.store?.thesis, localesEn.cards?.nexus?.thesis].filter(Boolean).join('\n'),
+  [localesEn.hub?.headline, localesEn.hub?.subhead, localesEn.cards?.gtm?.thesis, localesEn.cards?.store?.thesis, localesEn.cards?.nexus?.thesis, localesEn.cards?.local?.thesis].filter(Boolean).join('\n'),
   'locale',
 )
 localeSku(localesEs, 'locale-es', 'gtm', 'https://www.rutinhq.com/es/gtm-os', 'GTM OS')
@@ -82,7 +96,7 @@ addDoc(
   'locale-es-hub',
   'https://www.rutinhq.com/es',
   'RutinHQ hub (site copy ES)',
-  [localesEs.hub?.headline, localesEs.hub?.subhead, localesEs.cards?.gtm?.thesis, localesEs.cards?.store?.thesis, localesEs.cards?.nexus?.thesis].filter(Boolean).join('\n'),
+  [localesEs.hub?.headline, localesEs.hub?.subhead, localesEs.cards?.gtm?.thesis, localesEs.cards?.store?.thesis, localesEs.cards?.nexus?.thesis, localesEs.cards?.local?.thesis].filter(Boolean).join('\n'),
   'locale',
 )
 
@@ -100,6 +114,13 @@ async function crawl(url) {
     const host = new URL(url).hostname
     if (!policy.allowlistHosts.includes(host)) {
       sources.push({ url, ok: false, source: 'crawl' })
+      return
+    }
+    // Locale documents already cover www.rutinhq.com. Crawling production
+    // while this branch is unmerged would freeze stale hub copy (TalkTalk,
+    // three-systems) into the Guide KB shipped with the new site.
+    if (host === 'www.rutinhq.com' || host === 'rutinhq.com') {
+      sources.push({ url, ok: true, source: 'locale-preferred' })
       return
     }
     const res = await fetch(url, {

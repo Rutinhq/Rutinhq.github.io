@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { EmailLink } from '@/components/EmailLink'
+import { LOCAL_OS_PATH } from '@/lib/i18n/paths'
 import { usePageLocale } from '@/lib/i18n/usePageLocale'
 import {
   CALENDLY_URL,
@@ -33,6 +34,9 @@ export function Footer() {
           </a>
         </p>
         <nav className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Link to={LOCAL_OS_PATH} className="hover:text-foreground">
+            {t('nav.localOs')}
+          </Link>
           <a
             href={DOCS_CATALOG_URL}
             target="_blank"
@@ -55,13 +59,18 @@ export function Footer() {
           </Link>
           <button
             type="button"
-            onClick={() =>
-              (
+            onClick={() => {
+              const api = (
                 window as unknown as {
                   rutinhqConsent?: { open: () => void }
                 }
-              ).rutinhqConsent?.open()
-            }
+              ).rutinhqConsent
+              if (api?.open) {
+                api.open()
+                return
+              }
+              window.location.assign(localized('/cookies'))
+            }}
             className="hover:text-foreground"
           >
             {t('footer.cookiePrefs')}
@@ -73,10 +82,12 @@ export function Footer() {
             aria-label={t('common.ctaPrimary')}
             className="hover:text-foreground"
           >
-            <span className="md:hidden" aria-hidden="true">
+            <span>
               {t('common.ctaPrimaryShort')}
+              <span className="hidden md:inline">
+                {t('common.ctaPrimarySuffix')}
+              </span>
             </span>
-            <span className="hidden md:inline">{t('common.ctaPrimary')}</span>
           </a>
         </nav>
       </div>

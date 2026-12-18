@@ -66,7 +66,20 @@
   }
 
   function lang() {
+    if (/^\/negocios-locales(\/|$)/.test(location.pathname)) return 'es'
     return /^\/es(\/|$)/.test(location.pathname) ? 'es' : 'en'
+  }
+
+  function isEsPrefix() {
+    return /^\/es(\/|$)/.test(location.pathname)
+  }
+
+  function privacyPath() {
+    return isEsPrefix() ? '/es/privacidad' : '/privacidad'
+  }
+
+  function cookiesPath() {
+    return isEsPrefix() ? '/es/cookies' : '/cookies'
   }
 
   // --- storage (localStorage only; falls back to memory if blocked) ---------
@@ -146,7 +159,7 @@
 
   // --- banner ---------------------------------------------------------------
   var CSS =
-    '#rhq-consent{position:fixed;left:0;right:0;bottom:0;z-index:90;padding:1rem;display:flex;pointer-events:none;font-family:Inter,system-ui,sans-serif}' +
+    '#rhq-consent{position:fixed;left:0;right:0;bottom:0;z-index:120;padding:1rem;display:flex;pointer-events:none;font-family:Inter,system-ui,sans-serif}' +
     '#rhq-consent .rhq-card{pointer-events:auto;width:100%;max-width:30rem;box-sizing:border-box;background:#0a0a0a;color:#f5f5f5;border:1px solid #3a3a3a;box-shadow:0 0 0 1px #111;padding:1rem 1.1rem;font-size:14px;line-height:1.55;outline:none}' +
     '#rhq-consent .rhq-title{margin:0 0 .4rem;font-size:15px;font-weight:700}' +
     '#rhq-consent p{margin:0 0 .6rem}' +
@@ -198,7 +211,11 @@
   }
 
   function open(fromUser) {
-    if (box) return
+    if (box) {
+      var existing = box.querySelector('.rhq-card')
+      if (existing) existing.focus()
+      return
+    }
     var t = COPY[lang()]
     var current = readChoice()
     if (!document.getElementById('rhq-consent-css')) {
@@ -224,11 +241,11 @@
     var body = document.createElement('p')
     body.textContent = t.body
     var link = document.createElement('a')
-    link.href = '/privacidad'
+    link.href = privacyPath()
     link.textContent = t.privacy
     var sep = document.createTextNode(' · ')
     var cookies = document.createElement('a')
-    cookies.href = '/cookies'
+    cookies.href = cookiesPath()
     cookies.textContent = t.cookies
     var linkP = document.createElement('p')
     linkP.appendChild(link)

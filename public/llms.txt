@@ -4,13 +4,14 @@
 
 Canonical host: https://www.rutinhq.com/
 
-RutinHQ installs operating systems teams own. Three commercial SKUs. One page, one SKU. Pick the bottleneck.
+RutinHQ installs operating systems teams own. Four commercial systems. One page, one system. Pick the bottleneck.
 
 ## Products
 
 - [GTM OS](https://www.rutinhq.com/gtm-os): B2B outbound that stays with your team — cold, ICP-filtered, milestone-gated.
 - [STORE OS](https://www.rutinhq.com/store-os): Shopify Admin audit + config so the store converts before you spend on ads.
 - [NEXUS OS](https://www.rutinhq.com/nexus-os): Agentic marketing — Strategy → Social → Ads (Ads gated until creatives, mix, and budget are signed).
+- [LOCAL OS](https://www.rutinhq.com/negocios-locales): Para negocios locales. Que quien te busca en Google te encuentre y agende. En español.
 
 ## Blog
 

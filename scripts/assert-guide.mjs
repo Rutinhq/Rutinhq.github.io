@@ -25,7 +25,7 @@ if (policy.email !== 'strategy@rutinhq.com') {
   process.exit(1)
 }
 
-const requiredPaths = ['/', '/gtm-os', '/store-os', '/nexus-os', '/es']
+const requiredPaths = ['/', '/gtm-os', '/store-os', '/nexus-os', '/negocios-locales', '/es']
 if (requiredPaths.some((p) => !policy.widgetPaths.includes(p))) {
   console.error('guide widgetPaths must cover hub + LPs (EN/ES)')
   process.exit(1)
@@ -42,6 +42,10 @@ for (const url of policy.allowlistUrls) {
 const publicBlob = `${JSON.stringify(kb.documents)}${JSON.stringify(policy.fallbackReplies)}${JSON.stringify(policy.uiName)}`
 if (/capo/i.test(publicBlob) || /\bfzf\b/i.test(publicBlob) || /fuzzyflags/i.test(publicBlob)) {
   console.error('public guide KB must not mention Capo, FZF, or FuzzyFlags')
+  process.exit(1)
+}
+if (/TalkTalk/i.test(publicBlob) || /Talk Talk to RutinHQ/.test(publicBlob)) {
+  console.error('public guide KB must not contain TalkTalk CTA copy')
   process.exit(1)
 }
 
@@ -108,8 +112,12 @@ if (es.guide.launcher === 'Ask RutinHQ Guide' || /ask rutin/i.test(es.guide.laun
   console.error('ES launcher must not be English "Ask RutinHQ Guide"')
   process.exit(1)
 }
-if (es.guide.launcher !== 'Guía RutinHQ' || es.guide.uiName !== 'Guía RutinHQ') {
-  console.error('ES launcher and header must be Guía RutinHQ')
+if (es.guide.uiName !== 'Guía RutinHQ') {
+  console.error('ES guide header must be Guía RutinHQ')
+  process.exit(1)
+}
+if (es.guide.launcher !== '¿Cuál sistema le encaja?') {
+  console.error('ES launcher must say ¿Cuál sistema le encaja?')
   process.exit(1)
 }
 if (es.guide.placeholder !== 'Pregunte por un sistema…') {

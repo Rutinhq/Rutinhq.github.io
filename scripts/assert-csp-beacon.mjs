@@ -14,12 +14,19 @@
  * Enterprise policy LoopbackNetworkBlockedForUrls=["*"] also blocks
  * http://127.0.0.1, so the test server binds a non-loopback IPv4 when one
  * exists. A hard Node timeout always kills the Chrome process group.
+ *
+ * Chrome launch (GitHub Actions ubuntu-26.04 / Chrome 159): do NOT pre-bind
+ * an ephemeral port and pass it as `--remote-debugging-port`. That socket
+ * sits in TIME_WAIT after close(), Chrome fails to bind DevTools, and
+ * `/json/version` fetch-fails. Let Chrome pick (`port=0`) and read
+ * `DevToolsActivePort`. `--remote-allow-origins=*` is required since
+ * Chrome 111. Probe DevTools over `http.get` (not `fetch`): Chrome 158+
+ * can keep the HTTP socket open after the JSON body.
  */
 import { spawn } from 'node:child_process'
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import http from 'node:http'
-import net from 'node:net'
 import os from 'node:os'
 import path from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -30,7 +37,7 @@ const UNRELATED = 'https://static.cloudflareinsights.com/not-beacon.min.js'
 const UNVERSIONED = 'https://static.cloudflareinsights.com/beacon.min.js'
 const PREFIX = '/beacon.min.js/'
 const EXACT = '/beacon.min.js'
-const CHROME_TIMEOUT_MS = Number(process.env.CSP_BEACON_TIMEOUT_MS || 25_000)
+const CHROME_TIMEOUT_MS = Number(process.env.CSP_BEACON_TIMEOUT_MS || 40_000)
 
 /** CSP3 §6.7.2.12 path-part matching. pathA is the source; pathB is the URL path. */
 function cspPathPartMatches(pathA, pathB) {
@@ -121,6 +128,8 @@ const chrome =
     '/usr/bin/google-chrome',
     '/opt/google/chrome/chrome',
     '/usr/local/bin/google-chrome',
+    '/usr/bin/chromium-browser',
+    '/usr/bin/chromium',
   ].find((bin) => fs.existsSync(bin))
 assert(chrome, 'google-chrome is required for CSP enforcement (no box attach)')
 
@@ -188,40 +197,78 @@ function serve(csp, host) {
   })
 }
 
-function freePort() {
+function cdpHttpJson(port, pathname, timeoutMs = 2000) {
   return new Promise((resolve, reject) => {
-    const sock = net.createServer()
-    sock.on('error', reject)
-    sock.listen(0, '127.0.0.1', () => {
-      const { port } = sock.address()
-      sock.close((err) => (err ? reject(err) : resolve(port)))
+    const req = http.get(
+      {
+        host: '127.0.0.1',
+        port,
+        path: pathname,
+        timeout: timeoutMs,
+        headers: { Host: `127.0.0.1:${port}` },
+      },
+      (res) => {
+        const chunks = []
+        res.on('data', (chunk) => chunks.push(chunk))
+        res.on('end', () => {
+          req.destroy()
+          const body = Buffer.concat(chunks).toString('utf8')
+          if (res.statusCode !== 200) {
+            reject(new Error(`${pathname} → ${res.statusCode}`))
+            return
+          }
+          try {
+            resolve(JSON.parse(body))
+          } catch (err) {
+            reject(err)
+          }
+        })
+      },
+    )
+    req.on('error', reject)
+    req.on('timeout', () => {
+      req.destroy()
+      reject(new Error(`timeout ${pathname} on 127.0.0.1:${port}`))
     })
   })
 }
 
-async function fetchJson(url, timeoutMs = 1000) {
-  const ac = new AbortController()
-  const timer = setTimeout(() => ac.abort(), timeoutMs)
-  try {
-    const res = await fetch(url, { signal: ac.signal })
-    if (!res.ok) throw new Error(`${url} → ${res.status}`)
-    return await res.json()
-  } finally {
-    clearTimeout(timer)
-  }
+function readDevToolsActivePort(userDataDir) {
+  const file = path.join(userDataDir, 'DevToolsActivePort')
+  if (!fs.existsSync(file)) return null
+  const [portLine, wsPath] = fs.readFileSync(file, 'utf8').trim().split('\n')
+  const port = Number(portLine)
+  if (!Number.isInteger(port) || port <= 0) return null
+  return { port, wsPath: wsPath || '' }
 }
 
-async function waitForCdp(port, deadline) {
+function portFromStderr(stderr) {
+  const match = String(stderr).match(/DevTools listening on ws:\/\/(?:127\.0\.0\.1|localhost):(\d+)\//i)
+  if (!match) return null
+  return Number(match[1])
+}
+
+async function waitForCdp(userDataDir, stderrRef, deadline) {
   let last = 'no attempt'
   while (Date.now() < deadline) {
-    try {
-      return await fetchJson(`http://127.0.0.1:${port}/json/version`)
-    } catch (err) {
-      last = err?.message || String(err)
-      await delay(100)
+    const fromFile = readDevToolsActivePort(userDataDir)
+    const fromStderr = portFromStderr(stderrRef.value)
+    const port = fromFile?.port || fromStderr
+    if (port) {
+      try {
+        await cdpHttpJson(port, '/json/version')
+        return port
+      } catch (err) {
+        last = err?.message || String(err)
+      }
+    } else {
+      last = 'no DevToolsActivePort yet'
     }
+    await delay(100)
   }
-  throw new Error(`Chrome DevTools never came up on 127.0.0.1:${port} (${last})`)
+  throw new Error(
+    `Chrome DevTools never came up (${last}). stderr: ${String(stderrRef.value).slice(-800)}`,
+  )
 }
 
 function maskKey(keyBuf) {
@@ -266,6 +313,7 @@ function openCdp(wsUrl) {
         'Sec-WebSocket-Key': key,
         'Sec-WebSocket-Version': '13',
         Host: `${url.hostname}:${url.port}`,
+        Origin: 'http://127.0.0.1',
       },
     })
     req.on('error', reject)
@@ -420,12 +468,13 @@ let child
 const started = Date.now()
 
 try {
-  const port = await freePort()
+  const stderrRef = { value: '' }
   child = spawn(
     chrome,
     [
       '--headless=new',
       '--no-sandbox',
+      '--disable-setuid-sandbox',
       '--disable-gpu',
       '--disable-dev-shm-usage',
       '--no-first-run',
@@ -433,15 +482,17 @@ try {
       '--disable-sync',
       '--mute-audio',
       `--user-data-dir=${userDataDir}`,
-      `--remote-debugging-port=${port}`,
-      '--remote-debugging-address=127.0.0.1',
+      '--remote-debugging-port=0',
+      '--remote-allow-origins=*',
       'about:blank',
     ],
-    { stdio: ['ignore', 'ignore', 'pipe'], detached: true },
+    { stdio: ['ignore', 'pipe', 'pipe'], detached: true },
   )
-  let stderr = ''
   child.stderr?.on('data', (chunk) => {
-    stderr += chunk
+    stderrRef.value += chunk
+  })
+  child.stdout?.on('data', (chunk) => {
+    stderrRef.value += chunk
   })
   child.on('error', (err) => {
     console.error(`chrome spawn failed: ${err.message}`)
@@ -449,8 +500,8 @@ try {
   })
 
   const work = (async () => {
-    await waitForCdp(port, Date.now() + 8_000)
-    const targets = await fetchJson(`http://127.0.0.1:${port}/json/list`)
+    const port = await waitForCdp(userDataDir, stderrRef, Date.now() + 20_000)
+    const targets = await cdpHttpJson(port, '/json/list')
     const page = (targets || []).find((t) => t.type === 'page' && t.webSocketDebuggerUrl)
     if (!page) throw new Error(`no page target in /json/list: ${JSON.stringify(targets)}`)
     const session = await openCdp(page.webSocketDebuggerUrl)
@@ -474,9 +525,16 @@ try {
   let outcome
   try {
     outcome = await Promise.race([work, timeout])
+  } catch (err) {
+    console.error(
+      `assert-csp-beacon: ${err instanceof Error ? err.message : String(err)} ` +
+        `(host=${host}, chrome=${chrome}). stderr: ${stderrRef.value.slice(-800)}`,
+    )
+    process.exit(1)
   } finally {
     clearTimeout(timer)
   }
+  const stderr = stderrRef.value
   if (timedOut || !outcome) {
     console.error(
       `assert-csp-beacon: timed out after ${CHROME_TIMEOUT_MS}ms (host=${host}, chrome=${chrome}). ` +
