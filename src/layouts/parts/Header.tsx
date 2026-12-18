@@ -1,22 +1,23 @@
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Logo } from '@/components/Logo'
 import { buttonVariants } from '@/components/ui/button'
 import type { SupportedLanguage } from '@/lib/i18n/config'
-import { languageFromPathname, localePath, withLocale } from '@/lib/i18n/paths'
+import {
+  languageFromPathname,
+  localePath,
+  LOCAL_OS_PATH,
+  withLocale,
+} from '@/lib/i18n/paths'
 import { CALENDLY_URL } from '@/lib/links'
 import { cn } from '@/lib/utils'
 
 export function Header() {
   const { t } = useTranslation()
   const location = useLocation()
-  const navigate = useNavigate()
   const currentLang: SupportedLanguage = languageFromPathname(location.pathname)
-
-  function switchLang(next: SupportedLanguage) {
-    const mapped = localePath(location.pathname, next)
-    if (mapped !== location.pathname) navigate(mapped)
-  }
+  const esHref = localePath(location.pathname, 'es')
+  const enHref = localePath(location.pathname, 'en')
 
   return (
     <header className="sticky top-0 isolate z-50 h-16 border-b border-border bg-background">
@@ -28,35 +29,46 @@ export function Header() {
         >
           <Logo />
         </Link>
-        <div className="relative z-10 flex shrink-0 items-center gap-2 md:gap-4">
+        <div className="relative z-10 flex min-w-0 shrink-0 items-center gap-2 md:gap-4">
+          <Link
+            to={LOCAL_OS_PATH}
+            className={cn(
+              'font-mono text-[11px] tracking-[0.12em]',
+              location.pathname === LOCAL_OS_PATH
+                ? 'text-foreground'
+                : 'text-muted-foreground hover:text-foreground',
+            )}
+          >
+            {t('nav.localOs')}
+          </Link>
           <div
             className="flex shrink-0 items-center gap-2 font-mono text-[11px] tracking-[0.12em]"
             role="group"
             aria-label={t('nav.language')}
           >
-            <button
-              type="button"
-              onClick={() => switchLang('es')}
+            <Link
+              to={esHref}
               className={
-                currentLang === 'es' ? 'text-foreground' : 'text-muted-foreground'
+                currentLang === 'es' ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
               }
-              aria-pressed={currentLang === 'es'}
+              aria-current={currentLang === 'es' ? 'page' : undefined}
+              hrefLang="es"
             >
               ES
-            </button>
+            </Link>
             <span className="text-muted-foreground" aria-hidden="true">
               |
             </span>
-            <button
-              type="button"
-              onClick={() => switchLang('en')}
+            <Link
+              to={enHref}
               className={
-                currentLang === 'en' ? 'text-foreground' : 'text-muted-foreground'
+                currentLang === 'en' ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
               }
-              aria-pressed={currentLang === 'en'}
+              aria-current={currentLang === 'en' ? 'page' : undefined}
+              hrefLang="en"
             >
               EN
-            </button>
+            </Link>
           </div>
           <a
             href={CALENDLY_URL}

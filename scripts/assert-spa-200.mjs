@@ -1293,7 +1293,7 @@ const esMarketing = [
     path: '/es',
     title: 'RutinHQ — sistemas que usted posee',
     description:
-      'Tres sistemas operativos instalables — GTM OS, STORE OS y NEXUS OS. Elija el cuello de botella. Una página, un producto.',
+      'Cuatro sistemas operativos instalables — GTM OS, STORE OS, NEXUS OS y LOCAL OS. Elija el cuello de botella. Una página, un sistema.',
   },
   {
     file: 'dist/prerender/es-gtm-os.html',
@@ -1734,6 +1734,39 @@ if (!fs.readFileSync('dist/prerender/es.html', 'utf8').includes('href="/negocios
   process.exit(1)
 }
 
+const hubHtml = fs.readFileSync('dist/index.html', 'utf8')
+if (/TalkTalk/i.test(hubHtml)) {
+  console.error('dist/index.html must not contain TalkTalk.')
+  process.exit(1)
+}
+if (!hubHtml.includes('Four installable operating systems')) {
+  console.error('dist/index.html must describe four operating systems.')
+  process.exit(1)
+}
+if (!/href="\/es"[^>]*>\s*ES\s*</.test(hubHtml) && !hubHtml.includes('href="/es"')) {
+  console.error('dist/index.html language selector must link ES to /es.')
+  process.exit(1)
+}
+const gtmHtml = fs.readFileSync('dist/prerender/gtm-os.html', 'utf8')
+if (/\bHoD\b/.test(gtmHtml) || /Commercial Architect/.test(gtmHtml) || /\bM0\b/.test(gtmHtml)) {
+  console.error('dist/prerender/gtm-os.html must not keep internal jargon (HoD, Commercial Architect, M0).')
+  process.exit(1)
+}
+if (!gtmHtml.includes('>Home<') && !gtmHtml.includes('>Home</a>')) {
+  console.error('dist/prerender/gtm-os.html must show a Home breadcrumb, not a bare slash.')
+  process.exit(1)
+}
+const gtmSource = fs.readFileSync('src/pages/gtm-os.tsx', 'utf8')
+if ((gtmSource.match(/<Ctas\b/g) || []).length !== 1) {
+  console.error('src/pages/gtm-os.tsx must keep a single Ctas block (no duplicate CTA).')
+  process.exit(1)
+}
+const storeHtml = fs.readFileSync('dist/prerender/store-os.html', 'utf8')
+if (/\bDawn\b/.test(storeHtml) || /\bscorecard\b/i.test(storeHtml) || /\bDTC\b/.test(storeHtml)) {
+  console.error('dist/prerender/store-os.html must not keep internal jargon (Dawn, scorecard, DTC).')
+  process.exit(1)
+}
+
 const relatedReadingNeedles = [
   {
     file: 'dist/prerender/gtm-os.html',
@@ -1881,7 +1914,7 @@ if (!homepage.includes('name="twitter:title" content="RutinHQ — systems you ow
 }
 if (
   !homepage.includes(
-    'name="twitter:description" content="Three installable operating systems — GTM OS, STORE OS, and NEXUS OS. Pick the bottleneck. One page, one SKU."',
+    'name="twitter:description" content="Four installable operating systems — GTM OS, STORE OS, NEXUS OS, and LOCAL OS. Pick the bottleneck. One page, one system."',
   )
 ) {
   console.error('dist/index.html must emit twitter:description matching the hub description.')
@@ -2121,6 +2154,7 @@ if (footerSource.includes('ONE_PAGER_URL') || /\bDOCS_URL\b/.test(footerSource))
 }
 if (
   !footerSource.includes('DOCS_CATALOG_URL') ||
+  !footerSource.includes('LOCAL_OS_PATH') ||
   !footerSource.includes("localized('/blog')") ||
   !footerSource.includes("localized('/agents')") ||
   !footerSource.includes('CALENDLY_URL') ||

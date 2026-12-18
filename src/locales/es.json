@@ -13,15 +13,17 @@
     "docs": "Docs",
     "agents": "Agentes",
     "skipToContent": "Saltar al contenido",
-    "relatedReading": "Lectura relacionada:"
+    "relatedReading": "Lectura relacionada:",
+    "home": "Inicio"
   },
   "nav": {
-    "language": "Idioma"
+    "language": "Idioma",
+    "localOs": "LOCAL OS"
   },
   "hub": {
     "eyebrow": "Sistemas RutinHQ",
     "headline": "Sistemas que usted posee — no iguala mensual que desaparece.",
-    "subhead": "Tres sistemas operativos instalables. Elija el cuello de botella. Una página, un producto.",
+    "subhead": "Cuatro sistemas operativos instalables. Elija el cuello de botella. Una página, un sistema.",
     "catalogNote": "El temario del catálogo también vive en",
     "catalogNoteAfter": "— este sitio vende un producto a la vez.",
     "blogNote": "Los textos viven en el",
@@ -30,15 +32,15 @@
       "items": [
         {
           "q": "¿Qué instala RutinHQ?",
-          "a": "Tres sistemas operativos instalables. Elija el cuello de botella. Una página, un producto."
+          "a": "Cuatro sistemas operativos instalables. Elija el cuello de botella. Una página, un sistema."
         },
         {
-          "q": "¿Cuáles son los tres sistemas operativos?",
-          "a": "GTM OS — prospección en frío B2B que se queda con su equipo, en frío, filtrado por perfil de cliente ideal (ICP), con etapas con aprobación. STORE OS — auditoría y configuración del panel de Shopify para que la tienda convierta antes de gastar en anuncios. NEXUS OS — marketing agéntico, Estrategia → Social → Ads (anuncios con etapas de aprobación hasta que apruebe las creatividades, la mezcla y el presupuesto)."
+          "q": "¿Cuáles son los cuatro sistemas operativos?",
+          "a": "GTM OS — prospección en frío B2B que se queda con su equipo, en frío, filtrado por perfil de cliente ideal (ICP), con etapas con aprobación. STORE OS — auditoría y configuración del panel de Shopify para que la tienda convierta antes de gastar en anuncios. NEXUS OS — marketing agéntico, Estrategia → Social → Ads (anuncios con etapas de aprobación hasta que apruebe las creatividades, la mezcla y el presupuesto). LOCAL OS — para negocios locales en Tijuana: que quien le busca en Google le encuentre y reserve."
         },
         {
           "q": "¿Esto es una iguala mensual?",
-          "a": "Sistemas que usted posee — no iguala mensual que desaparece."
+          "a": "No. Usted paga para instalar un sistema que se queda con su equipo. Cuando termina el trabajo, el sistema es suyo. No hay una iguala mensual que desaparezca si deja de pagarnos."
         },
         {
           "q": "¿Dónde más vive el catálogo?",
@@ -74,14 +76,14 @@
     "how": {
       "title": "Cómo funciona",
       "items": [
-        "M0 Investigación de sector",
-        "M1 ICP + validación",
-        "M2 Marco de mensajes",
-        "M3 Guía de ventas + etapa con aprobación",
-        "M4 Activación de campaña",
-        "M5 Rastreo / análisis",
-        "M6 Indicadores semanales (continuo)",
-        "M7 Cierre + escala al siguiente vertical"
+        "1) Investigación de sector",
+        "2) Definir y validar el perfil de cliente ideal (ICP)",
+        "3) Escribir los mensajes",
+        "4) Escribir la guía de ventas y las etapas con aprobación",
+        "5) Activar la campaña",
+        "6) Revisar respuestas y resultados",
+        "7) Indicadores semanales (continuo)",
+        "8) Cerrar el vertical y escalar al siguiente"
       ]
     },
     "roles": {
@@ -131,7 +133,7 @@
         },
         {
           "q": "¿Cómo funciona GTM OS?",
-          "a": "Con etapas con aprobación: M0 Investigación de sector, M1 ICP + validación, M2 Marco de mensajes, M3 Guía de ventas + etapa con aprobación, M4 Activación de campaña, M5 Rastreo / análisis, M6 Indicadores semanales (continuo), M7 Cierre + escala al siguiente vertical."
+          "a": "En ocho pasos con aprobación: investigación de sector; definir el perfil de cliente ideal; escribir los mensajes; escribir la guía de ventas; activar; revisar resultados; indicadores semanales; luego cerrar y escalar el siguiente vertical."
         },
         {
           "q": "¿Qué no es GTM OS?",
@@ -183,7 +185,7 @@
     "notWhat": {
       "title": "Qué no es",
       "items": [
-        "Edición de archivos de plantilla / Dawn",
+        "Edición de archivos de plantilla de Shopify",
         "Anuncios y creatividades (fuera de alcance; viven en NEXUS OS); no es una agencia de anuncios",
         "Valores por defecto de catálogo o tarifas de envío de otro",
         "Bots que hacen pedidos por su cuenta"
@@ -206,7 +208,7 @@
         },
         {
           "q": "¿Qué no es STORE OS?",
-          "a": "No es edición de plantilla / Dawn. No es una agencia de anuncios. No trae anuncios ni creatividades (eso es NEXUS OS). No usa valores por defecto de catálogo o tarifas de envío de otro. No son bots que hacen pedidos por su cuenta."
+          "a": "No es edición de plantilla de Shopify. No es una agencia de anuncios. No trae anuncios ni creatividades (eso es NEXUS OS). No usa valores por defecto de catálogo o tarifas de envío de otro. No son bots que hacen pedidos por su cuenta."
         }
       ]
     }
@@ -319,7 +321,7 @@
   },
   "seo": {
     "hubTitle": "RutinHQ — sistemas que usted posee",
-    "hubDescription": "Tres sistemas operativos instalables — GTM OS, STORE OS y NEXUS OS. Elija el cuello de botella. Una página, un producto.",
+    "hubDescription": "Cuatro sistemas operativos instalables — GTM OS, STORE OS, NEXUS OS y LOCAL OS. Elija el cuello de botella. Una página, un sistema.",
     "gtmTitle": "RutinHQ — GTM OS — prospección en frío que se queda con usted",
     "gtmDescription": "Prospección en frío que se queda con usted. Un sistema de prospección B2B en frío instalado en su equipo.",
     "storeTitle": "RutinHQ — STORE OS — la tienda convierte antes de los anuncios",
@@ -337,15 +339,15 @@
     "notFoundTitle": "RutinHQ — 404"
   },
   "guide": {
-    "launcher": "Guía RutinHQ",
+    "launcher": "¿Cuál sistema le encaja?",
     "uiName": "Guía RutinHQ",
-    "subtitle": "Preguntas comerciales sobre GTM OS, STORE OS y NEXUS OS.",
+    "subtitle": "Pregunte cuál de los cuatro sistemas le encaja: GTM OS, STORE OS, NEXUS OS o LOCAL OS.",
     "placeholder": "Pregunte por un sistema…",
     "send": "Enviar",
     "close": "Cerrar",
     "thinking": "Consultando el catálogo…",
     "degradedNote": "Las respuestas en vivo están en pausa — hechos del catálogo y la llamada para ver si encaja.",
-    "greeting": "Soy la guía de RutinHQ. Recorro los tres sistemas que vendemos y el catálogo público. No cito precios ni invento términos — si es una pregunta sobre si encaja, agende 30 min.",
+    "greeting": "Soy la guía de RutinHQ. Recorro los cuatro sistemas que vendemos y el catálogo público. No cito precios ni invento términos — si es una pregunta sobre si encaja, agende 30 min.",
     "ctaBook": "Agendar 30 min",
     "emailCta": "Escribir a strategy@",
     "leadCta": "Enviar un resumen corto al equipo",

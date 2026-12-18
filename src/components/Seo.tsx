@@ -48,6 +48,7 @@ const OFFER_CATALOG_NAMES = [
   'Instalación STORE OS',
   'Sprint GTM OS',
   'Operación mensual',
+  'LOCAL OS',
 ] as const
 
 export function organizationNode(locale: 'en' | 'es' = 'en') {
@@ -67,12 +68,13 @@ export function organizationNode(locale: 'en' | 'es' = 'en') {
     },
     image: OG_IMAGE.hub,
     description: es
-      ? 'RutinHQ es un estudio de sistemas B2B. Instalamos GTM OS, STORE OS y NEXUS OS — sistemas operativos que los equipos poseen, no iguala mensual que desaparece.'
-      : 'RutinHQ is a B2B systems studio. We install GTM OS, STORE OS, and NEXUS OS — operating systems teams own, not retainers that vanish.',
+      ? 'RutinHQ es un estudio de sistemas B2B. Instalamos GTM OS, STORE OS, NEXUS OS y LOCAL OS — sistemas operativos que los equipos poseen, no iguala mensual que desaparece.'
+      : 'RutinHQ is a B2B systems studio. We install GTM OS, STORE OS, NEXUS OS, and LOCAL OS — operating systems teams own, not retainers that vanish.',
     knowsAbout: [
       'GTM OS',
       'STORE OS',
       'NEXUS OS',
+      'LOCAL OS',
       es ? 'prospección en frío B2B' : 'B2B outbound',
     ],
     sameAs: [LINKEDIN_URL],
@@ -272,8 +274,8 @@ export function hubJsonLd(
       name: 'RutinHQ',
       description:
         locale === 'es'
-          ? 'RutinHQ instala sistemas operativos B2B — GTM OS, STORE OS y NEXUS OS — que los equipos fundadores poseen.'
-          : 'RutinHQ installs B2B operating systems — GTM OS, STORE OS, and NEXUS OS — that founding teams own.',
+          ? 'RutinHQ instala sistemas operativos B2B — GTM OS, STORE OS, NEXUS OS y LOCAL OS — que los equipos fundadores poseen.'
+          : 'RutinHQ installs B2B operating systems — GTM OS, STORE OS, NEXUS OS, and LOCAL OS — that founding teams own.',
       inLanguage: ['en', 'es'],
       publisher: { '@id': `${SITE}/#organization` },
     },

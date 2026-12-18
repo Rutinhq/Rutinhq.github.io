@@ -42,7 +42,17 @@ export default function GtmOsPage() {
       />
 
       <Section first>
-        <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-primary">
+        <nav
+          aria-label="Breadcrumb"
+          className="font-mono text-[12px] uppercase tracking-[0.14em] text-muted-foreground"
+        >
+          <Link to={localized('/')} className="hover:text-foreground">
+            {t('common.home')}
+          </Link>
+          <span aria-hidden="true"> / </span>
+          <span className="text-foreground">{t('gtm.eyebrow')}</span>
+        </nav>
+        <p className="mt-4 font-mono text-[12px] uppercase tracking-[0.14em] text-primary">
           {t('gtm.eyebrow')}
         </p>
         <h1
@@ -93,7 +103,6 @@ export default function GtmOsPage() {
       <Section>
         <MonoTitle muted>{t('gtm.notWhat.title')}</MonoTitle>
         <BulletList items={notWhat} muted />
-        <Ctas className="mt-10" docsHref={DOCS_GTM_URL} mailtoHref={talkMailtoForPath(path)} />
         <p className="mt-10 max-w-2xl text-sm text-muted-foreground">
           {t('common.relatedReading')}{' '}
           <Link

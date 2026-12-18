@@ -13,15 +13,17 @@
     "docs": "Docs",
     "agents": "Agents",
     "skipToContent": "Skip to content",
-    "relatedReading": "Related reading:"
+    "relatedReading": "Related reading:",
+    "home": "Home"
   },
   "nav": {
-    "language": "Language"
+    "language": "Language",
+    "localOs": "LOCAL OS"
   },
   "hub": {
     "eyebrow": "RutinHQ systems",
     "headline": "Systems you own — not retainers that vanish.",
-    "subhead": "Three installable operating systems. Pick the bottleneck. One page, one SKU.",
+    "subhead": "Four installable operating systems. Pick the bottleneck. One page, one system.",
     "catalogNote": "Catalog curriculum also lives at",
     "catalogNoteAfter": "— this site sells one SKU at a time.",
     "blogNote": "Writing lives on the",
@@ -30,15 +32,15 @@
       "items": [
         {
           "q": "What does RutinHQ install?",
-          "a": "Three installable operating systems. Pick the bottleneck. One page, one SKU."
+          "a": "Four installable operating systems. Pick the bottleneck. One page, one system."
         },
         {
-          "q": "What are the three operating systems?",
-          "a": "GTM OS — B2B outbound that stays with your team, cold, ICP-filtered, milestone-gated. STORE OS — Shopify Admin audit + config so the store converts before you spend on ads. NEXUS OS — agentic marketing, Strategy → Social → Ads (Ads gated until creatives, mix, and budget are signed)."
+          "q": "What are the four operating systems?",
+          "a": "GTM OS — B2B outbound that stays with your team, cold, filtered to an ideal customer, with approval steps. STORE OS — Shopify admin audit and setup so the store converts before you spend on ads. NEXUS OS — agentic marketing, Strategy → Social → Ads (ads wait until creatives, mix, and budget are signed). LOCAL OS — for local businesses in Tijuana: whoever searches for you on Google can find you and book."
         },
         {
           "q": "Are these retainers?",
-          "a": "Systems you own — not retainers that vanish."
+          "a": "No. You pay to install a system that stays with your team. When the work is done, you keep it. There is no monthly retainer that disappears if you stop paying us."
         },
         {
           "q": "Where else does the catalog live?",
@@ -51,53 +53,53 @@
     "eyebrow": "GTM OS",
     "hero": {
       "headline": "Outbound that stays yours.",
-      "subhead": "A cold B2B prospecting system installed in your team — not a rented SDR that dies when the contract ends. Change language, filters, and angle; keep the core."
+      "subhead": "A cold B2B prospecting system installed in your team — not a hired salesperson who leaves when the contract ends. Change language, filters, and angle; keep the core."
     },
     "who": {
       "title": "For whom",
       "items": [
-        "Founder / CEO or ops lead in B2B",
-        "Already sell; bottleneck is repeatable pipeline",
-        "ICP-filtered cold email",
-        "First run always cold"
+        "Founder, CEO, or operations lead in a B2B company",
+        "You already sell; the bottleneck is a pipeline you can repeat",
+        "Cold email aimed at a defined ideal customer (ICP)",
+        "The first campaign is always cold outreach"
       ]
     },
     "notFor": {
       "title": "Not for",
       "items": [
-        "Pure ecom / B2C",
+        "Pure ecommerce / B2C",
         "“Just run ads”",
-        "Enterprise RFP with no outbound owner",
-        "Guaranteed-N-meetings buyers"
+        "Large-company bids with nobody owning outbound",
+        "Buyers who demand a guaranteed number of meetings"
       ]
     },
     "how": {
       "title": "How it works",
       "items": [
-        "M0 Sector research",
-        "M1 ICP + validation",
-        "M2 Messaging framework",
-        "M3 Sales playbook + gate",
-        "M4 Campaign activation",
-        "M5 Crawl / analysis",
-        "M6 Weekly KPIs (ongoing)",
-        "M7 Close + scale to next vertical"
+        "1) Research the sector",
+        "2) Define and validate the ideal customer (ICP)",
+        "3) Write the messaging",
+        "4) Write the sales guide and approval steps",
+        "5) Launch the campaign",
+        "6) Review replies and results",
+        "7) Weekly metrics (ongoing)",
+        "8) Close the vertical, then scale the next one"
       ]
     },
     "roles": {
       "title": "Roles",
       "items": [
-        "Commercial Architect designs and gates",
-        "Outbound Specialist runs sequences and classifies replies",
-        "HoD validates technical fit"
+        "Someone on the project designs the commercial system and the approval steps",
+        "A specialist runs the email sequences and sorts replies",
+        "A technical lead on your side confirms the system fits"
       ]
     },
     "reply": {
-      "title": "Reply protocol",
+      "title": "How we handle replies",
       "items": [
-        "Classify before you answer: open / question / referral / OOO / not interested / silence",
-        "One bump on silence — then discard",
-        "Discovery calls: the lead describes their process in their words — no feature pitch"
+        "Classify before you answer: open, question, referral, out of office, not interested, silence",
+        "One follow-up on silence — then stop",
+        "On discovery calls, the prospect describes their process in their words — no product pitch"
       ]
     },
     "outcomes": {
@@ -123,15 +125,15 @@
       "items": [
         {
           "q": "What is GTM OS?",
-          "a": "Outbound that stays yours. A cold B2B prospecting system installed in your team — not a rented SDR that dies when the contract ends. Change language, filters, and angle; keep the core."
+          "a": "Outbound that stays yours. A cold B2B prospecting system installed in your team — not a hired salesperson who leaves when the contract ends. Change language, filters, and angle; keep the core."
         },
         {
           "q": "Who is GTM OS for?",
-          "a": "Founder / CEO or ops lead in B2B. Already sell; bottleneck is repeatable pipeline. ICP-filtered cold email. First run always cold."
+          "a": "Founder, CEO, or operations lead in a B2B company that already sells and needs a repeatable pipeline. Cold email aimed at a defined ideal customer. The first campaign is always cold outreach."
         },
         {
           "q": "How does GTM OS work?",
-          "a": "Milestone-gated: M0 Sector research, M1 ICP + validation, M2 Messaging framework, M3 Sales playbook + gate, M4 Campaign activation, M5 Crawl / analysis, M6 Weekly KPIs (ongoing), M7 Close + scale to next vertical."
+          "a": "In eight steps with approvals: research the sector; define the ideal customer; write messaging; write the sales guide; launch; review results; weekly metrics; then close and scale the next vertical."
         },
         {
           "q": "What is GTM OS not?",
@@ -144,14 +146,14 @@
     "eyebrow": "STORE OS",
     "hero": {
       "headline": "Make the store convert before you buy ads.",
-      "subhead": "Replicable Shopify Admin audit + config — variants, price, weight, shipping — so ops friction stops killing conversion."
+      "subhead": "A repeatable Shopify admin audit and setup — variants, price, weight, shipping — so operational friction stops killing conversion."
     },
     "who": {
       "title": "For whom",
       "items": [
-        "Founder / ecom lead on DTC Shopify",
-        "Ops friction",
-        "Wants ads but store doesn’t convert yet"
+        "Founder or ecommerce lead on a direct-to-consumer Shopify store",
+        "Operational friction in the store",
+        "Wants ads but the store does not convert yet"
       ]
     },
     "notFor": {
@@ -159,32 +161,32 @@
       "items": [
         "Theme-only work",
         "Ads with no converting store",
-        "Creatives-only",
-        "Pure Plus enterprise with no Admin owner"
+        "Creatives only",
+        "Shopify Plus enterprise with nobody owning the admin"
       ]
     },
     "how": {
       "title": "How it works",
       "items": [
-        "1) Scorecard / Admin friction diagnosis",
+        "1) Diagnose friction in the Shopify admin",
         "2) Audit: variants, price, weight, shipping",
-        "3) Admin config to the mold (no theme file edits)",
-        "4) Delivery checklist + handoff",
+        "3) Configure the admin to the STORE OS pattern (no theme file edits)",
+        "4) Delivery list handed to your team",
         "5) Ads / creatives = out of scope (NEXUS OS)"
       ]
     },
     "outcomes": {
       "title": "Outcomes",
       "items": [
-        "Store that converts with less ops friction",
-        "Coherent Admin config",
+        "Store that converts with less operational friction",
+        "Coherent Shopify admin setup",
         "A base ready before ad spend"
       ]
     },
     "notWhat": {
       "title": "What it’s not",
       "items": [
-        "Theme / Dawn file editing",
+        "Editing Shopify theme files",
         "An ads agency",
         "Someone else’s catalog defaults or shipping rates",
         "Bots placing purchase orders"
@@ -195,19 +197,19 @@
       "items": [
         {
           "q": "What is STORE OS?",
-          "a": "Make the store convert before you buy ads. Replicable Shopify Admin audit + config — variants, price, weight, shipping — so ops friction stops killing conversion."
+          "a": "Make the store convert before you buy ads. A repeatable Shopify admin audit and setup — variants, price, weight, shipping — so operational friction stops killing conversion."
         },
         {
           "q": "Who is STORE OS for?",
-          "a": "Founder / ecom lead on DTC Shopify. Ops friction. Wants ads but store doesn’t convert yet."
+          "a": "Founder or ecommerce lead on a direct-to-consumer Shopify store with operational friction, who wants ads but the store does not convert yet."
         },
         {
           "q": "How does STORE OS work?",
-          "a": "1) Scorecard / Admin friction diagnosis. 2) Audit: variants, price, weight, shipping. 3) Admin config to the mold (no theme file edits). 4) Delivery checklist + handoff. 5) Ads / creatives = out of scope (NEXUS OS)."
+          "a": "1) Diagnose friction in the Shopify admin. 2) Audit: variants, price, weight, shipping. 3) Configure the admin, with no theme file edits. 4) Delivery list handed to your team. 5) Ads and creatives are out of scope (NEXUS OS)."
         },
         {
           "q": "What is STORE OS not?",
-          "a": "Theme / Dawn file editing. An ads agency. Someone else’s catalog defaults or shipping rates. Bots placing purchase orders."
+          "a": "Editing Shopify theme files. An ads agency. Someone else’s catalog defaults or shipping rates. Bots placing purchase orders."
         }
       ]
     }
@@ -320,11 +322,11 @@
   },
   "seo": {
     "hubTitle": "RutinHQ — systems you own",
-    "hubDescription": "Three installable operating systems — GTM OS, STORE OS, and NEXUS OS. Pick the bottleneck. One page, one SKU.",
+    "hubDescription": "Four installable operating systems — GTM OS, STORE OS, NEXUS OS, and LOCAL OS. Pick the bottleneck. One page, one system.",
     "gtmTitle": "RutinHQ — GTM OS — outbound that stays yours",
     "gtmDescription": "Outbound that stays yours. A cold B2B prospecting system installed in your team.",
     "storeTitle": "RutinHQ — STORE OS — convert before you buy ads",
-    "storeDescription": "Make the store convert before you buy ads. Replicable Shopify Admin audit + config.",
+    "storeDescription": "Make the store convert before you buy ads. A repeatable Shopify admin audit and setup.",
     "nexusTitle": "RutinHQ — NEXUS OS — paper first, Ads only when signed",
     "nexusDescription": "Agentic marketing — paper first, Ads only when signed. Strategy → Social → Ads.",
     "agentsTitle": "RutinHQ — agent catalog",
@@ -338,15 +340,15 @@
     "notFoundTitle": "RutinHQ — 404"
   },
   "guide": {
-    "launcher": "Ask RutinHQ Guide",
+    "launcher": "Ask which system fits",
     "uiName": "RutinHQ Guide",
-    "subtitle": "Commercial questions on GTM OS, STORE OS, and NEXUS OS.",
+    "subtitle": "Ask which of the four systems fits: GTM OS, STORE OS, NEXUS OS, or LOCAL OS.",
     "placeholder": "Ask about a system…",
     "send": "Send",
     "close": "Close",
     "thinking": "Checking the catalog…",
     "degradedNote": "Live answers are paused — catalog facts and the fit call.",
-    "greeting": "I'm RutinHQ Guide. I walk the three systems we sell and the public catalog. I don't quote prices or invent terms — if it's a fit question, book a 30-min call.",
+    "greeting": "I'm RutinHQ Guide. I walk the four systems we sell and the public catalog. I don't quote prices or invent terms — if it's a fit question, book a 30-min call.",
     "ctaBook": "Book a 30-min fit call",
     "emailCta": "Email strategy@",
     "leadCta": "Email a short brief to the team",

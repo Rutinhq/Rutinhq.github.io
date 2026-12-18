@@ -433,6 +433,8 @@ export function GuideWidget() {
           className="pointer-events-auto inline-flex h-11 items-center gap-2 border border-border bg-background px-3 text-[11px] shadow-[0_0_0_1px_#111] md:h-12 md:px-4 font-bold uppercase tracking-widest text-foreground hover:border-primary hover:text-primary"
           aria-expanded={false}
           aria-haspopup="dialog"
+          aria-label={copy('guide.subtitle')}
+          title={copy('guide.subtitle')}
         >
           <MessageSquare className="size-4 text-primary" />
           {copy('guide.launcher')}
