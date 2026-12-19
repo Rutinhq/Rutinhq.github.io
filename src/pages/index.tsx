@@ -11,10 +11,12 @@ import { DOCS_CATALOG_URL, talkMailtoForPath } from '@/lib/links'
 import { cn } from '@/lib/utils'
 
 const CARDS = [
-  { key: 'gtm', href: '/gtm-os', localize: true },
-  { key: 'store', href: '/store-os', localize: true },
-  { key: 'nexus', href: '/nexus-os', localize: true },
-  { key: 'local', href: '/negocios-locales', localize: false },
+  { key: 'gtm', href: '/gtm-os' },
+  { key: 'store', href: '/store-os' },
+  { key: 'nexus', href: '/nexus-os' },
+  { key: 'local', href: '/local-os' },
+  { key: 'business', href: '/business-os' },
+  { key: 'learn', href: '/learn-os' },
 ] as const
 
 export default function HubPage() {
@@ -50,17 +52,21 @@ export default function HubPage() {
       </Section>
 
       <Section>
-        <div className="grid grid-cols-1 md:grid-cols-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {CARDS.map((card, index) => (
             <article
               key={card.key}
               className={cn(
-                'flex flex-col py-8',
+                'flex h-full min-h-[18rem] flex-col py-8',
                 index > 0 && 'border-t border-border',
                 index % 2 === 1 && 'md:border-l md:border-border md:pl-8',
                 index % 2 === 0 && 'md:pr-8',
                 index < 2 && 'md:border-t-0',
                 index >= 2 && 'md:border-t md:border-border',
+                'lg:border-l-0 lg:pl-0 lg:pr-0',
+                index % 3 !== 0 && 'lg:border-l lg:border-border lg:pl-8',
+                index % 3 !== 2 && 'lg:pr-8',
+                index < 3 ? 'lg:border-t-0' : 'lg:border-t lg:border-border',
               )}
             >
               <h2 className="text-2xl font-heading font-extrabold tracking-[-0.03em]">
@@ -70,7 +76,7 @@ export default function HubPage() {
                 {t(`cards.${card.key}.thesis`)}
               </p>
               <Link
-                to={card.localize ? localized(card.href) : card.href}
+                to={localized(card.href)}
                 className={cn(buttonVariants({ size: 'lg' }), 'mt-8 self-start')}
               >
                 {t(`cards.${card.key}.cta`)}

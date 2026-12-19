@@ -4,14 +4,16 @@
 
 Canonical host: https://www.rutinhq.com/
 
-RutinHQ installs operating systems teams own. Four commercial systems. One page, one system. Pick the bottleneck.
+RutinHQ installs operating systems teams own. Public lines: GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, and LEARN OS. One page, one system. Pick the bottleneck.
 
 ## Products
 
 - [GTM OS](https://www.rutinhq.com/gtm-os): B2B outbound that stays with your team — cold, ICP-filtered, milestone-gated.
 - [STORE OS](https://www.rutinhq.com/store-os): Shopify Admin audit + config so the store converts before you spend on ads.
 - [NEXUS OS](https://www.rutinhq.com/nexus-os): Agentic marketing — Strategy → Social → Ads (Ads gated until creatives, mix, and budget are signed).
-- [LOCAL OS](https://www.rutinhq.com/negocios-locales): Para negocios locales. Que quien te busca en Google te encuentre y agende. En español.
+- [LOCAL OS](https://www.rutinhq.com/local-os): For brick-and-mortar local businesses that want to show up on Google, take calls and inquiries, and let clients book without extra steps. Spanish: https://www.rutinhq.com/negocios-locales
+- [BUSINESS OS](https://www.rutinhq.com/business-os): Analyze and validate a business idea with data and sources, then get a custom business plan. It comes from LEARN OS.
+- [LEARN OS](https://www.rutinhq.com/learn-os): Practical training in AI, agents, and real work systems: open content, workshops, 1:1 consulting, then BUSINESS OS and custom systems.
 
 ## Blog
 

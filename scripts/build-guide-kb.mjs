@@ -68,15 +68,45 @@ function localeSku(pack, idPrefix, key, url, title) {
 localeSku(localesEn, 'locale', 'gtm', 'https://www.rutinhq.com/gtm-os', 'GTM OS')
 localeSku(localesEn, 'locale', 'store', 'https://www.rutinhq.com/store-os', 'STORE OS')
 localeSku(localesEn, 'locale', 'nexus', 'https://www.rutinhq.com/nexus-os', 'NEXUS OS')
+localeSku(localesEn, 'locale', 'business', 'https://www.rutinhq.com/business-os', 'BUSINESS OS')
+addDoc(
+  'locale-learn',
+  'https://www.rutinhq.com/learn-os',
+  'LEARN OS (site copy)',
+  [
+    'LEARN OS',
+    localesEn.learn?.hero?.headline,
+    localesEn.learn?.hero?.subhead,
+    localesEn.cards?.learn?.thesis,
+  ]
+    .filter(Boolean)
+    .join('\n'),
+  'locale',
+)
 addDoc(
   'locale-local-os',
   'https://www.rutinhq.com/negocios-locales',
-  'LOCAL OS (site copy)',
+  'LOCAL OS (site copy ES)',
+  [
+    'LOCAL OS',
+    localesEs.cards?.local?.name,
+    localesEs.cards?.local?.thesis,
+    'Spanish landing for local businesses in Tijuana: Google profile, page, and online booking so new clients can find you and book. No brand redesign and no ads. English pair: https://www.rutinhq.com/local-os',
+  ]
+    .filter(Boolean)
+    .join('\n'),
+  'locale',
+)
+addDoc(
+  'locale-local-os-en',
+  'https://www.rutinhq.com/local-os',
+  'LOCAL OS (site copy EN)',
   [
     'LOCAL OS',
     localesEn.cards?.local?.name,
     localesEn.cards?.local?.thesis,
-    'Spanish-only landing for local businesses in Tijuana: Google profile, page, and online booking so new clients can find you and book. No brand redesign and no ads.',
+    localesEn.local?.hero?.headline,
+    localesEn.local?.hero?.subhead,
   ]
     .filter(Boolean)
     .join('\n'),
@@ -86,17 +116,32 @@ addDoc(
   'locale-hub',
   'https://www.rutinhq.com/',
   'RutinHQ hub (site copy)',
-  [localesEn.hub?.headline, localesEn.hub?.subhead, localesEn.cards?.gtm?.thesis, localesEn.cards?.store?.thesis, localesEn.cards?.nexus?.thesis, localesEn.cards?.local?.thesis].filter(Boolean).join('\n'),
+  [localesEn.hub?.headline, localesEn.hub?.subhead, localesEn.cards?.gtm?.thesis, localesEn.cards?.store?.thesis, localesEn.cards?.nexus?.thesis, localesEn.cards?.local?.thesis, localesEn.cards?.business?.thesis, localesEn.cards?.learn?.thesis].filter(Boolean).join('\n'),
   'locale',
 )
 localeSku(localesEs, 'locale-es', 'gtm', 'https://www.rutinhq.com/es/gtm-os', 'GTM OS')
 localeSku(localesEs, 'locale-es', 'store', 'https://www.rutinhq.com/es/store-os', 'STORE OS')
 localeSku(localesEs, 'locale-es', 'nexus', 'https://www.rutinhq.com/es/nexus-os', 'NEXUS OS')
+localeSku(localesEs, 'locale-es', 'business', 'https://www.rutinhq.com/es/business-os', 'BUSINESS OS')
+addDoc(
+  'locale-es-learn',
+  'https://www.rutinhq.com/es/learn-os',
+  'LEARN OS (site copy ES)',
+  [
+    'LEARN OS',
+    localesEs.learn?.hero?.headline,
+    localesEs.learn?.hero?.subhead,
+    localesEs.cards?.learn?.thesis,
+  ]
+    .filter(Boolean)
+    .join('\n'),
+  'locale',
+)
 addDoc(
   'locale-es-hub',
   'https://www.rutinhq.com/es',
   'RutinHQ hub (site copy ES)',
-  [localesEs.hub?.headline, localesEs.hub?.subhead, localesEs.cards?.gtm?.thesis, localesEs.cards?.store?.thesis, localesEs.cards?.nexus?.thesis, localesEs.cards?.local?.thesis].filter(Boolean).join('\n'),
+  [localesEs.hub?.headline, localesEs.hub?.subhead, localesEs.cards?.gtm?.thesis, localesEs.cards?.store?.thesis, localesEs.cards?.nexus?.thesis, localesEs.cards?.local?.thesis, localesEs.cards?.business?.thesis, localesEs.cards?.learn?.thesis].filter(Boolean).join('\n'),
   'locale',
 )
 

@@ -284,6 +284,14 @@ export default defineConfig(({ command }) => ({
               test: /src[\\/]pages[\\/]negocios-locales\.tsx$/,
             },
             {
+              name: 'page-business-os',
+              test: /src[\\/]pages[\\/]business-os\.tsx$/,
+            },
+            {
+              name: 'page-learn-os',
+              test: /src[\\/]pages[\\/]learn-os\.tsx$/,
+            },
+            {
               name: 'page-blog',
               test: /src[\\/]pages[\\/]blog\.tsx$/,
             },

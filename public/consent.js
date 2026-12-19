@@ -67,6 +67,7 @@
 
   function lang() {
     if (/^\/negocios-locales(\/|$)/.test(location.pathname)) return 'es'
+    if (/^\/local-os(\/|$)/.test(location.pathname)) return 'en'
     return /^\/es(\/|$)/.test(location.pathname) ? 'es' : 'en'
   }
 
