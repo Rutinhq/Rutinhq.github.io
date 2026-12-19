@@ -1733,6 +1733,28 @@ if (!fs.readFileSync('dist/prerender/es.html', 'utf8').includes('href="/negocios
   console.error('dist/prerender/es.html must link the LOCAL OS card to /negocios-locales.')
   process.exit(1)
 }
+for (const href of ['/es/gtm-os', '/es/store-os', '/es/nexus-os']) {
+  if (!localOsHtml.includes(`href="${href}"`)) {
+    console.error(`${localOsShell} header/footer must link LOCAL OS visitors to ${href}.`)
+    process.exit(1)
+  }
+}
+const reverseLocalOsShells = [
+  'dist/index.html',
+  'dist/prerender/gtm-os.html',
+  'dist/prerender/store-os.html',
+  'dist/prerender/nexus-os.html',
+]
+for (const file of reverseLocalOsShells) {
+  if (!fs.readFileSync(file, 'utf8').includes('href="/negocios-locales"')) {
+    console.error(`${file} must keep a reverse link to /negocios-locales.`)
+    process.exit(1)
+  }
+}
+if (!headerSource.includes('OS_NAV') || !footerSource.includes('OS_NAV')) {
+  console.error('Header and Footer must share OS_NAV for the four public OS lines.')
+  process.exit(1)
+}
 
 const hubHtml = fs.readFileSync('dist/index.html', 'utf8')
 if (/TalkTalk/i.test(hubHtml)) {
@@ -2154,7 +2176,7 @@ if (footerSource.includes('ONE_PAGER_URL') || /\bDOCS_URL\b/.test(footerSource))
 }
 if (
   !footerSource.includes('DOCS_CATALOG_URL') ||
-  !footerSource.includes('LOCAL_OS_PATH') ||
+  !footerSource.includes('OS_NAV') ||
   !footerSource.includes("localized('/blog')") ||
   !footerSource.includes("localized('/agents')") ||
   !footerSource.includes('CALENDLY_URL') ||

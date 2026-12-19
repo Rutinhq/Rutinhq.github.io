@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { EmailLink } from '@/components/EmailLink'
-import { LOCAL_OS_PATH } from '@/lib/i18n/paths'
+import { OS_NAV, osNavHref } from '@/lib/i18n/paths'
 import { usePageLocale } from '@/lib/i18n/usePageLocale'
 import {
   CALENDLY_URL,
@@ -13,7 +13,7 @@ import {
 
 export function Footer() {
   const { t } = useTranslation()
-  const { localized } = usePageLocale()
+  const { locale, localized } = usePageLocale()
 
   return (
     <footer className="relative z-10 border-t border-border bg-background pt-10 pb-[calc(6rem+env(safe-area-inset-bottom))] md:py-10">
@@ -34,9 +34,15 @@ export function Footer() {
           </a>
         </p>
         <nav className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Link to={LOCAL_OS_PATH} className="hover:text-foreground">
-            {t('nav.localOs')}
-          </Link>
+          {OS_NAV.map((item) => (
+            <Link
+              key={item.key}
+              to={osNavHref(item, locale)}
+              className="hover:text-foreground"
+            >
+              {t(`nav.${item.key}`)}
+            </Link>
+          ))}
           <a
             href={DOCS_CATALOG_URL}
             target="_blank"

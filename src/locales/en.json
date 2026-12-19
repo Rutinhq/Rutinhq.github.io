@@ -18,6 +18,10 @@
   },
   "nav": {
     "language": "Language",
+    "systems": "Systems",
+    "gtmOs": "GTM OS",
+    "storeOs": "STORE OS",
+    "nexusOs": "NEXUS OS",
     "localOs": "LOCAL OS"
   },
   "hub": {

@@ -10,6 +10,15 @@ export const STORE_PATHS = { en: '/store-os', es: '/es/store-os' } as const
 export const NEXUS_PATHS = { en: '/nexus-os', es: '/es/nexus-os' } as const
 /** Spanish-only LOCAL OS landing. Never prefix /es. */
 export const LOCAL_OS_PATH = '/negocios-locales'
+
+/** Public OS lines in hub-card order. LOCAL OS stays unprefixed. */
+export const OS_NAV = [
+  { key: 'gtmOs', path: '/gtm-os' },
+  { key: 'storeOs', path: '/store-os' },
+  { key: 'nexusOs', path: '/nexus-os' },
+  { key: 'localOs', path: LOCAL_OS_PATH },
+] as const
+
 export const BLOG_PATHS = { en: '/blog', es: '/es/blog' } as const
 export const AGENTS_PATHS = { en: '/agents', es: '/es/agents' } as const
 export const AGENTS_AUTH_PATHS = {
@@ -74,6 +83,20 @@ export function hubPath(lang: PageLocale): string {
 
 export function skuPath(sku: SkuSlug, lang: PageLocale): string {
   return withLocale(`/${sku}`, lang)
+}
+
+export function osNavHref(
+  item: (typeof OS_NAV)[number],
+  lang: PageLocale,
+): string {
+  return withLocale(item.path, lang)
+}
+
+export function isOsNavActive(
+  item: (typeof OS_NAV)[number],
+  pathname: string,
+): boolean {
+  return stripLocalePrefix(pathname) === item.path
 }
 
 export function useLocale() {
