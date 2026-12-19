@@ -25,7 +25,19 @@ if (policy.email !== 'strategy@rutinhq.com') {
   process.exit(1)
 }
 
-const requiredPaths = ['/', '/gtm-os', '/store-os', '/nexus-os', '/negocios-locales', '/es']
+const requiredPaths = [
+  '/',
+  '/gtm-os',
+  '/store-os',
+  '/nexus-os',
+  '/negocios-locales',
+  '/local-os',
+  '/business-os',
+  '/learn-os',
+  '/es',
+  '/es/business-os',
+  '/es/learn-os',
+]
 if (requiredPaths.some((p) => !policy.widgetPaths.includes(p))) {
   console.error('guide widgetPaths must cover hub + LPs (EN/ES)')
   process.exit(1)

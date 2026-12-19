@@ -48,6 +48,26 @@ const shells = [
     h1: 'Tus clientes ya te recomiendan. Hagamos que los nuevos puedan agendar.',
   },
   {
+    file: 'dist/prerender/local-os.html',
+    h1: 'Your clients already recommend you. Let’s make it possible for new ones to book.',
+  },
+  {
+    file: 'dist/prerender/business-os.html',
+    h1: 'Before you invest, know with data whether the idea has a future.',
+  },
+  {
+    file: 'dist/prerender/es-business-os.html',
+    h1: 'Antes de invertir, sepa con datos si su idea tiene futuro.',
+  },
+  {
+    file: 'dist/prerender/learn-os.html',
+    h1: 'Learn AI to run the business, not to collect theory.',
+  },
+  {
+    file: 'dist/prerender/es-learn-os.html',
+    h1: 'Aprenda IA para operar su negocio, no para coleccionar teoría.',
+  },
+  {
     file: 'dist/prerender/blog.html',
     h1: 'Systems you own — filtered for founders who install, not rent',
   },

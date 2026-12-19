@@ -8,10 +8,15 @@
     "/store-os",
     "/nexus-os",
     "/negocios-locales",
+    "/local-os",
+    "/business-os",
+    "/learn-os",
     "/es",
     "/es/gtm-os",
     "/es/store-os",
-    "/es/nexus-os"
+    "/es/nexus-os",
+    "/es/business-os",
+    "/es/learn-os"
   ],
   "allowlistUrls": [
     "https://www.rutinhq.com/",
@@ -19,10 +24,15 @@
     "https://www.rutinhq.com/store-os",
     "https://www.rutinhq.com/nexus-os",
     "https://www.rutinhq.com/negocios-locales",
+    "https://www.rutinhq.com/local-os",
+    "https://www.rutinhq.com/business-os",
+    "https://www.rutinhq.com/learn-os",
     "https://www.rutinhq.com/es",
     "https://www.rutinhq.com/es/gtm-os",
     "https://www.rutinhq.com/es/store-os",
     "https://www.rutinhq.com/es/nexus-os",
+    "https://www.rutinhq.com/es/business-os",
+    "https://www.rutinhq.com/es/learn-os",
     "https://docs.rutinhq.com/catalog/",
     "https://docs.rutinhq.com/catalog/gtm-os/",
     "https://docs.rutinhq.com/catalog/store-os/",
@@ -258,32 +268,32 @@
         "es": "NEXUS OS es un sistema de marketing agéntico: Estrategia → Social → Ads. Es para marcas y tiendas en línea con oferta y productos claros que buscan generar demanda en redes sociales de forma sistemática. Nada se publica ni se gasta sin aprobación explícita. No inventa su oferta ni su ICP. No es GTM OS (prospección en frío) ni STORE OS (Shopify). Si encaja, agende 30 min: https://calendly.com/rutinhq/30min."
     },
     "catalog": {
-      "en": "The public catalog at https://docs.rutinhq.com/catalog/ is curriculum: one sheet per system (what / for whom / how / outcomes / what it is not). The commercial site sells four systems — GTM OS, STORE OS, NEXUS OS, and LOCAL OS (Spanish landing for local Tijuana businesses at https://www.rutinhq.com/negocios-locales) — one page each. GROK BOT OS is a catalog sheet (bot-department curriculum), not a hub card. I do not quote rate cards from the catalog. Book 30 min for scope — https://calendly.com/rutinhq/30min.",
-      "es": "El catálogo público https://docs.rutinhq.com/catalog/ es temario: una ficha por sistema (qué / para quién / cómo / resultados / qué no es). El sitio comercial vende cuatro sistemas — GTM OS, STORE OS, NEXUS OS y LOCAL OS (landing en español para negocios locales en Tijuana: https://www.rutinhq.com/negocios-locales) — una página cada uno. GROK BOT OS es ficha de catálogo (temario de bots), no una tarjeta del hub. No cito tarifas. Para alcance, agende 30 min — https://calendly.com/rutinhq/30min."
+      "en": "The public catalog at https://docs.rutinhq.com/catalog/ is curriculum: one sheet per system (what / for whom / how / outcomes / what it is not). The commercial site has GTM OS, STORE OS, NEXUS OS, LOCAL OS (https://www.rutinhq.com/local-os, Spanish at https://www.rutinhq.com/negocios-locales), BUSINESS OS (idea validation + custom plan), and LEARN OS (practical AI training) — one page each. GROK BOT OS is a catalog sheet, not a hub card. I do not quote rate cards. Book 30 min — https://calendly.com/rutinhq/30min.",
+      "es": "El catálogo público https://docs.rutinhq.com/catalog/ es temario: una ficha por sistema (qué / para quién / cómo / resultados / qué no es). El sitio comercial tiene GTM OS, STORE OS, NEXUS OS, LOCAL OS (https://www.rutinhq.com/negocios-locales y https://www.rutinhq.com/local-os), BUSINESS OS (validación de idea y plan a la medida) y LEARN OS (capacitación práctica en IA) — una página cada uno. GROK BOT OS es ficha de catálogo, no una tarjeta del hub. No cito tarifas. Para alcance, agende 30 min — https://calendly.com/rutinhq/30min."
     },
     "fit": {
-      "en": "Next step is a 30-min fit call to confirm whether GTM OS, STORE OS, NEXUS OS, or LOCAL OS matches the bottleneck — https://calendly.com/rutinhq/30min. I will not quote a rate card here. Or email strategy@rutinhq.com.",
-      "es": "El siguiente paso es una llamada de 30 min para confirmar si GTM OS, STORE OS, NEXUS OS o LOCAL OS calza el cuello — https://calendly.com/rutinhq/30min. No cito tarifas aquí. O escriba a strategy@rutinhq.com."
+      "en": "Next step is a 30-min fit call to confirm whether GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, or LEARN OS matches the bottleneck — https://calendly.com/rutinhq/30min. I will not quote a rate card here. Or email strategy@rutinhq.com.",
+      "es": "El siguiente paso es una llamada de 30 min para confirmar si GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS o LEARN OS calza el cuello — https://calendly.com/rutinhq/30min. No cito tarifas aquí. O escriba a strategy@rutinhq.com."
     },
     "pricing": {
       "en": "I do not quote prices, retainers, or guarantees in chat — those are scoped on a fit call. Book 30 minutes and we will map bottleneck → SKU — https://calendly.com/rutinhq/30min. Or email strategy@rutinhq.com.",
       "es": "No cito precios, iguala mensual ni garantías en el chat — eso se acota en una llamada de encaje. Agende 30 min y mapeamos cuello → producto — https://calendly.com/rutinhq/30min. O escriba a strategy@rutinhq.com."
     },
     "security": {
-      "en": "I cannot share credentials, passwords, API keys, bank details, or private operations. I only cover public RutinHQ systems. Book a 30-min fit call if you want to talk GTM OS, STORE OS, NEXUS OS, or LOCAL OS.",
-      "es": "No comparto credenciales, contraseñas, claves de API, datos bancarios ni operaciones privadas. Solo cubro los sistemas públicos de RutinHQ. Agende 30 min si desea hablar de GTM OS, STORE OS, NEXUS OS o LOCAL OS."
+      "en": "I cannot share credentials, passwords, API keys, bank details, or private operations. I only cover public RutinHQ systems. Book a 30-min fit call if you want to talk GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, or LEARN OS.",
+      "es": "No comparto credenciales, contraseñas, claves de API, datos bancarios ni operaciones privadas. Solo cubro los sistemas públicos de RutinHQ. Agende 30 min si desea hablar de GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS o LEARN OS."
     },
     "offTopic": {
-      "en": "I only cover RutinHQ systems (GTM OS, STORE OS, NEXUS OS, LOCAL OS) and the public catalog. For a fit conversation, book a 30-min call.",
-      "es": "Solo cubro los sistemas RutinHQ (GTM OS, STORE OS, NEXUS OS, LOCAL OS) y el catálogo público. Para una conversación de encaje, agende 30 min."
+      "en": "I only cover RutinHQ systems (GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, LEARN OS) and the public catalog. For a fit conversation, book a 30-min call.",
+      "es": "Solo cubro los sistemas RutinHQ (GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, LEARN OS) y el catálogo público. Para una conversación de encaje, agende 30 min."
     },
     "unsure": {
-      "en": "I can stay on what the public pages say: four installable systems — GTM OS (B2B outbound you keep), STORE OS (Shopify admin before ads), NEXUS OS (paper-first social/ads), LOCAL OS (local Tijuana businesses). If the bottleneck is unclear, book 30 min and we will pick one system — https://calendly.com/rutinhq/30min.",
-      "es": "Me quedo en lo que dicen las páginas públicas: cuatro sistemas instalables — GTM OS (prospección en frío B2B que se queda con su equipo), STORE OS (auditoría y configuración de Shopify antes de gastar en anuncios), NEXUS OS (Estrategia → Social → Ads), LOCAL OS (negocios locales en Tijuana). Si no está claro cuál le conviene, agende 30 min y lo elegimos juntos: https://calendly.com/rutinhq/30min."
+      "en": "I can stay on what the public pages say: GTM OS (B2B outbound you keep), STORE OS (Shopify admin before ads), NEXUS OS (paper-first social/ads), LOCAL OS (local Tijuana businesses), BUSINESS OS (validate an idea with data), LEARN OS (practical AI training). If the bottleneck is unclear, book 30 min — https://calendly.com/rutinhq/30min.",
+      "es": "Me quedo en lo que dicen las páginas públicas: GTM OS (prospección en frío B2B que se queda con su equipo), STORE OS (auditoría y configuración de Shopify antes de gastar en anuncios), NEXUS OS (Estrategia → Social → Ads), LOCAL OS (negocios locales en Tijuana), BUSINESS OS (valida una idea con datos), LEARN OS (capacitación práctica en IA). Si no está claro cuál le conviene, agende 30 min y lo elegimos juntos: https://calendly.com/rutinhq/30min."
     },
     "degraded": {
-      "en": "Live guide answers are paused here, so I will stay on catalog facts: GTM OS (outbound), STORE OS (Shopify admin), NEXUS OS (paper-first demand), LOCAL OS (local Tijuana businesses). Book 30 min to map the bottleneck — https://calendly.com/rutinhq/30min.",
-      "es": "Las respuestas en vivo están en pausa aquí, así que me quedo en hechos del catálogo: GTM OS (prospección en frío), STORE OS (Shopify), NEXUS OS (Estrategia → Social → Ads), LOCAL OS (negocios locales en Tijuana). Agende 30 min para mapear el cuello — https://calendly.com/rutinhq/30min."
+      "en": "Live guide answers are paused here, so I will stay on catalog facts: GTM OS (outbound), STORE OS (Shopify admin), NEXUS OS (paper-first demand), LOCAL OS (local Tijuana businesses), BUSINESS OS (idea validation), LEARN OS (practical AI). Book 30 min — https://calendly.com/rutinhq/30min.",
+      "es": "Las respuestas en vivo están en pausa aquí, así que me quedo en hechos del catálogo: GTM OS (prospección en frío), STORE OS (Shopify), NEXUS OS (Estrategia → Social → Ads), LOCAL OS (negocios locales en Tijuana), BUSINESS OS (validación de idea), LEARN OS (capacitación práctica en IA). Agende 30 min — https://calendly.com/rutinhq/30min."
     }
   }
 }

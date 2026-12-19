@@ -22,12 +22,14 @@
     "gtmOs": "GTM OS",
     "storeOs": "STORE OS",
     "nexusOs": "NEXUS OS",
-    "localOs": "LOCAL OS"
+    "localOs": "LOCAL OS",
+    "businessOs": "BUSINESS OS",
+    "learnOs": "LEARN OS"
   },
   "hub": {
     "eyebrow": "Sistemas RutinHQ",
     "headline": "Sistemas que usted posee — no iguala mensual que desaparece.",
-    "subhead": "Cuatro sistemas operativos instalables. Elija el cuello de botella. Una página, un sistema.",
+    "subhead": "Sistemas operativos instalables, validación de ideas y la rama educativa. Elija el cuello de botella. Una página, un sistema.",
     "catalogNote": "El temario del catálogo también vive en",
     "catalogNoteAfter": "— este sitio vende un producto a la vez.",
     "blogNote": "Los textos viven en el",
@@ -36,11 +38,11 @@
       "items": [
         {
           "q": "¿Qué instala RutinHQ?",
-          "a": "Cuatro sistemas operativos instalables. Elija el cuello de botella. Una página, un sistema."
+          "a": "Sistemas operativos instalables, validación de ideas y la rama educativa. Elija el cuello de botella. Una página, un sistema."
         },
         {
-          "q": "¿Cuáles son los cuatro sistemas operativos?",
-          "a": "GTM OS — prospección en frío B2B que se queda con su equipo, en frío, filtrado por perfil de cliente ideal (ICP), con etapas con aprobación. STORE OS — auditoría y configuración del panel de Shopify para que la tienda convierta antes de gastar en anuncios. NEXUS OS — marketing agéntico, Estrategia → Social → Ads (anuncios con etapas de aprobación hasta que apruebe las creatividades, la mezcla y el presupuesto). LOCAL OS — para negocios locales en Tijuana: que quien le busca en Google le encuentre y reserve."
+          "q": "¿Cuáles son las líneas públicas?",
+          "a": "GTM OS — prospección en frío B2B que se queda con su equipo. STORE OS — auditoría y configuración del panel de Shopify para que la tienda convierta antes de gastar en anuncios. NEXUS OS — marketing agéntico, Estrategia → Social → Ads. LOCAL OS — para negocios locales físicos que quieren aparecer en Google, recibir llamadas o contactos y agendar sin complicaciones. BUSINESS OS — analiza y valida una idea de negocio con datos y fuentes, y entrega un plan a la medida. LEARN OS — rama educativa: capacitación práctica en IA, agentes y sistemas reales de trabajo."
         },
         {
           "q": "¿Esto es una iguala mensual?",
@@ -288,6 +290,286 @@
       ]
     }
   },
+  "local": {
+    "eyebrow": "LOCAL OS",
+    "ctaPrimary": "Pide tu diagnóstico",
+    "ctaEmail": "Escríbenos",
+    "hero": {
+      "headline": "Tus clientes ya te recomiendan. Hagamos que los nuevos puedan agendar.",
+      "subhead": "Configuramos tu perfil de Google, tu página y tu agenda para que quien te busca en Tijuana te encuentre, entienda lo que haces y reserve sin tener que llamarte tres veces. Sin rediseño de tu marca, sin anuncios y sin contratos eternos."
+    },
+    "problems": {
+      "title": "Lo que vemos en muchos negocios de Tijuana",
+      "note": "Cada una de esas fallas es una cita que se va con la competencia.",
+      "items": [
+        "Tienen cientos de reseñas buenas, pero su perfil de Google no enlaza a ninguna página, o solo a Facebook.",
+        "Piden cita, pero no hay forma de agendar en línea: todo depende de que alguien conteste el teléfono.",
+        "Tienen sitio, pero tiene fallas que nadie ve: un mapa que marca otra ciudad, botones que no llevan a ningún lado o una etiqueta que le pide a Google no mostrarlo."
+      ]
+    },
+    "whatWeDo": {
+      "title": "Qué hacemos",
+      "items": [
+        "Tu perfil de Google completo: servicios, horarios, fotos y enlace a tu página.",
+        "Una página clara con tus servicios, precios de referencia y un solo botón para agendar.",
+        "Agenda en línea conectada a tu WhatsApp y a tu calendario, con recordatorios.",
+        "Textos que explican lo que haces en palabras de tus clientes.",
+        "Si atiendes a clientes de Estados Unidos, la página también en inglés."
+      ]
+    },
+    "notWhat": {
+      "title": "Qué no hacemos",
+      "body": "No hacemos logos, diseño gráfico ni branding, y no manejamos anuncios. Trabajamos con lo que ya tienes y lo dejamos funcionando."
+    },
+    "how": {
+      "title": "Cómo trabajamos",
+      "note": "Sistemas que son tuyos, no servicios que desaparecen.",
+      "items": [
+        {
+          "title": "Diagnóstico",
+          "body": "revisamos cómo te encuentra un cliente nuevo y te decimos qué te está costando citas. $3,900 MXN + IVA; se descuenta si contratas la implementación."
+        },
+        {
+          "title": "Arreglo",
+          "body": "configuramos lo que encontramos, con un precio cerrado antes de empezar."
+        },
+        {
+          "title": "Queda en tus manos",
+          "body": "todo se queda a tu nombre y te enseñamos a usarlo. Si quieres, lo revisamos cada mes."
+        }
+      ]
+    },
+    "who": {
+      "title": "Para quién es",
+      "items": [
+        "Consultorios, clínicas, veterinarias, ópticas, estéticas, estudios, despachos y talleres de Tijuana.",
+        "Negocios que ya tienen clientes contentos y quieren que los nuevos lleguen sin depender de anuncios."
+      ]
+    },
+    "notFor": {
+      "title": "No es para ti si",
+      "items": [
+        "Tienes una franquicia con marketing corporativo o tu agenda ya está llena por semanas."
+      ]
+    },
+    "prices": {
+      "title": "Precios (En pesos mexicanos, más IVA)",
+      "items": [
+        {
+          "title": "Diagnóstico",
+          "body": "$3,900 MXN + IVA (se descuenta si contratas la implementación)"
+        },
+        {
+          "title": "LOCAL OS (implementación completa)",
+          "body": "desde $14,900 MXN + IVA"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        {
+          "q": "¿Tengo que cambiar mi logo o mi diseño?",
+          "a": "No. Trabajamos con tu imagen actual."
+        },
+        {
+          "q": "¿Me amarran a un contrato?",
+          "a": "No. El arreglo es de pago único. La revisión mensual es opcional y se cancela cuando quieras."
+        },
+        {
+          "q": "¿Qué necesito darles?",
+          "a": "Acceso a tu perfil de Google y a tu página, si la tienes. Todo sigue a tu nombre."
+        },
+        {
+          "q": "¿Cuánto tarda?",
+          "a": "El diagnóstico te lo entregamos en 3 días hábiles. El arreglo toma de 1 a 3 semanas, según lo que incluya, y te damos la fecha antes de empezar."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contacto",
+      "line": "RutinHQ · Tijuana, Baja California"
+    }
+  },
+  "business": {
+    "eyebrow": "BUSINESS OS",
+    "hero": {
+      "headline": "Antes de invertir, sepa con datos si su idea tiene futuro.",
+      "subhead": "Servicio 1:1 que analiza una idea de negocio, la valida con datos y fuentes, y entrega un plan de negocios a la medida para ejecutarla de forma rentable. Nace de LEARN OS: ahí se capacita; aquí se decide con evidencia."
+    },
+    "who": {
+      "title": "Para quién",
+      "items": [
+        "Emprendedores, profesionistas y dueños de negocio con una idea o una expansión por validar",
+        "Alumnos de LEARN OS que quieren pasar de la capacitación a una decisión",
+        "Quien acepta una recomendación basada en datos, incluso si la respuesta es no seguir"
+      ]
+    },
+    "notFor": {
+      "title": "No es para",
+      "items": [
+        "Quien busca un logo, una campaña o un sitio sin validar la idea",
+        "Quien exige una garantía de ventas o un número de clientes",
+        "Ideas ilícitas o sin una decisión pendiente de invertir, lanzar o cambiar"
+      ]
+    },
+    "how": {
+      "title": "Cómo funciona",
+      "items": [
+        "1) Levantamiento: sesión 1:1, hipótesis de negocio e hipótesis críticas",
+        "2) Investigación con fuentes: demanda, competencia, precios publicados y economía local, citadas",
+        "3) Análisis: mercado, oferta, cliente ideal y escenarios",
+        "4) Modelo económico: inversión, costos, punto de equilibrio y matriz de riesgo",
+        "5) Plan de negocios a la medida y sesión de entrega 1:1"
+      ]
+    },
+    "outcomes": {
+      "title": "Qué se lleva",
+      "items": [
+        "Una decisión fundada: seguir, ajustar o no seguir",
+        "Plan de negocios a la medida, no una plantilla genérica",
+        "Investigación con fuentes y formatos listos para ejecutar",
+        "Puente natural a LOCAL OS, STORE OS o GTM OS cuando el negocio ya opera"
+      ]
+    },
+    "notWhat": {
+      "title": "Qué no es",
+      "items": [
+        "No es una agencia de anuncios ni un rediseño de marca",
+        "No publica tarifas ni promete resultados de ventas",
+        "No sustituye LEARN OS: LEARN OS capacita; BUSINESS OS decide con datos"
+      ]
+    },
+    "learnBridge": "La entrada educativa es",
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        {
+          "q": "¿Qué es BUSINESS OS?",
+          "a": "Un servicio 1:1 de RutinHQ que analiza una idea de negocio, la valida con datos y fuentes, y entrega un plan de negocios a la medida. Nace de LEARN OS."
+        },
+        {
+          "q": "¿Qué pregunta responde?",
+          "a": "¿Mi idea es viable y cómo la ejecuto con datos? Es el paso anterior a operar o invertir."
+        },
+        {
+          "q": "¿Publican precios aquí?",
+          "a": "No. El alcance se confirma en una llamada de 30 min. No hay tarifas, descuentos ni garantías en esta página."
+        },
+        {
+          "q": "¿Qué relación tiene con LEARN OS?",
+          "a": "LEARN OS es la rama educativa: contenido, talleres y consultoría 1:1. BUSINESS OS se ofrece cuando ya hay una idea concreta que validar."
+        }
+      ]
+    }
+  },
+  "learn": {
+    "eyebrow": "LEARN OS",
+    "hero": {
+      "headline": "Aprenda IA para operar su negocio, no para coleccionar teoría.",
+      "subhead": "Rama educativa de RutinHQ: capacitación práctica en IA, agentes y sistemas reales de trabajo. De usar la IA por encima a operar flujos que ahorran horas desde la primera semana. Cero relleno. Cero humo."
+    },
+    "outcomes": {
+      "title": "Qué va a aprender",
+      "items": [
+        {
+          "title": "Agentes que trabajan",
+          "body": "Dejar de preguntarle a un chat y pasar a agentes con un trabajo definido, un resultado y un dueño."
+        },
+        {
+          "title": "Flujos que ahorran horas",
+          "body": "Conectar modelos, documentos y herramientas para que el trabajo repetido deje de vivir en su cabeza."
+        },
+        {
+          "title": "Sistemas, no trucos",
+          "body": "Usar las mismas líneas que opera RutinHQ: documentos, automatización, tienda y presencia local."
+        }
+      ]
+    },
+    "tools": {
+      "title": "Agentes de IA y aplicaciones que aprenderá a dominar",
+      "subhead": "Logos y una línea práctica por herramienta. Lo que importa es para qué la usa en su negocio, no el nombre de moda.",
+      "groups": [
+        {
+          "title": "Modelos y asistentes de IA",
+          "items": [
+            { "id": "chatgpt", "name": "ChatGPT", "line": "Redactar, clasificar y convertir trabajo suelto en instrucciones repetibles." },
+            { "id": "claude", "name": "Claude", "line": "Leer documentos largos, redactar con criterio y preparar entregables limpios." },
+            { "id": "grok", "name": "Grok", "line": "Investigar en vivo, contrastar fuentes y decidir con contexto actual." },
+            { "id": "gemini", "name": "Gemini", "line": "Trabajar con Google Workspace: correo, documentos y datos en el mismo flujo." }
+          ]
+        },
+        {
+          "title": "Agentes y automatización",
+          "items": [
+            { "id": "cursor", "name": "Cursor", "line": "Construir y corregir sistemas con un agente de código, sin teatro técnico." },
+            { "id": "make", "name": "Make", "line": "Orquestar flujos entre aplicaciones: un disparador, un trabajo, un resultado." },
+            { "id": "zapier", "name": "Zapier", "line": "Conectar las herramientas que ya usa para que dejen de depender de copiar y pegar." },
+            { "id": "elevenlabs", "name": "ElevenLabs", "line": "Voz y audio para contenidos, avisos y demos sin un estudio." }
+          ]
+        },
+        {
+          "title": "Operación y negocio",
+          "items": [
+            { "id": "notion", "name": "Notion", "line": "Base de operación: procesos, bases y tableros que el equipo sí usa." },
+            { "id": "google", "name": "Google Workspace", "line": "Correo, calendario, documentos y archivos como sistema, no como cajón." },
+            { "id": "shopify", "name": "Shopify", "line": "El panel de la tienda: catálogo, pedidos y datos listos antes de anuncios." },
+            { "id": "canva", "name": "Canva", "line": "Piezas claras para redes y ventas, con una voz de marca estable." },
+            { "id": "github", "name": "GitHub", "line": "Historial, versiones y trabajo en equipo sobre lo que sí es código." },
+            { "id": "cloudflare", "name": "Cloudflare", "line": "Sitio, DNS y protección: la base pública del negocio en línea." }
+          ]
+        }
+      ]
+    },
+    "path": {
+      "title": "Cómo funciona",
+      "subhead": "De usar la IA por encima a operar agentes, flujos y sistemas reales. El puente natural es la consultoría 1:1 y BUSINESS OS.",
+      "items": [
+        {
+          "title": "Contenido abierto",
+          "body": "Conozca a RutinHQ y el método: sistemas que usted posee, no trucos que caducan."
+        },
+        {
+          "title": "Talleres",
+          "body": "Práctica en flujos reales de IA. Digitales o presenciales. Queda usando, no tomando apuntes."
+        },
+        {
+          "title": "Consultoría 1:1",
+          "body": "Una sesión para el cuello de botella de su operación. Si hay una idea por validar, el siguiente paso es BUSINESS OS."
+        },
+        {
+          "title": "Sistemas a la medida",
+          "body": "Cuando ya opera: LOCAL OS, STORE OS o GTM OS. LEARN OS enseña; esas líneas se instalan y se quedan con usted."
+        }
+      ]
+    },
+    "bridge": {
+      "title": "De aprender a decidir",
+      "body": "LEARN OS capacita. BUSINESS OS valida una idea con datos y fuentes y entrega el plan. Si su cuello no es aprender, sino saber si invertir, esa es la línea.",
+      "cta": "Ver la línea"
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "items": [
+        {
+          "q": "¿Qué es LEARN OS?",
+          "a": "La rama educativa de RutinHQ: capacitación práctica en IA, agentes y sistemas reales de trabajo. Contenido abierto, talleres, consultoría 1:1 y, si calza, BUSINESS OS o un sistema a la medida."
+        },
+        {
+          "q": "¿Es teoría de modelos?",
+          "a": "No. Se enseña a operar herramientas y flujos que ahorran horas en un negocio real. Cero relleno."
+        },
+        {
+          "q": "¿Publican precios de talleres aquí?",
+          "a": "No. El alcance se confirma en una llamada de 30 min. Esta página no publica tarifas."
+        },
+        {
+          "q": "¿Qué pasa después de LEARN OS?",
+          "a": "Si hay una idea por validar, BUSINESS OS. Si el negocio ya opera, LOCAL OS, STORE OS o GTM OS según el cuello de botella."
+        }
+      ]
+    }
+  },
   "cards": {
     "gtm": {
       "name": "GTM OS",
@@ -306,8 +588,18 @@
     },
     "local": {
       "name": "LOCAL OS",
-      "thesis": "Para negocios locales. Que quien te busca en Google te encuentre y agende. En español.",
+      "thesis": "Para negocios locales físicos que quieren aparecer en Google, recibir llamadas o contactos y agendar sin complicaciones.",
       "cta": "Ver LOCAL OS"
+    },
+    "business": {
+      "name": "BUSINESS OS",
+      "thesis": "Analiza y valida una idea de negocio con datos y fuentes, y entrega un plan de negocios a la medida. Nace de LEARN OS.",
+      "cta": "Ver BUSINESS OS"
+    },
+    "learn": {
+      "name": "LEARN OS",
+      "thesis": "Capacitación práctica en IA, agentes y sistemas reales de trabajo: de contenido abierto a talleres, consultoría 1:1 y sistemas a la medida.",
+      "cta": "Ver LEARN OS"
     }
   },
   "footer": {
@@ -325,13 +617,19 @@
   },
   "seo": {
     "hubTitle": "RutinHQ — sistemas que usted posee",
-    "hubDescription": "Cuatro sistemas operativos instalables — GTM OS, STORE OS, NEXUS OS y LOCAL OS. Elija el cuello de botella. Una página, un sistema.",
+    "hubDescription": "Sistemas operativos instalables — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS y LEARN OS. Elija el cuello de botella. Una página, un sistema.",
     "gtmTitle": "RutinHQ — GTM OS — prospección en frío que se queda con usted",
     "gtmDescription": "Prospección en frío que se queda con usted. Un sistema de prospección B2B en frío instalado en su equipo.",
     "storeTitle": "RutinHQ — STORE OS — la tienda convierte antes de los anuncios",
     "storeDescription": "Haga que la tienda convierta antes de comprar anuncios. Auditoría y configuración replicable del panel de Shopify.",
     "nexusTitle": "RutinHQ — NEXUS OS — marketing agéntico en papel primero",
     "nexusDescription": "Marketing agéntico — primero en papel, anuncios solo con aprobación explícita. Estrategia → Social → Ads.",
+    "localTitle": "Más citas para tu negocio en Tijuana · RutinHQ",
+    "localDescription": "Configuramos tu perfil de Google, tu página y tu agenda en línea para que quien te busca te encuentre y reserve. Sin rediseño de tu marca y sin anuncios. Tijuana.",
+    "businessTitle": "RutinHQ — BUSINESS OS — valide su idea con datos",
+    "businessDescription": "Antes de invertir, sepa con datos si su idea tiene futuro. Análisis, fuentes y un plan de negocios a la medida. Nace de LEARN OS.",
+    "learnTitle": "RutinHQ — LEARN OS — aprenda IA para operar su negocio",
+    "learnDescription": "Rama educativa de RutinHQ: capacitación práctica en IA, agentes y sistemas reales de trabajo. De usar la IA por encima a operar flujos que ahorran horas.",
     "agentsTitle": "RutinHQ — catálogo para agentes",
     "agentsDescription": "Rutas y archivos públicos de descubrimiento: catálogo, llms.txt, sitemap y páginas de acceso.",
     "agentsAuthTitle": "RutinHQ — auth para agentes",
@@ -345,13 +643,13 @@
   "guide": {
     "launcher": "¿Cuál sistema le encaja?",
     "uiName": "Guía RutinHQ",
-    "subtitle": "Pregunte cuál de los cuatro sistemas le encaja: GTM OS, STORE OS, NEXUS OS o LOCAL OS.",
+    "subtitle": "Pregunte cuál línea le encaja: GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS o LEARN OS.",
     "placeholder": "Pregunte por un sistema…",
     "send": "Enviar",
     "close": "Cerrar",
     "thinking": "Consultando el catálogo…",
     "degradedNote": "Las respuestas en vivo están en pausa — hechos del catálogo y la llamada para ver si encaja.",
-    "greeting": "Soy la guía de RutinHQ. Recorro los cuatro sistemas que vendemos y el catálogo público. No cito precios ni invento términos — si es una pregunta sobre si encaja, agende 30 min.",
+    "greeting": "Soy la guía de RutinHQ. Recorro las líneas públicas y el catálogo. No cito precios ni invento términos — si es una pregunta sobre si encaja, agende 30 min.",
     "ctaBook": "Agendar 30 min",
     "emailCta": "Escribir a strategy@",
     "leadCta": "Enviar un resumen corto al equipo",

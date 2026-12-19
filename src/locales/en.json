@@ -22,12 +22,14 @@
     "gtmOs": "GTM OS",
     "storeOs": "STORE OS",
     "nexusOs": "NEXUS OS",
-    "localOs": "LOCAL OS"
+    "localOs": "LOCAL OS",
+    "businessOs": "BUSINESS OS",
+    "learnOs": "LEARN OS"
   },
   "hub": {
     "eyebrow": "RutinHQ systems",
     "headline": "Systems you own — not retainers that vanish.",
-    "subhead": "Four installable operating systems. Pick the bottleneck. One page, one system.",
+    "subhead": "Installable operating systems, idea validation, and the educational track. Pick the bottleneck. One page, one system.",
     "catalogNote": "Catalog curriculum also lives at",
     "catalogNoteAfter": "— this site sells one SKU at a time.",
     "blogNote": "Writing lives on the",
@@ -36,11 +38,11 @@
       "items": [
         {
           "q": "What does RutinHQ install?",
-          "a": "Four installable operating systems. Pick the bottleneck. One page, one system."
+          "a": "Installable operating systems, idea validation, and the educational track. Pick the bottleneck. One page, one system."
         },
         {
-          "q": "What are the four operating systems?",
-          "a": "GTM OS — B2B outbound that stays with your team, cold, filtered to an ideal customer, with approval steps. STORE OS — Shopify admin audit and setup so the store converts before you spend on ads. NEXUS OS — agentic marketing, Strategy → Social → Ads (ads wait until creatives, mix, and budget are signed). LOCAL OS — for local businesses in Tijuana: whoever searches for you on Google can find you and book."
+          "q": "What are the public lines?",
+          "a": "GTM OS — B2B outbound that stays with your team. STORE OS — Shopify admin audit and setup so the store converts before you spend on ads. NEXUS OS — agentic marketing, Strategy → Social → Ads. LOCAL OS — for brick-and-mortar local businesses that want to show up on Google, take calls and inquiries, and let clients book without extra steps. BUSINESS OS — analyzes and validates a business idea with data and sources, then delivers a custom business plan. LEARN OS — the educational track: practical training in AI, agents, and real work systems."
         },
         {
           "q": "Are these retainers?",
@@ -289,6 +291,286 @@
       ]
     }
   },
+  "local": {
+    "eyebrow": "LOCAL OS",
+    "ctaPrimary": "Book your diagnosis",
+    "ctaEmail": "Email us",
+    "hero": {
+      "headline": "Your clients already recommend you. Let’s make it possible for new ones to book.",
+      "subhead": "We set up your Google profile, page, and calendar so anyone searching for you in Tijuana can find you, understand what you do, and book without calling three times. No brand redesign, no ads, and no endless contracts."
+    },
+    "problems": {
+      "title": "What we see in many Tijuana businesses",
+      "note": "Each of those gaps is a booking that goes to a competitor.",
+      "items": [
+        "They have hundreds of good reviews, but their Google profile links to no page, or only to Facebook.",
+        "People ask for an appointment, but there is no way to book online: everything depends on someone answering the phone.",
+        "They have a site, but it has faults nobody sees: a map that pins another city, buttons that go nowhere, or a tag that tells Google not to show it."
+      ]
+    },
+    "whatWeDo": {
+      "title": "What we do",
+      "items": [
+        "Your complete Google profile: services, hours, photos, and a link to your page.",
+        "A clear page with your services, reference prices, and one button to book.",
+        "Online booking connected to your WhatsApp and calendar, with reminders.",
+        "Copy that explains what you do in your clients’ words.",
+        "If you serve clients from the United States, the page in English too."
+      ]
+    },
+    "notWhat": {
+      "title": "What we don’t do",
+      "body": "We don’t make logos, graphic design, or branding, and we don’t run ads. We work with what you already have and leave it running."
+    },
+    "how": {
+      "title": "How we work",
+      "note": "Systems you keep — not services that vanish.",
+      "items": [
+        {
+          "title": "Diagnosis",
+          "body": "we review how a new client finds you and tell you what is costing you bookings. $3,900 MXN + IVA; credited if you hire the implementation."
+        },
+        {
+          "title": "Fix",
+          "body": "we configure what we found, with a closed price before we start."
+        },
+        {
+          "title": "It stays in your hands",
+          "body": "everything stays in your name and we teach you to use it. Monthly review is optional."
+        }
+      ]
+    },
+    "who": {
+      "title": "Who it’s for",
+      "items": [
+        "Clinics, veterinary practices, opticians, studios, firms, and workshops in Tijuana.",
+        "Businesses that already have happy clients and want new ones to arrive without depending on ads."
+      ]
+    },
+    "notFor": {
+      "title": "Not for you if",
+      "items": [
+        "You have a franchise with corporate marketing, or your calendar is already full for weeks."
+      ]
+    },
+    "prices": {
+      "title": "Prices (Mexican pesos, plus IVA)",
+      "items": [
+        {
+          "title": "Diagnosis",
+          "body": "$3,900 MXN + IVA (credited if you hire the implementation)"
+        },
+        {
+          "title": "LOCAL OS (full implementation)",
+          "body": "from $14,900 MXN + IVA"
+        }
+      ]
+    },
+    "faq": {
+      "title": "FAQ",
+      "items": [
+        {
+          "q": "Do I have to change my logo or design?",
+          "a": "No. We work with your current brand."
+        },
+        {
+          "q": "Am I locked into a contract?",
+          "a": "No. The fix is a one-time payment. Monthly review is optional and you can cancel whenever you want."
+        },
+        {
+          "q": "What do you need from me?",
+          "a": "Access to your Google profile and your page, if you have one. Everything stays in your name."
+        },
+        {
+          "q": "How long does it take?",
+          "a": "We deliver the diagnosis in 3 business days. The fix takes 1 to 3 weeks, depending on scope, and we give you the date before we start."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact",
+      "line": "RutinHQ · Tijuana, Baja California"
+    }
+  },
+  "business": {
+    "eyebrow": "BUSINESS OS",
+    "hero": {
+      "headline": "Before you invest, know with data whether the idea has a future.",
+      "subhead": "A 1:1 service that analyzes a business idea, validates it with data and sources, and delivers a custom business plan you can run profitably. It comes from LEARN OS: that track trains you; this one decides with evidence."
+    },
+    "who": {
+      "title": "For whom",
+      "items": [
+        "Founders, professionals, and owners with an idea or an expansion to validate",
+        "LEARN OS students who want to move from training to a decision",
+        "Anyone who will accept a data-based recommendation, even if the answer is not to proceed"
+      ]
+    },
+    "notFor": {
+      "title": "Not for",
+      "items": [
+        "Anyone looking for a logo, a campaign, or a site without validating the idea",
+        "Anyone who demands a sales guarantee or a set number of customers",
+        "Unlawful ideas, or ideas with no pending decision to invest, launch, or change"
+      ]
+    },
+    "how": {
+      "title": "How it works",
+      "items": [
+        "1) Intake: 1:1 session, business hypothesis, and critical hypotheses",
+        "2) Research with sources: demand, competitors, published prices, and local economy, cited",
+        "3) Analysis: market, offer, ideal customer, and scenarios",
+        "4) Economic model: investment, costs, break-even, and a risk matrix",
+        "5) Custom business plan and a 1:1 delivery session"
+      ]
+    },
+    "outcomes": {
+      "title": "What you leave with",
+      "items": [
+        "A founded decision: go, adjust, or do not go",
+        "A custom business plan, not a generic template",
+        "Research with sources and ready-to-run formats",
+        "A natural bridge to LOCAL OS, STORE OS, or GTM OS once the business is operating"
+      ]
+    },
+    "notWhat": {
+      "title": "What it is not",
+      "items": [
+        "Not an ads agency and not a brand redesign",
+        "Does not publish rates or promise sales results",
+        "Does not replace LEARN OS: LEARN OS trains; BUSINESS OS decides with data"
+      ]
+    },
+    "learnBridge": "The educational entry is",
+    "faq": {
+      "title": "FAQ",
+      "items": [
+        {
+          "q": "What is BUSINESS OS?",
+          "a": "A RutinHQ 1:1 service that analyzes a business idea, validates it with data and sources, and delivers a custom business plan. It comes from LEARN OS."
+        },
+        {
+          "q": "What question does it answer?",
+          "a": "Is my idea viable, and how do I execute it with data? It is the step before you operate or invest."
+        },
+        {
+          "q": "Do you publish prices here?",
+          "a": "No. Scope is confirmed on a 30-min call. This page has no rates, discounts, or guarantees."
+        },
+        {
+          "q": "How does it relate to LEARN OS?",
+          "a": "LEARN OS is the educational track: content, workshops, and 1:1 consulting. BUSINESS OS is offered when there is a concrete idea to validate."
+        }
+      ]
+    }
+  },
+  "learn": {
+    "eyebrow": "LEARN OS",
+    "hero": {
+      "headline": "Learn AI to run the business, not to collect theory.",
+      "subhead": "RutinHQ’s educational track: practical training in AI, agents, and real work systems. From using AI on the surface to running flows that save hours from week one. No filler. No smoke."
+    },
+    "outcomes": {
+      "title": "What you will learn",
+      "items": [
+        {
+          "title": "Agents that work",
+          "body": "Stop asking a chat and start running agents with a defined job, an outcome, and an owner."
+        },
+        {
+          "title": "Flows that save hours",
+          "body": "Connect models, documents, and tools so repeat work no longer lives in your head."
+        },
+        {
+          "title": "Systems, not tricks",
+          "body": "Use the same lines RutinHQ operates: documents, automation, store, and local presence."
+        }
+      ]
+    },
+    "tools": {
+      "title": "AI agents and apps you will learn to run",
+      "subhead": "Marks and one practical line per tool. What matters is what it does in your business, not the fashionable name.",
+      "groups": [
+        {
+          "title": "Models and AI assistants",
+          "items": [
+            { "id": "chatgpt", "name": "ChatGPT", "line": "Draft, classify, and turn loose work into repeatable instructions." },
+            { "id": "claude", "name": "Claude", "line": "Read long documents, write with judgment, and prepare clean deliverables." },
+            { "id": "grok", "name": "Grok", "line": "Research live, cross-check sources, and decide with current context." },
+            { "id": "gemini", "name": "Gemini", "line": "Work with Google Workspace: mail, documents, and data in one flow." }
+          ]
+        },
+        {
+          "title": "Agents and automation",
+          "items": [
+            { "id": "cursor", "name": "Cursor", "line": "Build and correct systems with a code agent, without technical theater." },
+            { "id": "make", "name": "Make", "line": "Orchestrate flows between apps: one trigger, one job, one result." },
+            { "id": "zapier", "name": "Zapier", "line": "Connect the tools you already use so they stop depending on copy-paste." },
+            { "id": "elevenlabs", "name": "ElevenLabs", "line": "Voice and audio for content, alerts, and demos without a studio." }
+          ]
+        },
+        {
+          "title": "Operations and business",
+          "items": [
+            { "id": "notion", "name": "Notion", "line": "The operations base: processes, databases, and boards the team actually uses." },
+            { "id": "google", "name": "Google Workspace", "line": "Mail, calendar, documents, and files as a system, not a drawer." },
+            { "id": "shopify", "name": "Shopify", "line": "The store admin: catalog, orders, and data ready before ads." },
+            { "id": "canva", "name": "Canva", "line": "Clear pieces for social and sales, with a stable brand voice." },
+            { "id": "github", "name": "GitHub", "line": "History, versions, and team work on what is actually code." },
+            { "id": "cloudflare", "name": "Cloudflare", "line": "Site, DNS, and protection: the public base of the online business." }
+          ]
+        }
+      ]
+    },
+    "path": {
+      "title": "How it works",
+      "subhead": "From using AI on the surface to running agents, flows, and real systems. The natural bridge is 1:1 consulting and BUSINESS OS.",
+      "items": [
+        {
+          "title": "Open content",
+          "body": "Meet RutinHQ and the method: systems you own, not tricks that expire."
+        },
+        {
+          "title": "Workshops",
+          "body": "Practice on real AI flows. Digital or in person. You leave using it, not taking notes."
+        },
+        {
+          "title": "1:1 consulting",
+          "body": "A session on the bottleneck in your operation. If there is an idea to validate, the next step is BUSINESS OS."
+        },
+        {
+          "title": "Custom systems",
+          "body": "When you already operate: LOCAL OS, STORE OS, or GTM OS. LEARN OS teaches; those lines get installed and stay yours."
+        }
+      ]
+    },
+    "bridge": {
+      "title": "From learning to deciding",
+      "body": "LEARN OS trains. BUSINESS OS validates an idea with data and sources and delivers the plan. If the bottleneck is not learning, but knowing whether to invest, that is the line.",
+      "cta": "See the line"
+    },
+    "faq": {
+      "title": "FAQ",
+      "items": [
+        {
+          "q": "What is LEARN OS?",
+          "a": "RutinHQ’s educational track: practical training in AI, agents, and real work systems. Open content, workshops, 1:1 consulting, and, if it fits, BUSINESS OS or a custom system."
+        },
+        {
+          "q": "Is this model theory?",
+          "a": "No. You learn to run tools and flows that save hours in a real business. No filler."
+        },
+        {
+          "q": "Do you publish workshop prices here?",
+          "a": "No. Scope is confirmed on a 30-min call. This page does not publish rates."
+        },
+        {
+          "q": "What happens after LEARN OS?",
+          "a": "If there is an idea to validate, BUSINESS OS. If the business already operates, LOCAL OS, STORE OS, or GTM OS depending on the bottleneck."
+        }
+      ]
+    }
+  },
   "cards": {
     "gtm": {
       "name": "GTM OS",
@@ -307,8 +589,18 @@
     },
     "local": {
       "name": "LOCAL OS",
-      "thesis": "Para negocios locales. Que quien te busca en Google te encuentre y agende. En español.",
+      "thesis": "For brick-and-mortar local businesses that want to show up on Google, take calls and inquiries, and let clients book without extra steps.",
       "cta": "View LOCAL OS"
+    },
+    "business": {
+      "name": "BUSINESS OS",
+      "thesis": "Analyze and validate a business idea with data and sources, then get a custom business plan. It comes from LEARN OS.",
+      "cta": "View BUSINESS OS"
+    },
+    "learn": {
+      "name": "LEARN OS",
+      "thesis": "Practical training in AI, agents, and real work systems: open content, workshops, 1:1 consulting, then BUSINESS OS and custom systems.",
+      "cta": "View LEARN OS"
     }
   },
   "footer": {
@@ -326,13 +618,19 @@
   },
   "seo": {
     "hubTitle": "RutinHQ — systems you own",
-    "hubDescription": "Four installable operating systems — GTM OS, STORE OS, NEXUS OS, and LOCAL OS. Pick the bottleneck. One page, one system.",
+    "hubDescription": "Installable operating systems — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, and LEARN OS. Pick the bottleneck. One page, one system.",
     "gtmTitle": "RutinHQ — GTM OS — outbound that stays yours",
     "gtmDescription": "Outbound that stays yours. A cold B2B prospecting system installed in your team.",
     "storeTitle": "RutinHQ — STORE OS — convert before you buy ads",
     "storeDescription": "Make the store convert before you buy ads. A repeatable Shopify admin audit and setup.",
     "nexusTitle": "RutinHQ — NEXUS OS — paper first, Ads only when signed",
     "nexusDescription": "Agentic marketing — paper first, Ads only when signed. Strategy → Social → Ads.",
+    "localTitle": "More bookings for your Tijuana business · RutinHQ",
+    "localDescription": "We set up your Google profile, page, and online booking so people who search for you can find you and book. No brand redesign and no ads. Tijuana.",
+    "businessTitle": "RutinHQ — BUSINESS OS — validate the idea with data",
+    "businessDescription": "Before you invest, know with data whether the idea has a future. Analysis, sources, and a custom business plan. It comes from LEARN OS.",
+    "learnTitle": "RutinHQ — LEARN OS — learn AI to run the business",
+    "learnDescription": "RutinHQ’s educational track: practical training in AI, agents, and real work systems. From using AI on the surface to running flows that save hours.",
     "agentsTitle": "RutinHQ — agent catalog",
     "agentsDescription": "Public endpoints and discovery files for agents: catalog, llms.txt, sitemap, and auth surfaces.",
     "agentsAuthTitle": "RutinHQ — agent auth surfaces",
@@ -346,13 +644,13 @@
   "guide": {
     "launcher": "Ask which system fits",
     "uiName": "RutinHQ Guide",
-    "subtitle": "Ask which of the four systems fits: GTM OS, STORE OS, NEXUS OS, or LOCAL OS.",
+    "subtitle": "Ask which line fits: GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, or LEARN OS.",
     "placeholder": "Ask about a system…",
     "send": "Send",
     "close": "Close",
     "thinking": "Checking the catalog…",
     "degradedNote": "Live answers are paused — catalog facts and the fit call.",
-    "greeting": "I'm RutinHQ Guide. I walk the four systems we sell and the public catalog. I don't quote prices or invent terms — if it's a fit question, book a 30-min call.",
+    "greeting": "I'm RutinHQ Guide. I walk the public lines and the catalog. I don't quote prices or invent terms — if it's a fit question, book a 30-min call.",
     "ctaBook": "Book a 30-min fit call",
     "emailCta": "Email strategy@",
     "leadCta": "Email a short brief to the team",

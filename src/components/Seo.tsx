@@ -68,13 +68,15 @@ export function organizationNode(locale: 'en' | 'es' = 'en') {
     },
     image: OG_IMAGE.hub,
     description: es
-      ? 'RutinHQ es un estudio de sistemas B2B. Instalamos GTM OS, STORE OS, NEXUS OS y LOCAL OS — sistemas operativos que los equipos poseen, no iguala mensual que desaparece.'
-      : 'RutinHQ is a B2B systems studio. We install GTM OS, STORE OS, NEXUS OS, and LOCAL OS — operating systems teams own, not retainers that vanish.',
+      ? 'RutinHQ es un estudio de sistemas B2B. Instalamos GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS y LEARN OS — sistemas operativos que los equipos poseen, no iguala mensual que desaparece.'
+      : 'RutinHQ is a B2B systems studio. We install GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, and LEARN OS — operating systems teams own, not retainers that vanish.',
     knowsAbout: [
       'GTM OS',
       'STORE OS',
       'NEXUS OS',
       'LOCAL OS',
+      'BUSINESS OS',
+      'LEARN OS',
       es ? 'prospección en frío B2B' : 'B2B outbound',
     ],
     sameAs: [LINKEDIN_URL],

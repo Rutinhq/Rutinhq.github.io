@@ -2,21 +2,35 @@ import { useLocation } from 'react-router-dom'
 import type { SupportedLanguage } from './config'
 
 export type PageLocale = SupportedLanguage
-export type SkuSlug = 'gtm-os' | 'store-os' | 'nexus-os'
+export type SkuSlug =
+  | 'gtm-os'
+  | 'store-os'
+  | 'nexus-os'
+  | 'business-os'
+  | 'learn-os'
 
 export const HUB_PATHS = { en: '/', es: '/es' } as const
 export const GTM_PATHS = { en: '/gtm-os', es: '/es/gtm-os' } as const
 export const STORE_PATHS = { en: '/store-os', es: '/es/store-os' } as const
 export const NEXUS_PATHS = { en: '/nexus-os', es: '/es/nexus-os' } as const
-/** Spanish-only LOCAL OS landing. Never prefix /es. */
-export const LOCAL_OS_PATH = '/negocios-locales'
+export const BUSINESS_PATHS = { en: '/business-os', es: '/es/business-os' } as const
+export const LEARN_PATHS = { en: '/learn-os', es: '/es/learn-os' } as const
+/** LOCAL OS: ES stays on the published Tijuana URL; EN uses /local-os. */
+export const LOCAL_OS_PATHS = {
+  en: '/local-os',
+  es: '/negocios-locales',
+} as const
+/** Spanish LOCAL OS landing. Never prefix /es. */
+export const LOCAL_OS_PATH = LOCAL_OS_PATHS.es
 
-/** Public OS lines in hub-card order. LOCAL OS stays unprefixed. */
+/** Public OS lines in hub-card order. LOCAL OS keeps its unprefixed ES URL. */
 export const OS_NAV = [
   { key: 'gtmOs', path: '/gtm-os' },
   { key: 'storeOs', path: '/store-os' },
   { key: 'nexusOs', path: '/nexus-os' },
-  { key: 'localOs', path: LOCAL_OS_PATH },
+  { key: 'localOs', path: '/local-os' },
+  { key: 'businessOs', path: '/business-os' },
+  { key: 'learnOs', path: '/learn-os' },
 ] as const
 
 export const BLOG_PATHS = { en: '/blog', es: '/es/blog' } as const
@@ -38,16 +52,20 @@ export function normalizePathname(pathname: string): string {
 }
 
 export function isLocalOsPath(pathname: string): boolean {
-  return normalizePathname(pathname) === LOCAL_OS_PATH
+  const path = normalizePathname(pathname)
+  return path === LOCAL_OS_PATHS.es || path === LOCAL_OS_PATHS.en
 }
 
 export function htmlLangFromPathname(pathname: string): string {
-  return isLocalOsPath(pathname) ? 'es-MX' : languageFromPathname(pathname)
+  return normalizePathname(pathname) === LOCAL_OS_PATHS.es
+    ? 'es-MX'
+    : languageFromPathname(pathname)
 }
 
 export function languageFromPathname(pathname: string): PageLocale {
   const path = normalizePathname(pathname)
-  if (isLocalOsPath(path)) return 'es'
+  if (path === LOCAL_OS_PATHS.es) return 'es'
+  if (path === LOCAL_OS_PATHS.en) return 'en'
   return path === '/es' || path.startsWith('/es/') ? 'es' : 'en'
 }
 
@@ -60,7 +78,9 @@ export function stripLocalePrefix(pathname: string): string {
 
 export function withLocale(pathname: string, lang: PageLocale): string {
   const bare = stripLocalePrefix(pathname)
-  if (bare === LOCAL_OS_PATH) return LOCAL_OS_PATH
+  if (bare === LOCAL_OS_PATHS.es || bare === LOCAL_OS_PATHS.en) {
+    return LOCAL_OS_PATHS[lang]
+  }
   if (lang === 'en') return bare
   return bare === '/' ? '/es' : `/es${bare}`
 }
@@ -68,8 +88,8 @@ export function withLocale(pathname: string, lang: PageLocale): string {
 /** Map the current URL onto the same page in `lang`. Article slugs differ by locale. */
 export function localePath(pathname: string, lang: PageLocale): string {
   const normalized = normalizePathname(pathname)
-  if (normalized === LOCAL_OS_PATH) {
-    return lang === 'es' ? LOCAL_OS_PATH : '/'
+  if (normalized === LOCAL_OS_PATHS.es || normalized === LOCAL_OS_PATHS.en) {
+    return LOCAL_OS_PATHS[lang]
   }
   for (const pair of ARTICLE_PAIRS) {
     if (normalized === pair.en || normalized === pair.es) return pair[lang]
@@ -96,6 +116,7 @@ export function isOsNavActive(
   item: (typeof OS_NAV)[number],
   pathname: string,
 ): boolean {
+  if (item.key === 'localOs') return isLocalOsPath(pathname)
   return stripLocalePrefix(pathname) === item.path
 }
 

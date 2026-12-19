@@ -89,6 +89,12 @@ const HTML_CACHE_REQUEST_PATHS = [
   '/es/nexus-os',
   '/negocios-locales',
   '/negocios-locales/',
+  '/local-os',
+  '/local-os/',
+  '/business-os',
+  '/business-os/',
+  '/learn-os',
+  '/learn-os/',
   '/es/blog',
   '/blog',
   '/blog/icp-gated-cold-outbound-without-rented-sdr',
@@ -273,7 +279,17 @@ if (!fs.existsSync('dist/404.html')) {
   process.exit(1)
 }
 
-for (const route of ['gtm-os', 'store-os', 'nexus-os', 'blog', 'es', 'agents']) {
+for (const route of [
+  'gtm-os',
+  'store-os',
+  'nexus-os',
+  'local-os',
+  'business-os',
+  'learn-os',
+  'blog',
+  'es',
+  'agents',
+]) {
   const folderPage = `dist/${route}/index.html`
   if (fs.existsSync(folderPage)) {
     console.error(
@@ -376,7 +392,7 @@ if (fs.existsSync('dist/es/index.html')) {
   )
   process.exit(1)
 }
-for (const sku of ['gtm-os', 'store-os', 'nexus-os']) {
+for (const sku of ['gtm-os', 'store-os', 'nexus-os', 'business-os', 'learn-os']) {
   if (fs.existsSync(`dist/es/${sku}/index.html`)) {
     console.error(
       `dist/es/${sku}/index.html must not ship — pretty /es/${sku} would 308.`,
@@ -437,7 +453,7 @@ if (!/\/es\/\s+\/prerender\/es\s+200/.test(redirects)) {
   console.error('dist/_redirects must 200-rewrite /es/ to /prerender/es.')
   process.exit(1)
 }
-for (const sku of ['gtm-os', 'store-os', 'nexus-os']) {
+for (const sku of ['gtm-os', 'store-os', 'nexus-os', 'business-os', 'learn-os']) {
   if (!new RegExp(`/${sku}\\s+/prerender/${sku}\\s+200`).test(redirects)) {
     console.error(`dist/_redirects must 200-rewrite /${sku} to /prerender/${sku}.`)
     process.exit(1)
@@ -465,6 +481,10 @@ if (
   console.error(
     'dist/_redirects must 200-rewrite /negocios-locales/ to /prerender/negocios-locales.',
   )
+  process.exit(1)
+}
+if (!/\/local-os\s+\/prerender\/local-os\s+200/.test(redirects)) {
+  console.error('dist/_redirects must 200-rewrite /local-os to /prerender/local-os.')
   process.exit(1)
 }
 if (!/\/blog\s+\/prerender\/blog\s+200/.test(redirects)) {
@@ -637,6 +657,11 @@ const expectedLocs = [
   'https://www.rutinhq.com/es/store-os',
   'https://www.rutinhq.com/es/nexus-os',
   'https://www.rutinhq.com/negocios-locales',
+  'https://www.rutinhq.com/local-os',
+  'https://www.rutinhq.com/business-os',
+  'https://www.rutinhq.com/es/business-os',
+  'https://www.rutinhq.com/learn-os',
+  'https://www.rutinhq.com/es/learn-os',
   'https://www.rutinhq.com/agents',
   'https://www.rutinhq.com/agents/auth',
   'https://www.rutinhq.com/es/agents',
@@ -667,7 +692,7 @@ if (
   expectedLocs.some((url) => !locs.includes(url))
 ) {
   console.error(
-    `${sitemap} must list exactly the ${expectedLocs.length} indexable www URLs (hub + 3 SKUs + LOCAL OS + agents/auth + blog EN/ES + /privacidad + /cookies).`,
+    `${sitemap} must list exactly the ${expectedLocs.length} indexable www URLs (hub + OS lines + agents/auth + blog EN/ES + /privacidad + /cookies).`,
   )
   process.exit(1)
 }
@@ -760,6 +785,20 @@ if (
   )
   process.exit(1)
 }
+for (const loc of [
+  'https://www.rutinhq.com/local-os',
+  'https://www.rutinhq.com/business-os',
+  'https://www.rutinhq.com/es/business-os',
+  'https://www.rutinhq.com/learn-os',
+  'https://www.rutinhq.com/es/learn-os',
+]) {
+  if (sitemapLastmodFor(loc) !== CONTENT_STAMP) {
+    console.error(
+      `${sitemap} lastmod for ${loc} must equal the build CONTENT_STAMP (${CONTENT_STAMP}).`,
+    )
+    process.exit(1)
+  }
+}
 const expectedPostLastmods = {
   'https://www.rutinhq.com/blog/icp-gated-cold-outbound-without-rented-sdr':
     '2026-09-08',
@@ -789,6 +828,11 @@ const crawlHtml = [
   'dist/prerender/nexus-os.html',
   'dist/prerender/es.html',
   'dist/prerender/negocios-locales.html',
+  'dist/prerender/local-os.html',
+  'dist/prerender/business-os.html',
+  'dist/prerender/es-business-os.html',
+  'dist/prerender/learn-os.html',
+  'dist/prerender/es-learn-os.html',
   'dist/sitemap.xml',
 ]
 for (const file of crawlHtml) {
@@ -1293,7 +1337,7 @@ const esMarketing = [
     path: '/es',
     title: 'RutinHQ — sistemas que usted posee',
     description:
-      'Cuatro sistemas operativos instalables — GTM OS, STORE OS, NEXUS OS y LOCAL OS. Elija el cuello de botella. Una página, un sistema.',
+      'Sistemas operativos instalables — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS y LEARN OS. Elija el cuello de botella. Una página, un sistema.',
   },
   {
     file: 'dist/prerender/es-gtm-os.html',
@@ -1315,6 +1359,20 @@ const esMarketing = [
     title: 'RutinHQ — NEXUS OS — marketing agéntico en papel primero',
     description:
       'Marketing agéntico — primero en papel, anuncios solo con aprobación explícita. Estrategia → Social → Ads.',
+  },
+  {
+    file: 'dist/prerender/es-business-os.html',
+    path: '/es/business-os',
+    title: 'RutinHQ — BUSINESS OS — valide su idea con datos',
+    description:
+      'Antes de invertir, sepa con datos si su idea tiene futuro. Análisis, fuentes y un plan de negocios a la medida. Nace de LEARN OS.',
+  },
+  {
+    file: 'dist/prerender/es-learn-os.html',
+    path: '/es/learn-os',
+    title: 'RutinHQ — LEARN OS — aprenda IA para operar su negocio',
+    description:
+      'Rama educativa de RutinHQ: capacitación práctica en IA, agentes y sistemas reales de trabajo. De usar la IA por encima a operar flujos que ahorran horas.',
   },
 ]
 
@@ -1422,6 +1480,9 @@ const mustDiffer = [
   'cards.store.cta',
   'cards.nexus.thesis',
   'cards.nexus.cta',
+  'cards.local.thesis',
+  'cards.business.thesis',
+  'cards.learn.thesis',
   'seo.hubTitle',
   'seo.hubDescription',
   'seo.gtmTitle',
@@ -1430,6 +1491,9 @@ const mustDiffer = [
   'seo.storeDescription',
   'seo.nexusTitle',
   'seo.nexusDescription',
+  'seo.localTitle',
+  'seo.businessTitle',
+  'seo.learnTitle',
   'hub.faq.title',
   'gtm.faq.title',
   'store.faq.title',
@@ -1655,6 +1719,31 @@ const skuShells = [
     title: 'Más citas para tu negocio en Tijuana · RutinHQ',
     canonical: 'https://www.rutinhq.com/negocios-locales',
   },
+  {
+    file: 'dist/prerender/local-os.html',
+    title: 'More bookings for your Tijuana business · RutinHQ',
+    canonical: 'https://www.rutinhq.com/local-os',
+  },
+  {
+    file: 'dist/prerender/business-os.html',
+    title: 'RutinHQ — BUSINESS OS — validate the idea with data',
+    canonical: 'https://www.rutinhq.com/business-os',
+  },
+  {
+    file: 'dist/prerender/es-business-os.html',
+    title: 'RutinHQ — BUSINESS OS — valide su idea con datos',
+    canonical: 'https://www.rutinhq.com/es/business-os',
+  },
+  {
+    file: 'dist/prerender/learn-os.html',
+    title: 'RutinHQ — LEARN OS — learn AI to run the business',
+    canonical: 'https://www.rutinhq.com/learn-os',
+  },
+  {
+    file: 'dist/prerender/es-learn-os.html',
+    title: 'RutinHQ — LEARN OS — aprenda IA para operar su negocio',
+    canonical: 'https://www.rutinhq.com/es/learn-os',
+  },
 ]
 
 for (const shell of skuShells) {
@@ -1725,34 +1814,56 @@ if (/TalkTalk to RutinHQ/.test(fs.readFileSync('dist/index.html', 'utf8'))) {
   console.error('dist/index.html must not concatenate Talk + Talk to RutinHQ.')
   process.exit(1)
 }
-if (!fs.readFileSync('dist/index.html', 'utf8').includes('href="/negocios-locales"')) {
-  console.error('dist/index.html must link the LOCAL OS card to /negocios-locales.')
+if (!fs.readFileSync('dist/index.html', 'utf8').includes('href="/local-os"')) {
+  console.error('dist/index.html must link the LOCAL OS card to /local-os.')
   process.exit(1)
 }
 if (!fs.readFileSync('dist/prerender/es.html', 'utf8').includes('href="/negocios-locales"')) {
   console.error('dist/prerender/es.html must link the LOCAL OS card to /negocios-locales.')
   process.exit(1)
 }
-for (const href of ['/es/gtm-os', '/es/store-os', '/es/nexus-os']) {
+for (const href of [
+  '/es/gtm-os',
+  '/es/store-os',
+  '/es/nexus-os',
+  '/es/business-os',
+  '/es/learn-os',
+]) {
   if (!localOsHtml.includes(`href="${href}"`)) {
     console.error(`${localOsShell} header/footer must link LOCAL OS visitors to ${href}.`)
     process.exit(1)
   }
 }
-const reverseLocalOsShells = [
+const reverseLocalOsEnShells = [
   'dist/index.html',
   'dist/prerender/gtm-os.html',
   'dist/prerender/store-os.html',
   'dist/prerender/nexus-os.html',
+  'dist/prerender/business-os.html',
+  'dist/prerender/learn-os.html',
 ]
-for (const file of reverseLocalOsShells) {
+for (const file of reverseLocalOsEnShells) {
+  if (!fs.readFileSync(file, 'utf8').includes('href="/local-os"')) {
+    console.error(`${file} must keep a reverse link to /local-os.`)
+    process.exit(1)
+  }
+}
+const reverseLocalOsEsShells = [
+  'dist/prerender/es.html',
+  'dist/prerender/es-gtm-os.html',
+  'dist/prerender/es-store-os.html',
+  'dist/prerender/es-nexus-os.html',
+  'dist/prerender/es-business-os.html',
+  'dist/prerender/es-learn-os.html',
+]
+for (const file of reverseLocalOsEsShells) {
   if (!fs.readFileSync(file, 'utf8').includes('href="/negocios-locales"')) {
     console.error(`${file} must keep a reverse link to /negocios-locales.`)
     process.exit(1)
   }
 }
 if (!headerSource.includes('OS_NAV') || !footerSource.includes('OS_NAV')) {
-  console.error('Header and Footer must share OS_NAV for the four public OS lines.')
+  console.error('Header and Footer must share OS_NAV for the public OS lines.')
   process.exit(1)
 }
 
@@ -1761,8 +1872,12 @@ if (/TalkTalk/i.test(hubHtml)) {
   console.error('dist/index.html must not contain TalkTalk.')
   process.exit(1)
 }
-if (!hubHtml.includes('Four installable operating systems')) {
-  console.error('dist/index.html must describe four operating systems.')
+if (
+  !hubHtml.includes('Installable operating systems') ||
+  !hubHtml.includes('BUSINESS OS') ||
+  !hubHtml.includes('LEARN OS')
+) {
+  console.error('dist/index.html must describe the public OS lines including BUSINESS OS and LEARN OS.')
   process.exit(1)
 }
 if (!/href="\/es"[^>]*>\s*ES\s*</.test(hubHtml) && !hubHtml.includes('href="/es"')) {
@@ -1936,7 +2051,7 @@ if (!homepage.includes('name="twitter:title" content="RutinHQ — systems you ow
 }
 if (
   !homepage.includes(
-    'name="twitter:description" content="Four installable operating systems — GTM OS, STORE OS, NEXUS OS, and LOCAL OS. Pick the bottleneck. One page, one system."',
+    'name="twitter:description" content="Installable operating systems — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, and LEARN OS. Pick the bottleneck. One page, one system."',
   )
 ) {
   console.error('dist/index.html must emit twitter:description matching the hub description.')
@@ -2145,6 +2260,11 @@ for (const route of [
   '/es/store-os',
   '/es/nexus-os',
   '/negocios-locales',
+  '/local-os',
+  '/business-os',
+  '/es/business-os',
+  '/learn-os',
+  '/es/learn-os',
   '/agents',
   '/es/agents',
   '/agents/auth',
@@ -2198,7 +2318,9 @@ const bodyRoutes = [
       'STORE OS',
       'NEXUS OS',
       'LOCAL OS',
-      'Para negocios locales. Que quien te busca en Google te encuentre y agende. En español.',
+      'BUSINESS OS',
+      'LEARN OS',
+      'For brick-and-mortar local businesses that want to show up on Google, take calls and inquiries, and let clients book without extra steps.',
       'What does RutinHQ install?',
       'Tijuana, Baja California, México',
       'strategy@rutinhq.com',
@@ -2225,7 +2347,9 @@ const bodyRoutes = [
     needles: [
       'Sistemas que usted posee — no iguala mensual que desaparece.',
       'LOCAL OS',
-      'Para negocios locales. Que quien te busca en Google te encuentre y agende. En español.',
+      'BUSINESS OS',
+      'LEARN OS',
+      'Para negocios locales físicos que quieren aparecer en Google, recibir llamadas o contactos y agendar sin complicaciones.',
       '¿Qué instala RutinHQ?',
       'Tijuana, Baja California, México',
       'strategy@rutinhq.com',
@@ -2261,6 +2385,72 @@ const bodyRoutes = [
       'strategy@rutinhq.com',
       'https://calendly.com/rutinhq/30min',
       'LOCAL OS (implementación completa)',
+    ],
+  },
+  {
+    file: 'dist/prerender/local-os.html',
+    needles: [
+      'Your clients already recommend you. Let’s make it possible for new ones to book.',
+      'Book your diagnosis',
+      'LOCAL OS',
+    ],
+  },
+  {
+    file: 'dist/prerender/business-os.html',
+    needles: [
+      'Before you invest, know with data whether the idea has a future.',
+      'BUSINESS OS',
+      'LEARN OS',
+    ],
+  },
+  {
+    file: 'dist/prerender/es-business-os.html',
+    needles: [
+      'Antes de invertir, sepa con datos si su idea tiene futuro.',
+      'BUSINESS OS',
+      'LEARN OS',
+    ],
+  },
+  {
+    file: 'dist/prerender/learn-os.html',
+    needles: [
+      'Learn AI to run the business, not to collect theory.',
+      'ChatGPT',
+      'Claude',
+      'Grok',
+      'Gemini',
+      'Cursor',
+      'Make',
+      'Zapier',
+      'ElevenLabs',
+      'Notion',
+      'Google Workspace',
+      'Shopify',
+      'Canva',
+      'GitHub',
+      'Cloudflare',
+      'BUSINESS OS',
+    ],
+  },
+  {
+    file: 'dist/prerender/es-learn-os.html',
+    needles: [
+      'Aprenda IA para operar su negocio, no para coleccionar teoría.',
+      'ChatGPT',
+      'Claude',
+      'Grok',
+      'Gemini',
+      'Cursor',
+      'Make',
+      'Zapier',
+      'ElevenLabs',
+      'Notion',
+      'Google Workspace',
+      'Shopify',
+      'Canva',
+      'GitHub',
+      'Cloudflare',
+      'BUSINESS OS',
     ],
   },
   {
@@ -2493,6 +2683,8 @@ if (
   !appSource.includes("() => import('@/pages/index')") ||
   !appSource.includes("() => import('@/pages/gtm-os')") ||
   !appSource.includes("() => import('@/pages/negocios-locales')") ||
+  !appSource.includes("() => import('@/pages/business-os')") ||
+  !appSource.includes("() => import('@/pages/learn-os')") ||
   !appSource.includes('lazyPage(')
 ) {
   console.error('src/App.tsx must keep route-level dynamic import() via lazyPage().')
@@ -2519,6 +2711,11 @@ const twitterShells = [
   'dist/prerender/es-store-os.html',
   'dist/prerender/es-nexus-os.html',
   'dist/prerender/negocios-locales.html',
+  'dist/prerender/local-os.html',
+  'dist/prerender/business-os.html',
+  'dist/prerender/es-business-os.html',
+  'dist/prerender/learn-os.html',
+  'dist/prerender/es-learn-os.html',
   'dist/prerender/blog.html',
   'dist/prerender/es-blog.html',
   articleShell,
@@ -2588,6 +2785,11 @@ const osServiceShells = [
   { file: 'dist/prerender/es-store-os.html', type: 'STORE OS' },
   { file: 'dist/prerender/es-nexus-os.html', type: 'NEXUS OS' },
   { file: 'dist/prerender/negocios-locales.html', type: 'LOCAL OS' },
+  { file: 'dist/prerender/local-os.html', type: 'LOCAL OS' },
+  { file: 'dist/prerender/business-os.html', type: 'BUSINESS OS' },
+  { file: 'dist/prerender/es-business-os.html', type: 'BUSINESS OS' },
+  { file: 'dist/prerender/learn-os.html', type: 'LEARN OS' },
+  { file: 'dist/prerender/es-learn-os.html', type: 'LEARN OS' },
 ]
 function ldNodes(html) {
   return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
@@ -3006,6 +3208,26 @@ const ogShells = [
   },
   {
     file: 'dist/prerender/negocios-locales.html',
+    image: 'https://www.rutinhq.com/og/og-hub.png',
+  },
+  {
+    file: 'dist/prerender/local-os.html',
+    image: 'https://www.rutinhq.com/og/og-hub.png',
+  },
+  {
+    file: 'dist/prerender/business-os.html',
+    image: 'https://www.rutinhq.com/og/og-hub.png',
+  },
+  {
+    file: 'dist/prerender/es-business-os.html',
+    image: 'https://www.rutinhq.com/og/og-hub.png',
+  },
+  {
+    file: 'dist/prerender/learn-os.html',
+    image: 'https://www.rutinhq.com/og/og-hub.png',
+  },
+  {
+    file: 'dist/prerender/es-learn-os.html',
     image: 'https://www.rutinhq.com/og/og-hub.png',
   },
   { file: 'dist/prerender/blog.html', image: 'https://www.rutinhq.com/og/og-blog.png' },

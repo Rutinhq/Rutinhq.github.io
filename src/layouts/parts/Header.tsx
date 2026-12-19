@@ -5,11 +5,11 @@ import { Logo } from '@/components/Logo'
 import { buttonVariants } from '@/components/ui/button'
 import type { SupportedLanguage } from '@/lib/i18n/config'
 import {
-  isOsNavActive,
   languageFromPathname,
   localePath,
   OS_NAV,
   osNavHref,
+  isOsNavActive,
   withLocale,
 } from '@/lib/i18n/paths'
 import { CALENDLY_URL } from '@/lib/links'
@@ -59,12 +59,6 @@ export function Header() {
   const esHref = localePath(location.pathname, 'es')
   const enHref = localePath(location.pathname, 'en')
   const menuRef = useRef<HTMLDetailsElement>(null)
-  const activeItem = OS_NAV.find((item) =>
-    isOsNavActive(item, location.pathname),
-  )
-  const systemsLabel = activeItem
-    ? t(`nav.${activeItem.key}`)
-    : t('nav.systems')
 
   function closeMenu() {
     menuRef.current?.removeAttribute('open')
@@ -81,23 +75,17 @@ export function Header() {
           <Logo />
         </Link>
         <div className="relative z-10 flex min-w-0 shrink-0 items-center gap-2 md:gap-4">
-          <nav aria-label={t('nav.systems')}>
-            <div className="hidden items-center gap-3 md:flex lg:gap-4">
-              <OsLinks lang={currentLang} pathname={location.pathname} />
-            </div>
-            <details ref={menuRef} className="relative md:hidden">
+          <nav aria-label={t('nav.systems')} className="relative">
+            <details ref={menuRef} className="relative">
               <summary
                 className={cn(
-                  'flex cursor-pointer list-none items-center gap-1 font-mono text-[11px] tracking-[0.12em] [&::-webkit-details-marker]:hidden',
-                  activeItem
-                    ? 'text-foreground'
-                    : 'text-muted-foreground hover:text-foreground',
+                  'flex cursor-pointer list-none items-center gap-1 font-mono text-[11px] tracking-[0.12em] text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden',
                 )}
               >
-                <span>{systemsLabel}</span>
+                <span>{t('nav.systems')}</span>
                 <span aria-hidden="true">▾</span>
               </summary>
-              <div className="absolute right-0 top-[calc(100%+0.75rem)] z-50 flex min-w-[11rem] flex-col gap-3 border border-border bg-background p-4">
+              <div className="absolute right-0 top-[calc(100%+0.75rem)] z-50 flex min-w-[12.5rem] flex-col gap-3 border border-border bg-background p-4">
                 <OsLinks
                   lang={currentLang}
                   pathname={location.pathname}
