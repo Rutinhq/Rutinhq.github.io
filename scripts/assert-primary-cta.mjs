@@ -4,7 +4,8 @@ import path from 'node:path'
 const CALENDLY = 'https://calendly.com/rutinhq/30min'
 const FORBIDDEN_HREF = /^(mailto:|\/cdn-cgi\/l\/email-protection)/i
 const BUTTON_PRIMARY = /bg-primary/
-const TALK_LABEL = /Talk to RutinHQ|Hablar con RutinHQ|\bTalk\b|\bHablar\b/
+const TALK_LABEL =
+  /Talk to us|Talk to RutinHQ|Hablar con nosotros|Hablar con RutinHQ|\bTalk\b|\bHablar\b/
 
 const SOURCE_FILES = [
   'src/layouts/parts/Header.tsx',

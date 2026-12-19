@@ -1,8 +1,8 @@
 {
   "common": {
-    "ctaPrimary": "Talk to RutinHQ",
+    "ctaPrimary": "Talk to us",
     "ctaPrimaryShort": "Talk",
-    "ctaPrimarySuffix": " to RutinHQ",
+    "ctaPrimarySuffix": " to us",
     "ctaSecondary": "Email",
     "ctaEmail": "Email {{email}}",
     "ctaEmailSecondary": "or email",

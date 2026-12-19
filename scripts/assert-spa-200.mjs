@@ -1862,8 +1862,18 @@ for (const file of reverseLocalOsEsShells) {
     process.exit(1)
   }
 }
-if (!headerSource.includes('OS_NAV') || !footerSource.includes('OS_NAV')) {
-  console.error('Header and Footer must share OS_NAV for the public OS lines.')
+if (
+  headerSource.includes('OS_NAV') ||
+  headerSource.includes("t('nav.systems')") ||
+  /<details/.test(headerSource)
+) {
+  console.error(
+    'Header must not render a Systems menu — OS lines live in hub cards and Footer.',
+  )
+  process.exit(1)
+}
+if (!footerSource.includes('OS_NAV')) {
+  console.error('Footer must keep OS_NAV for the public OS lines.')
   process.exit(1)
 }
 
@@ -1871,6 +1881,38 @@ const hubHtml = fs.readFileSync('dist/index.html', 'utf8')
 if (/TalkTalk/i.test(hubHtml)) {
   console.error('dist/index.html must not contain TalkTalk.')
   process.exit(1)
+}
+
+function headerInner(html) {
+  return (html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/i) || [])[1] || ''
+}
+for (const spec of [
+  { file: 'dist/index.html', html: hubHtml, cta: 'Talk to us' },
+  {
+    file: 'dist/prerender/es.html',
+    html: fs.readFileSync('dist/prerender/es.html', 'utf8'),
+    cta: 'Hablar con nosotros',
+  },
+]) {
+  const bar = headerInner(spec.html)
+  if (!bar) {
+    console.error(`${spec.file} must render a <header>.`)
+    process.exit(1)
+  }
+  if (
+    /Systems|Sistemas|GTM OS|STORE OS|NEXUS OS|LOCAL OS|BUSINESS OS|LEARN OS/.test(
+      bar,
+    )
+  ) {
+    console.error(
+      `${spec.file} header must be logo + ES|EN + primary CTA only — no Systems menu or OS buttons.`,
+    )
+    process.exit(1)
+  }
+  if (!bar.includes(spec.cta)) {
+    console.error(`${spec.file} header must show the primary CTA «${spec.cta}».`)
+    process.exit(1)
+  }
 }
 if (
   !hubHtml.includes('Installable operating systems') ||
