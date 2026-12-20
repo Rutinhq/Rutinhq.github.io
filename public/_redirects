@@ -66,6 +66,10 @@
 /es/business-os/ /prerender/es-business-os 200
 /es/learn-os /prerender/es-learn-os 200
 /es/learn-os/ /prerender/es-learn-os 200
+/ai-check /prerender/ai-check 200
+/ai-check/ /prerender/ai-check 200
+/es/diagnostico-ia /prerender/es-diagnostico-ia 200
+/es/diagnostico-ia/ /prerender/es-diagnostico-ia 200
 /es/local-os /negocios-locales 301
 /es/local-os/ /negocios-locales 301
 /es/blog /prerender/es-blog 200

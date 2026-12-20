@@ -68,6 +68,14 @@ const shells = [
     h1: 'Aprenda IA para operar su negocio, no para coleccionar teoría.',
   },
   {
+    file: 'dist/prerender/ai-check.html',
+    h1: 'Two minutes to see where the business stands with AI.',
+  },
+  {
+    file: 'dist/prerender/es-diagnostico-ia.html',
+    h1: 'Dos minutos para ver en qué punto está su operación con inteligencia artificial.',
+  },
+  {
     file: 'dist/prerender/blog.html',
     h1: 'Systems you own — filtered for founders who install, not rent',
   },

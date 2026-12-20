@@ -615,6 +615,168 @@
     "body": "Esa ruta no existe.",
     "back": "Ir al catálogo"
   },
+  "diagnostic": {
+    "nav": "Diagnóstico IA",
+    "eyebrow": "Diagnóstico de IA",
+    "headline": "Dos minutos para ver en qué punto está su operación con inteligencia artificial.",
+    "subhead": "Diez preguntas cortas. Un nivel claro. Una línea de RutinHQ recomendada — sin precios y sin guardar nada.",
+    "privacy": "No se guarda su información. Todo ocurre en su navegador.",
+    "time": "Unos dos minutos.",
+    "startHint": "Primero, ¿cuál le describe mejor?",
+    "progress": "Pregunta {{current}} de {{total}}",
+    "back": "Volver",
+    "types": {
+      "learn": {
+        "label": "Persona o profesionista que quiere aprender a usar IA"
+      },
+      "idea": {
+        "label": "Idea de negocio o de expansión por validar"
+      },
+      "local": {
+        "label": "Negocio físico local (consultorio, estudio, taller, comercio)"
+      },
+      "store": {
+        "label": "Tienda en línea (Shopify u otra plataforma)"
+      },
+      "b2b": {
+        "label": "Empresa B2B o despacho profesional"
+      }
+    },
+    "questions": [
+      {
+        "q": "¿Hoy utilizan alguna herramienta de inteligencia artificial en su negocio?",
+        "options": [
+          "No, o la probaron y la dejaron",
+          "Alguien la usa de vez en cuando por su cuenta",
+          "Se usa cada semana en una o dos tareas",
+          "Se usa todos los días dentro de la operación del negocio"
+        ],
+        "priority": "Elija una tarea concreta de esta semana y pruebe una herramienta de inteligencia artificial con un resultado que se pueda ver."
+      },
+      {
+        "q": "¿Quién la utiliza y para qué?",
+        "options": [
+          "Nadie todavía",
+          "Solo la dirección o una persona para cosas sueltas",
+          "Algunas personas del equipo",
+          "El equipo la usa con reglas claras de quién hace qué"
+        ],
+        "priority": "Deje por escrito quién usa cada herramienta y para qué, para que no quede en una sola persona."
+      },
+      {
+        "q": "¿Cómo llegan hoy los clientes nuevos y cómo les dan seguimiento?",
+        "options": [
+          "Dependen solo de que lleguen, sin registro",
+          "Más o menos lo saben, pero sin registro formal",
+          "Tienen registro (libreta, hoja o sistema), pero el seguimiento se pierde",
+          "Tienen registro y seguimiento ordenado, y saben de dónde vienen"
+        ],
+        "priority": "Lleve un registro sencillo de dónde vienen los clientes y qué seguimiento recibieron."
+      },
+      {
+        "q": "Si mañana tuvieran que repetir una tarea de la semana pasada, ¿sabrían exactamente cómo se hizo?",
+        "options": [
+          "No hay forma de saberlo",
+          "Está solo en la cabeza de una persona",
+          "Hay notas o plantillas, pero incompletas",
+          "Existe un paso a paso escrito y actualizado"
+        ],
+        "priority": "Escriba el paso a paso de una tarea que hoy solo vive en la cabeza de alguien."
+      },
+      {
+        "q": "¿Han probado automatizar mensajes, respuestas o procesos? ¿Cómo les fue?",
+        "options": [
+          "No, o no saben por dónde empezar",
+          "Lo intentaron y no funcionó o lo abandonaron",
+          "Funciona, pero no saben si realmente ayuda al negocio",
+          "Funciona y saben qué resultado concreto entrega"
+        ],
+        "priority": "Automatice una sola cosa (un mensaje o una respuesta) y mida si realmente ayuda al negocio."
+      },
+      {
+        "q": "¿Cómo saben si un cambio en su negocio realmente funcionó?",
+        "options": [
+          "No miden resultados",
+          "Por intuición o impresión general",
+          "Revisan algún número de vez en cuando",
+          "Revisan métricas fijas (ventas, citas, respuestas) cada semana o mes"
+        ],
+        "priority": "Elija una cifra fija — ventas, citas o respuestas — y revísela cada semana o cada mes."
+      },
+      {
+        "q": "Cuando una herramienta o persona responde a un cliente, ¿alguien revisa lo importante antes de que salga?",
+        "options": [
+          "Nadie revisa",
+          "Solo cuando surge un problema",
+          "Se revisa lo importante la mayoría de las veces",
+          "Hay una persona responsable que aprueba lo importante y corrige"
+        ],
+        "priority": "Nombre a alguien que revise lo importante antes de que salga hacia un cliente."
+      },
+      {
+        "q": "¿Dónde guardan la información de clientes, productos o servicios?",
+        "options": [
+          "Dispersa o inexistente",
+          "En chats sueltos o libretas",
+          "En hojas o sistema, pero desordenada",
+          "Ordenada en un solo lugar y fácil de consultar"
+        ],
+        "priority": "Reúna la información de clientes, productos o servicios en un solo lugar fácil de consultar."
+      },
+      {
+        "q": "¿Alguien del equipo ha recibido capacitación práctica para usar estas herramientas?",
+        "options": [
+          "Nadie y por ahora no hay interés",
+          "Nadie todavía, pero hay interés",
+          "Alguna capacitación informal",
+          "Capacitación práctica y reglas claras de uso en el equipo"
+        ],
+        "priority": "Capacite a alguien del equipo con práctica, no solo con teoría, y deje reglas claras de uso."
+      },
+      {
+        "q": "Si pudieran resolver una sola cosa en los próximos 3 meses, ¿cuál sería?",
+        "options": [
+          "Aún no está definido",
+          "Algo general como «usar más la tecnología»",
+          "Una tarea concreta del día a día",
+          "Un resultado de negocio medible (más citas, más ventas o menos tiempo perdido)"
+        ],
+        "priority": "Defina un resultado de negocio medible para los próximos tres meses: más citas, más ventas o menos tiempo perdido."
+      }
+    ],
+    "levels": {
+      "0": {
+        "name": "Punto de partida",
+        "body": "Primero conviene ordenar y entender antes de contratar una implementación grande."
+      },
+      "1": {
+        "name": "Uso aislado",
+        "body": "Ya existe curiosidad y uso puntual; falta conectar ese esfuerzo con clientes, citas o ventas."
+      },
+      "2": {
+        "name": "Herramientas sin métricas",
+        "body": "Ya invirtieron esfuerzo en herramientas o plantillas; falta rediseñar el proceso y medir resultados reales."
+      },
+      "3": {
+        "name": "Operación con sistema",
+        "body": "Ya operan con orden y criterio; el siguiente paso es optimizar, escalar o construir un sistema a la medida."
+      }
+    },
+    "result": {
+      "eyebrow": "Su resultado",
+      "score": "{{score}} / {{max}}",
+      "levelLabel": "Nivel {{level}} · {{name}}",
+      "prioritiesTitle": "Qué conviene hacer ahora",
+      "lineTitle": "Línea recomendada",
+      "lineBody": "Según el tipo de negocio, la siguiente página para leer es {{line}}.",
+      "lineCta": "Ver {{line}}",
+      "level3Note": "Ya operan con orden y criterio. El siguiente paso es optimizar, escalar o construir un sistema a la medida.",
+      "retake": "Volver a empezar",
+      "emailCta": "Enviar este resultado",
+      "emailSubject": "Diagnóstico de IA — Nivel {{level}} — {{type}}",
+      "emailBody": "Puntaje: {{score}} / {{max}}\nNivel: {{level}} — {{levelName}}\nTipo de negocio: {{type}}\nLínea recomendada: {{line}}\n\nSin precios. Este es el resultado del diagnóstico de dos minutos en rutinhq.com."
+    }
+  },
   "seo": {
     "hubTitle": "RutinHQ — sistemas que usted posee",
     "hubDescription": "Sistemas operativos instalables — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS y LEARN OS. Elija el cuello de botella. Una página, un sistema.",
@@ -630,6 +792,8 @@
     "businessDescription": "Antes de invertir, sepa con datos si su idea tiene futuro. Análisis, fuentes y un plan de negocios a la medida. Nace de LEARN OS.",
     "learnTitle": "RutinHQ — LEARN OS — aprenda IA para operar su negocio",
     "learnDescription": "Rama educativa de RutinHQ: capacitación práctica en IA, agentes y sistemas reales de trabajo. De usar la IA por encima a operar flujos que ahorran horas.",
+    "diagnosticTitle": "RutinHQ — Diagnóstico de madurez en inteligencia artificial",
+    "diagnosticDescription": "Dos minutos para ver cómo usa hoy su negocio la inteligencia artificial y qué línea de RutinHQ le encaja después. No se guarda nada.",
     "agentsTitle": "RutinHQ — catálogo para agentes",
     "agentsDescription": "Rutas y archivos públicos de descubrimiento: catálogo, llms.txt, sitemap y páginas de acceso.",
     "agentsAuthTitle": "RutinHQ — auth para agentes",

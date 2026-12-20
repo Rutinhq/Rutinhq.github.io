@@ -22,6 +22,11 @@ export const LOCAL_OS_PATHS = {
 } as const
 /** Spanish LOCAL OS landing. Never prefix /es. */
 export const LOCAL_OS_PATH = LOCAL_OS_PATHS.es
+/** AI maturity diagnostic: EN slug is not the Spanish slug with /es. */
+export const DIAGNOSTIC_PATHS = {
+  en: '/ai-check',
+  es: '/es/diagnostico-ia',
+} as const
 
 /** Public OS lines in hub-card order. LOCAL OS keeps its unprefixed ES URL. */
 export const OS_NAV = [
@@ -68,6 +73,11 @@ export function isLocalOsPath(pathname: string): boolean {
   return path === LOCAL_OS_PATHS.es || path === LOCAL_OS_PATHS.en
 }
 
+export function isDiagnosticPath(pathname: string): boolean {
+  const path = normalizePathname(pathname)
+  return path === DIAGNOSTIC_PATHS.en || path === DIAGNOSTIC_PATHS.es
+}
+
 export function htmlLangFromPathname(pathname: string): string {
   return normalizePathname(pathname) === LOCAL_OS_PATHS.es
     ? 'es-MX'
@@ -93,6 +103,9 @@ export function withLocale(pathname: string, lang: PageLocale): string {
   if (bare === LOCAL_OS_PATHS.es || bare === LOCAL_OS_PATHS.en) {
     return LOCAL_OS_PATHS[lang]
   }
+  if (bare === DIAGNOSTIC_PATHS.en || bare === '/diagnostico-ia') {
+    return DIAGNOSTIC_PATHS[lang]
+  }
   if (lang === 'en') return bare
   return bare === '/' ? '/es' : `/es${bare}`
 }
@@ -102,6 +115,9 @@ export function localePath(pathname: string, lang: PageLocale): string {
   const normalized = normalizePathname(pathname)
   if (normalized === LOCAL_OS_PATHS.es || normalized === LOCAL_OS_PATHS.en) {
     return LOCAL_OS_PATHS[lang]
+  }
+  if (normalized === DIAGNOSTIC_PATHS.es || normalized === DIAGNOSTIC_PATHS.en) {
+    return DIAGNOSTIC_PATHS[lang]
   }
   for (const pair of ARTICLE_PAIRS) {
     if (normalized === pair.en || normalized === pair.es) return pair[lang]

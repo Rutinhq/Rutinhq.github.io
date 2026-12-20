@@ -292,6 +292,10 @@ export default defineConfig(({ command }) => ({
               test: /src[\\/]pages[\\/]learn-os\.tsx$/,
             },
             {
+              name: 'page-ai-check',
+              test: /src[\\/]pages[\\/]ai-check\.tsx$/,
+            },
+            {
               name: 'page-blog',
               test: /src[\\/]pages[\\/]blog\.tsx$/,
             },

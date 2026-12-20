@@ -54,6 +54,11 @@ URL: https://www.rutinhq.com/learn-os
 Spanish: https://www.rutinhq.com/es/learn-os
 Educational track: practical training in AI, agents, and real work systems. Open content → workshops → 1:1 consulting → BUSINESS OS and custom systems. No filler theory. This page does not publish rates.
 
+### AI check
+URL: https://www.rutinhq.com/ai-check
+Spanish: https://www.rutinhq.com/es/diagnostico-ia
+Two-minute client-side diagnostic of how the business uses artificial intelligence today. Returns a score out of 30, a level, two or three next steps, and a recommended public line (LEARN OS, BUSINESS OS, LOCAL OS, STORE OS, or GTM OS). Nothing is stored. No prices.
+
 ## Public www URLs (current sitemap — hub + SKUs + blog)
 
 - https://www.rutinhq.com/
@@ -70,6 +75,8 @@ Educational track: practical training in AI, agents, and real work systems. Open
 - https://www.rutinhq.com/es/business-os
 - https://www.rutinhq.com/learn-os
 - https://www.rutinhq.com/es/learn-os
+- https://www.rutinhq.com/ai-check
+- https://www.rutinhq.com/es/diagnostico-ia
 - https://www.rutinhq.com/agents
 - https://www.rutinhq.com/agents/auth
 - https://www.rutinhq.com/es/agents
