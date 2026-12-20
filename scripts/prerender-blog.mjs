@@ -1115,6 +1115,44 @@ const MARKETING_ROUTES = [
       esLocale.local.faq.items,
     ),
   },
+  {
+    path: '/ai-check',
+    file: 'prerender/ai-check.html',
+    title: enLocale.seo.diagnosticTitle,
+    description: enLocale.seo.diagnosticDescription,
+    ogType: 'website',
+    locale: 'en',
+    image: OG_IMAGE.hub,
+    alternates: [
+      { hreflang: 'en', href: `${SITE}/ai-check` },
+      { hreflang: 'es', href: `${SITE}/es/diagnostico-ia` },
+      { hreflang: 'x-default', href: `${SITE}/ai-check` },
+    ],
+    jsonLd: skuJsonLd(
+      '/ai-check',
+      enLocale.seo.diagnosticTitle,
+      enLocale.seo.diagnosticDescription,
+    ),
+  },
+  {
+    path: '/es/diagnostico-ia',
+    file: 'prerender/es-diagnostico-ia.html',
+    title: esLocale.seo.diagnosticTitle,
+    description: esLocale.seo.diagnosticDescription,
+    ogType: 'website',
+    locale: 'es',
+    image: OG_IMAGE.hub,
+    alternates: [
+      { hreflang: 'en', href: `${SITE}/ai-check` },
+      { hreflang: 'es', href: `${SITE}/es/diagnostico-ia` },
+      { hreflang: 'x-default', href: `${SITE}/ai-check` },
+    ],
+    jsonLd: skuJsonLd(
+      '/es/diagnostico-ia',
+      esLocale.seo.diagnosticTitle,
+      esLocale.seo.diagnosticDescription,
+    ),
+  },
 ]
 
 
@@ -1590,6 +1628,8 @@ function stampSitemapLastmod() {
     'https://www.rutinhq.com/es/business-os': CONTENT_STAMP,
     'https://www.rutinhq.com/learn-os': CONTENT_STAMP,
     'https://www.rutinhq.com/es/learn-os': CONTENT_STAMP,
+    'https://www.rutinhq.com/ai-check': CONTENT_STAMP,
+    'https://www.rutinhq.com/es/diagnostico-ia': CONTENT_STAMP,
     'https://www.rutinhq.com/blog/agentic-marketing-paper-first-before-ads':
       '2026-11-22',
     'https://www.rutinhq.com/es/blog/marketing-agentico-en-papel-antes-de-anuncios':

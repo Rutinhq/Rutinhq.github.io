@@ -15,6 +15,11 @@ RutinHQ installs operating systems teams own. Public lines: GTM OS, STORE OS, NE
 - [BUSINESS OS](https://www.rutinhq.com/business-os): Analyze and validate a business idea with data and sources, then get a custom business plan. It comes from LEARN OS. Spanish: https://www.rutinhq.com/es/business-os
 - [LEARN OS](https://www.rutinhq.com/learn-os): Practical training in AI, agents, and real work systems: open content, workshops, 1:1 consulting, then BUSINESS OS and custom systems. Spanish: https://www.rutinhq.com/es/learn-os
 
+## Diagnostic
+
+- [AI check](https://www.rutinhq.com/ai-check): Two-minute client-side check of how a business uses AI today, with a level and a recommended line. Spanish: https://www.rutinhq.com/es/diagnostico-ia
+- Nothing is stored. This site does not publish prices.
+
 ## Blog
 
 Indexable. Soft-linked from the footer only.

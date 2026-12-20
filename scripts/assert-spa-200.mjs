@@ -99,6 +99,8 @@ const HTML_CACHE_REQUEST_PATHS = [
   '/es/business-os/',
   '/es/learn-os',
   '/es/learn-os/',
+  '/ai-check',
+  '/ai-check/',
   '/es/blog',
   '/blog',
   '/blog/icp-gated-cold-outbound-without-rented-sdr',
@@ -290,6 +292,7 @@ for (const route of [
   'local-os',
   'business-os',
   'learn-os',
+  'ai-check',
   'blog',
   'es',
   'agents',
@@ -416,6 +419,18 @@ if (fs.existsSync('dist/negocios-locales.html')) {
   )
   process.exit(1)
 }
+if (fs.existsSync('dist/es/diagnostico-ia/index.html')) {
+  console.error(
+    'dist/es/diagnostico-ia/index.html must not ship — pretty /es/diagnostico-ia would 308.',
+  )
+  process.exit(1)
+}
+if (fs.existsSync('dist/es/diagnostico-ia.html')) {
+  console.error(
+    'dist/es/diagnostico-ia.html must not ship — html-handling 308s the pretty URL.',
+  )
+  process.exit(1)
+}
 
 if (!fs.existsSync('dist/_redirects')) {
   console.error(
@@ -489,6 +504,30 @@ if (
 }
 if (!/\/local-os\s+\/prerender\/local-os\s+200/.test(redirects)) {
   console.error('dist/_redirects must 200-rewrite /local-os to /prerender/local-os.')
+  process.exit(1)
+}
+if (!/\/ai-check\s+\/prerender\/ai-check\s+200/.test(redirects)) {
+  console.error('dist/_redirects must 200-rewrite /ai-check to /prerender/ai-check.')
+  process.exit(1)
+}
+if (!/\/ai-check\/\s+\/prerender\/ai-check\s+200/.test(redirects)) {
+  console.error('dist/_redirects must 200-rewrite /ai-check/ to /prerender/ai-check.')
+  process.exit(1)
+}
+if (
+  !/\/es\/diagnostico-ia\s+\/prerender\/es-diagnostico-ia\s+200/.test(redirects)
+) {
+  console.error(
+    'dist/_redirects must 200-rewrite /es/diagnostico-ia to /prerender/es-diagnostico-ia.',
+  )
+  process.exit(1)
+}
+if (
+  !/\/es\/diagnostico-ia\/\s+\/prerender\/es-diagnostico-ia\s+200/.test(redirects)
+) {
+  console.error(
+    'dist/_redirects must 200-rewrite /es/diagnostico-ia/ to /prerender/es-diagnostico-ia.',
+  )
   process.exit(1)
 }
 if (!/\/blog\s+\/prerender\/blog\s+200/.test(redirects)) {
@@ -666,6 +705,8 @@ const expectedLocs = [
   'https://www.rutinhq.com/es/business-os',
   'https://www.rutinhq.com/learn-os',
   'https://www.rutinhq.com/es/learn-os',
+  'https://www.rutinhq.com/ai-check',
+  'https://www.rutinhq.com/es/diagnostico-ia',
   'https://www.rutinhq.com/agents',
   'https://www.rutinhq.com/agents/auth',
   'https://www.rutinhq.com/es/agents',
@@ -696,7 +737,7 @@ if (
   expectedLocs.some((url) => !locs.includes(url))
 ) {
   console.error(
-    `${sitemap} must list exactly the ${expectedLocs.length} indexable www URLs (hub + OS lines + agents/auth + blog EN/ES + /privacidad + /cookies).`,
+    `${sitemap} must list exactly the ${expectedLocs.length} indexable www URLs (hub + OS lines + AI check + agents/auth + blog EN/ES + /privacidad + /cookies).`,
   )
   process.exit(1)
 }
@@ -795,6 +836,8 @@ for (const loc of [
   'https://www.rutinhq.com/es/business-os',
   'https://www.rutinhq.com/learn-os',
   'https://www.rutinhq.com/es/learn-os',
+  'https://www.rutinhq.com/ai-check',
+  'https://www.rutinhq.com/es/diagnostico-ia',
 ]) {
   if (sitemapLastmodFor(loc) !== CONTENT_STAMP) {
     console.error(
@@ -837,6 +880,8 @@ const crawlHtml = [
   'dist/prerender/es-business-os.html',
   'dist/prerender/learn-os.html',
   'dist/prerender/es-learn-os.html',
+  'dist/prerender/ai-check.html',
+  'dist/prerender/es-diagnostico-ia.html',
   'dist/sitemap.xml',
 ]
 for (const file of crawlHtml) {
@@ -1378,6 +1423,13 @@ const esMarketing = [
     description:
       'Rama educativa de RutinHQ: capacitación práctica en IA, agentes y sistemas reales de trabajo. De usar la IA por encima a operar flujos que ahorran horas.',
   },
+  {
+    file: 'dist/prerender/es-diagnostico-ia.html',
+    path: '/es/diagnostico-ia',
+    title: 'RutinHQ — Diagnóstico de madurez en inteligencia artificial',
+    description:
+      'Dos minutos para ver cómo usa hoy su negocio la inteligencia artificial y qué línea de RutinHQ le encaja después. No se guarda nada.',
+  },
 ]
 
 const esTitles = new Set()
@@ -1499,6 +1551,8 @@ const mustDiffer = [
   'seo.localDescription',
   'seo.businessTitle',
   'seo.learnTitle',
+  'seo.diagnosticTitle',
+  'diagnostic.headline',
   'hub.faq.title',
   'gtm.faq.title',
   'store.faq.title',
@@ -1626,6 +1680,7 @@ const llmsRequired = [
   'https://www.rutinhq.com/blog/icp-gated-cold-outbound-without-rented-sdr',
   'https://www.rutinhq.com/blog/shopify-admin-audit-before-ads',
   'https://www.rutinhq.com/blog/agentic-marketing-paper-first-before-ads',
+  'https://www.rutinhq.com/ai-check',
   'https://docs.rutinhq.com/catalog/',
   'strategy@rutinhq.com',
   'https://calendly.com/rutinhq/30min',
@@ -1642,6 +1697,7 @@ const llmsFullRequired = [
   'https://www.rutinhq.com/es/blog/marketing-agentico-en-papel-antes-de-anuncios',
   'https://www.rutinhq.com/es/business-os',
   'https://www.rutinhq.com/es/learn-os',
+  'https://www.rutinhq.com/es/diagnostico-ia',
   'https://docs.rutinhq.com/catalog/gtm-os/',
   'https://docs.rutinhq.com/catalog/store-os/',
   'https://docs.rutinhq.com/catalog/nexus-os/',
@@ -1766,6 +1822,16 @@ const skuShells = [
     title: 'RutinHQ — LEARN OS — aprenda IA para operar su negocio',
     canonical: 'https://www.rutinhq.com/es/learn-os',
   },
+  {
+    file: 'dist/prerender/ai-check.html',
+    title: 'RutinHQ — AI maturity check',
+    canonical: 'https://www.rutinhq.com/ai-check',
+  },
+  {
+    file: 'dist/prerender/es-diagnostico-ia.html',
+    title: 'RutinHQ — Diagnóstico de madurez en inteligencia artificial',
+    canonical: 'https://www.rutinhq.com/es/diagnostico-ia',
+  },
 ]
 
 for (const shell of skuShells) {
@@ -1850,6 +1916,7 @@ for (const href of [
   '/es/nexus-os',
   '/es/business-os',
   '/es/learn-os',
+  '/es/diagnostico-ia',
 ]) {
   if (!localOsHtml.includes(`href="${href}"`)) {
     console.error(`${localOsShell} header/footer must link LOCAL OS visitors to ${href}.`)
@@ -1863,6 +1930,7 @@ const reverseLocalOsEnShells = [
   'dist/prerender/nexus-os.html',
   'dist/prerender/business-os.html',
   'dist/prerender/learn-os.html',
+  'dist/prerender/ai-check.html',
 ]
 for (const file of reverseLocalOsEnShells) {
   if (!fs.readFileSync(file, 'utf8').includes('href="/local-os"')) {
@@ -1877,6 +1945,7 @@ const reverseLocalOsEsShells = [
   'dist/prerender/es-nexus-os.html',
   'dist/prerender/es-business-os.html',
   'dist/prerender/es-learn-os.html',
+  'dist/prerender/es-diagnostico-ia.html',
 ]
 for (const file of reverseLocalOsEsShells) {
   if (!fs.readFileSync(file, 'utf8').includes('href="/negocios-locales"')) {
@@ -2380,6 +2449,8 @@ for (const route of [
   '/es/business-os',
   '/learn-os',
   '/es/learn-os',
+  '/ai-check',
+  '/es/diagnostico-ia',
   '/agents',
   '/es/agents',
   '/agents/auth',
@@ -2566,6 +2637,24 @@ const bodyRoutes = [
       'GitHub',
       'Cloudflare',
       'BUSINESS OS',
+    ],
+  },
+  {
+    file: 'dist/prerender/ai-check.html',
+    needles: [
+      'Two minutes to see where the business stands with AI.',
+      'First, which describes you best?',
+      'Online store (Shopify or another platform)',
+      'strategy@rutinhq.com',
+    ],
+  },
+  {
+    file: 'dist/prerender/es-diagnostico-ia.html',
+    needles: [
+      'Dos minutos para ver en qué punto está su operación con inteligencia artificial.',
+      'Primero, ¿cuál le describe mejor?',
+      'Tienda en línea (Shopify u otra plataforma)',
+      'strategy@rutinhq.com',
     ],
   },
   {
@@ -2800,6 +2889,7 @@ if (
   !appSource.includes("() => import('@/pages/negocios-locales')") ||
   !appSource.includes("() => import('@/pages/business-os')") ||
   !appSource.includes("() => import('@/pages/learn-os')") ||
+  !appSource.includes("() => import('@/pages/ai-check')") ||
   !appSource.includes('lazyPage(')
 ) {
   console.error('src/App.tsx must keep route-level dynamic import() via lazyPage().')
@@ -2831,6 +2921,8 @@ const twitterShells = [
   'dist/prerender/es-business-os.html',
   'dist/prerender/learn-os.html',
   'dist/prerender/es-learn-os.html',
+  'dist/prerender/ai-check.html',
+  'dist/prerender/es-diagnostico-ia.html',
   'dist/prerender/blog.html',
   'dist/prerender/es-blog.html',
   articleShell,
@@ -3343,6 +3435,14 @@ const ogShells = [
   },
   {
     file: 'dist/prerender/es-learn-os.html',
+    image: 'https://www.rutinhq.com/og/og-hub.png',
+  },
+  {
+    file: 'dist/prerender/ai-check.html',
+    image: 'https://www.rutinhq.com/og/og-hub.png',
+  },
+  {
+    file: 'dist/prerender/es-diagnostico-ia.html',
     image: 'https://www.rutinhq.com/og/og-hub.png',
   },
   { file: 'dist/prerender/blog.html', image: 'https://www.rutinhq.com/og/og-blog.png' },

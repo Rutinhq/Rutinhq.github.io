@@ -57,6 +57,9 @@ export function Footer() {
           <Link to={localized('/agents')} className="hover:text-foreground">
             {t('common.agents')}
           </Link>
+          <Link to={localized('/ai-check')} className="hover:text-foreground">
+            {t('diagnostic.nav')}
+          </Link>
           <Link to={localized('/privacidad')} className="hover:text-foreground">
             {t('footer.privacy')}
           </Link>

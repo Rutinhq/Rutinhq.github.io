@@ -616,6 +616,168 @@
     "body": "That route does not exist.",
     "back": "Go to catalog"
   },
+  "diagnostic": {
+    "nav": "AI check",
+    "eyebrow": "AI check",
+    "headline": "Two minutes to see where the business stands with AI.",
+    "subhead": "Ten short questions. A clear level. A recommended RutinHQ line — with no prices and nothing stored.",
+    "privacy": "Nothing is stored. This stays in your browser.",
+    "time": "About two minutes.",
+    "startHint": "First, which describes you best?",
+    "progress": "Question {{current}} of {{total}}",
+    "back": "Back",
+    "types": {
+      "learn": {
+        "label": "Individual or professional wanting to learn AI"
+      },
+      "idea": {
+        "label": "Business or expansion idea to validate"
+      },
+      "local": {
+        "label": "Local brick-and-mortar business (clinic, studio, workshop, shop)"
+      },
+      "store": {
+        "label": "Online store (Shopify or another platform)"
+      },
+      "b2b": {
+        "label": "B2B company or professional firm"
+      }
+    },
+    "questions": [
+      {
+        "q": "Do you use any artificial intelligence tool in the business today?",
+        "options": [
+          "No, or they tried it and stopped",
+          "Someone uses it now and then on their own",
+          "It is used every week on one or two tasks",
+          "It is used every day inside the operation of the business"
+        ],
+        "priority": "Pick one concrete task this week and try an AI tool against a result you can see."
+      },
+      {
+        "q": "Who uses it, and for what?",
+        "options": [
+          "Nobody yet",
+          "Only leadership or one person, for scattered tasks",
+          "Some people on the team",
+          "The team uses it with clear rules for who does what"
+        ],
+        "priority": "Write down who uses each tool and for what, so it does not live in one person's head."
+      },
+      {
+        "q": "How do new clients arrive today, and how do you follow up?",
+        "options": [
+          "They only wait for people to show up, with no record",
+          "They more or less know, but there is no formal record",
+          "There is a record (notebook, sheet, or system), but follow-up gets lost",
+          "There is an ordered record and follow-up, and they know where people come from"
+        ],
+        "priority": "Keep a simple record of where clients come from and what follow-up they received."
+      },
+      {
+        "q": "If tomorrow you had to repeat a task from last week, would you know exactly how it was done?",
+        "options": [
+          "There is no way to know",
+          "It lives only in one person's head",
+          "There are notes or templates, but they are incomplete",
+          "There is a written, up-to-date step by step"
+        ],
+        "priority": "Write the step by step for one task that today lives only in someone's head."
+      },
+      {
+        "q": "Have you tried automating messages, replies, or processes? How did it go?",
+        "options": [
+          "No, or they do not know where to start",
+          "They tried, and it did not work or they dropped it",
+          "It works, but they do not know if it really helps the business",
+          "It works, and they know the concrete result it delivers"
+        ],
+        "priority": "Automate one message or reply and measure whether it actually helps the business."
+      },
+      {
+        "q": "How do you know if a change in the business actually worked?",
+        "options": [
+          "They do not measure results",
+          "By intuition or a general impression",
+          "They look at a number now and then",
+          "They review fixed figures (sales, bookings, replies) every week or month"
+        ],
+        "priority": "Pick one fixed figure — sales, bookings, or replies — and review it every week or month."
+      },
+      {
+        "q": "When a tool or a person replies to a client, does someone review what matters before it goes out?",
+        "options": [
+          "Nobody reviews",
+          "Only when a problem appears",
+          "What matters is reviewed most of the time",
+          "A responsible person approves what matters and corrects it"
+        ],
+        "priority": "Name someone who reviews what matters before it reaches a client."
+      },
+      {
+        "q": "Where do you keep information about clients, products, or services?",
+        "options": [
+          "Scattered or missing",
+          "In loose chats or notebooks",
+          "In sheets or a system, but disordered",
+          "Ordered in one place and easy to look up"
+        ],
+        "priority": "Gather client, product, or service information in one place that is easy to look up."
+      },
+      {
+        "q": "Has anyone on the team received practical training to use these tools?",
+        "options": [
+          "Nobody, and there is no interest for now",
+          "Nobody yet, but there is interest",
+          "Some informal training",
+          "Practical training and clear rules of use on the team"
+        ],
+        "priority": "Give someone on the team practical training — not theory — and write clear rules of use."
+      },
+      {
+        "q": "If you could fix one thing in the next 3 months, what would it be?",
+        "options": [
+          "It is not defined yet",
+          "Something general like “use more technology”",
+          "A concrete day-to-day task",
+          "A measurable business result (more bookings, more sales, or less time lost)"
+        ],
+        "priority": "Define one measurable business result for the next three months: more bookings, more sales, or less time lost."
+      }
+    ],
+    "levels": {
+      "0": {
+        "name": "Starting point",
+        "body": "It is better to get organized and understand first, before hiring a large implementation."
+      },
+      "1": {
+        "name": "Isolated usage",
+        "body": "Curiosity and occasional use already exist; what is missing is connecting that effort to clients, bookings, or sales."
+      },
+      "2": {
+        "name": "Unmeasured automation",
+        "body": "Effort has already gone into tools or templates; what is missing is redesigning the process and measuring real results."
+      },
+      "3": {
+        "name": "System-ready",
+        "body": "The operation already runs with order and judgment; the next step is to optimize, scale, or build a tailored system."
+      }
+    },
+    "result": {
+      "eyebrow": "Your result",
+      "score": "{{score}} / {{max}}",
+      "levelLabel": "Level {{level}} · {{name}}",
+      "prioritiesTitle": "What to do next",
+      "lineTitle": "Recommended line",
+      "lineBody": "Based on the type of business, the next page to read is {{line}}.",
+      "lineCta": "See {{line}}",
+      "level3Note": "You already operate with order and judgment. The next step is to optimize, scale, or build a tailored system.",
+      "retake": "Start over",
+      "emailCta": "Send this result",
+      "emailSubject": "AI check — Level {{level}} — {{type}}",
+      "emailBody": "Score: {{score}} / {{max}}\nLevel: {{level}} — {{levelName}}\nBusiness type: {{type}}\nRecommended line: {{line}}\n\nNo prices. This is the result of the two-minute AI check on rutinhq.com."
+    }
+  },
   "seo": {
     "hubTitle": "RutinHQ — systems you own",
     "hubDescription": "Installable operating systems — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, and LEARN OS. Pick the bottleneck. One page, one system.",
@@ -631,6 +793,8 @@
     "businessDescription": "Before you invest, know with data whether the idea has a future. Analysis, sources, and a custom business plan. It comes from LEARN OS.",
     "learnTitle": "RutinHQ — LEARN OS — learn AI to run the business",
     "learnDescription": "RutinHQ’s educational track: practical training in AI, agents, and real work systems. From using AI on the surface to running flows that save hours.",
+    "diagnosticTitle": "RutinHQ — AI maturity check",
+    "diagnosticDescription": "A two-minute check of how the business uses artificial intelligence today — and which RutinHQ line fits next. Nothing is stored.",
     "agentsTitle": "RutinHQ — agent catalog",
     "agentsDescription": "Public endpoints and discovery files for agents: catalog, llms.txt, sitemap, and auth surfaces.",
     "agentsAuthTitle": "RutinHQ — agent auth surfaces",

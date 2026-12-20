@@ -100,6 +100,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rutinhq.com/learn-os" />
   </url>
   <url>
+    <loc>https://www.rutinhq.com/ai-check</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.rutinhq.com/ai-check" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.rutinhq.com/es/diagnostico-ia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rutinhq.com/ai-check" />
+  </url>
+  <url>
+    <loc>https://www.rutinhq.com/es/diagnostico-ia</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.rutinhq.com/ai-check" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.rutinhq.com/es/diagnostico-ia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rutinhq.com/ai-check" />
+  </url>
+  <url>
     <loc>https://www.rutinhq.com/agents</loc>
     <lastmod>2026-11-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.rutinhq.com/agents" />
