@@ -134,10 +134,12 @@ const leftoverJargon = [
 ]
 
 const requiredOnEsStore = [
-  { id: 'ficha de diagnóstico', re: /ficha de diagnóstico/i },
+  { id: 'diagnóstico de conversión', re: /Diagnóstico de conversión/ },
   { id: 'fuera de alcance', re: /fuera de alcance/i },
   { id: 'viven en NEXUS OS', re: /viven en NEXUS OS/ },
   { id: 'No incluye anuncios ni creatividades', re: /No incluye anuncios ni creatividades/ },
+  { id: 'IVA 16', re: /IVA vigente es 16/ },
+  { id: 'precio STORE', re: /desde \$14,900 MXN \+ IVA/ },
 ]
 
 const hits = []

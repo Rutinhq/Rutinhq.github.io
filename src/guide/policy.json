@@ -14,6 +14,7 @@
     "/es",
     "/es/gtm-os",
     "/es/store-os",
+    "/es/local-os",
     "/es/nexus-os",
     "/es/business-os",
     "/es/learn-os"
@@ -30,6 +31,7 @@
     "https://www.rutinhq.com/es",
     "https://www.rutinhq.com/es/gtm-os",
     "https://www.rutinhq.com/es/store-os",
+    "https://www.rutinhq.com/es/local-os",
     "https://www.rutinhq.com/es/nexus-os",
     "https://www.rutinhq.com/es/business-os",
     "https://www.rutinhq.com/es/learn-os",

@@ -70,6 +70,7 @@ const pageByPath: Record<string, (typeof pages)[number]> = {
   '/es/nexus-os': NexusOsPage,
   '/negocios-locales': NegociosLocalesPage,
   '/local-os': NegociosLocalesPage,
+  '/es/local-os': NegociosLocalesPage,
   '/business-os': BusinessOsPage,
   '/es/business-os': BusinessOsPage,
   '/learn-os': LearnOsPage,
@@ -120,6 +121,7 @@ export default function App() {
         <Route path="/es/nexus-os" element={<NexusOsPage />} />
         <Route path="/negocios-locales" element={<NegociosLocalesPage />} />
         <Route path="/local-os" element={<NegociosLocalesPage />} />
+        <Route path="/es/local-os" element={<NegociosLocalesPage />} />
         <Route path="/business-os" element={<BusinessOsPage />} />
         <Route path="/es/business-os" element={<BusinessOsPage />} />
         <Route path="/learn-os" element={<LearnOsPage />} />

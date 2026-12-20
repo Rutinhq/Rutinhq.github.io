@@ -15,12 +15,14 @@ export const STORE_PATHS = { en: '/store-os', es: '/es/store-os' } as const
 export const NEXUS_PATHS = { en: '/nexus-os', es: '/es/nexus-os' } as const
 export const BUSINESS_PATHS = { en: '/business-os', es: '/es/business-os' } as const
 export const LEARN_PATHS = { en: '/learn-os', es: '/es/learn-os' } as const
-/** LOCAL OS: ES stays on the published Tijuana URL; EN uses /local-os. */
+/** Official LOCAL OS pair. `/negocios-locales` stays as a published Spanish alias. */
 export const LOCAL_OS_PATHS = {
   en: '/local-os',
-  es: '/negocios-locales',
+  es: '/es/local-os',
 } as const
-/** Spanish LOCAL OS landing. Never prefix /es. */
+/** Legacy Spanish LOCAL OS URL. Still served; language switch EN goes to /local-os. */
+export const LOCAL_OS_LEGACY_ES_PATH = '/negocios-locales'
+/** Spanish LOCAL OS landing (official `/es/local-os`). */
 export const LOCAL_OS_PATH = LOCAL_OS_PATHS.es
 /** AI maturity diagnostic: EN slug is not the Spanish slug with /es. */
 export const DIAGNOSTIC_PATHS = {
@@ -28,7 +30,7 @@ export const DIAGNOSTIC_PATHS = {
   es: '/es/diagnostico-ia',
 } as const
 
-/** Public OS lines in hub-card order. LOCAL OS keeps its unprefixed ES URL. */
+/** Public OS lines in hub-card order. Official LOCAL OS ES is `/es/local-os`. */
 export const OS_NAV = [
   { key: 'gtmOs', path: '/gtm-os' },
   { key: 'storeOs', path: '/store-os' },
@@ -70,7 +72,11 @@ export function normalizePathname(pathname: string): string {
 
 export function isLocalOsPath(pathname: string): boolean {
   const path = normalizePathname(pathname)
-  return path === LOCAL_OS_PATHS.es || path === LOCAL_OS_PATHS.en
+  return (
+    path === LOCAL_OS_PATHS.es ||
+    path === LOCAL_OS_PATHS.en ||
+    path === LOCAL_OS_LEGACY_ES_PATH
+  )
 }
 
 export function isDiagnosticPath(pathname: string): boolean {
@@ -79,13 +85,15 @@ export function isDiagnosticPath(pathname: string): boolean {
 }
 
 export function htmlLangFromPathname(pathname: string): string {
-  return normalizePathname(pathname) === LOCAL_OS_PATHS.es
+  const path = normalizePathname(pathname)
+  return path === LOCAL_OS_PATHS.es || path === LOCAL_OS_LEGACY_ES_PATH
     ? 'es-MX'
     : languageFromPathname(pathname)
 }
 
 export function languageFromPathname(pathname: string): PageLocale {
   const path = normalizePathname(pathname)
+  if (path === LOCAL_OS_LEGACY_ES_PATH) return 'es'
   if (path === LOCAL_OS_PATHS.es) return 'es'
   if (path === LOCAL_OS_PATHS.en) return 'en'
   return path === '/es' || path.startsWith('/es/') ? 'es' : 'en'
@@ -100,7 +108,11 @@ export function stripLocalePrefix(pathname: string): string {
 
 export function withLocale(pathname: string, lang: PageLocale): string {
   const bare = stripLocalePrefix(pathname)
-  if (bare === LOCAL_OS_PATHS.es || bare === LOCAL_OS_PATHS.en) {
+  if (
+    bare === LOCAL_OS_PATHS.es ||
+    bare === LOCAL_OS_PATHS.en ||
+    bare === LOCAL_OS_LEGACY_ES_PATH
+  ) {
     return LOCAL_OS_PATHS[lang]
   }
   if (bare === DIAGNOSTIC_PATHS.en || bare === '/diagnostico-ia') {
@@ -113,6 +125,9 @@ export function withLocale(pathname: string, lang: PageLocale): string {
 /** Map the current URL onto the same page in `lang`. Article slugs differ by locale. */
 export function localePath(pathname: string, lang: PageLocale): string {
   const normalized = normalizePathname(pathname)
+  if (normalized === LOCAL_OS_LEGACY_ES_PATH) {
+    return lang === 'es' ? LOCAL_OS_LEGACY_ES_PATH : LOCAL_OS_PATHS.en
+  }
   if (normalized === LOCAL_OS_PATHS.es || normalized === LOCAL_OS_PATHS.en) {
     return LOCAL_OS_PATHS[lang]
   }

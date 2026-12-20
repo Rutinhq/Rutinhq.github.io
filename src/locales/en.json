@@ -151,51 +151,68 @@
   "store": {
     "eyebrow": "STORE OS",
     "hero": {
-      "headline": "Make the store convert before you buy ads.",
-      "subhead": "A repeatable Shopify admin audit and setup — variants, price, weight, shipping — so operational friction stops killing conversion."
+      "headline": "Make the store convert, get found, and recover sales.",
+      "subhead": "We improve conversion, catalog structure, speed, and visibility in Google and AI search for online stores — especially Shopify in Mexico. Measurable results. No inflated retainer."
     },
     "who": {
       "title": "For whom",
       "items": [
-        "Founder or ecommerce lead on a direct-to-consumer Shopify store",
-        "Operational friction in the store",
-        "Wants ads but the store does not convert yet"
+        "Owners and operators of online stores, especially Shopify in Mexico",
+        "The store already sells, but it does not convert what it should",
+        "Wants to show up in Google and AI search — not only pay for ads",
+        "Wants a system they keep, not an agency on a monthly retainer"
       ]
     },
     "notFor": {
       "title": "Not for",
       "items": [
-        "Theme-only work",
-        "Ads with no converting store",
-        "Creatives only",
-        "Shopify Plus enterprise with nobody owning the admin"
+        "Anyone who only wants ads or creatives",
+        "Anyone who only wants a theme swap",
+        "Anyone expecting a monthly retainer that vanishes when they stop paying",
+        "Shopify Plus enterprise with nobody owning the store"
       ]
     },
     "how": {
       "title": "How it works",
       "items": [
-        "1) Diagnose friction in the Shopify admin",
-        "2) Audit: variants, price, weight, shipping",
-        "3) Configure the admin to the STORE OS pattern (no theme file edits)",
-        "4) Delivery list handed to your team",
-        "5) Ads / creatives = out of scope (NEXUS OS)"
+        "1) Diagnosis of conversion, catalog, speed, and visibility",
+        "2) Catalog structure so customers find and buy",
+        "3) Visibility in Google and AI search",
+        "4) Delivery to your team, with results you can measure"
       ]
     },
     "outcomes": {
       "title": "Outcomes",
       "items": [
-        "Store that converts with less operational friction",
-        "Coherent Shopify admin setup",
-        "A base ready before ad spend"
+        "More conversion from the same demand",
+        "A clear catalog and a simpler purchase",
+        "A store that shows up in Google and AI search",
+        "Sales recovered that are lost today",
+        "A system that stays with you — no inflated retainer"
+      ]
+    },
+    "prices": {
+      "title": "Prices (Mexican pesos, plus IVA)",
+      "headers": ["Item", "Price"],
+      "iva": "Current IVA is 16%. The diagnosis is 100% credited if you hire the implementation.",
+      "items": [
+        {
+          "title": "Diagnosis",
+          "body": "$3,900 MXN + IVA"
+        },
+        {
+          "title": "STORE OS (full implementation)",
+          "body": "from $14,900 MXN + IVA"
+        }
       ]
     },
     "notWhat": {
       "title": "What it’s not",
       "items": [
-        "Editing Shopify theme files",
         "An ads agency",
-        "Someone else’s catalog defaults or shipping rates",
-        "Bots placing purchase orders"
+        "Ads and creatives (out of scope; they live in NEXUS OS)",
+        "An inflated monthly retainer",
+        "A theme swap or a brand redesign"
       ]
     },
     "faq": {
@@ -203,19 +220,23 @@
       "items": [
         {
           "q": "What is STORE OS?",
-          "a": "Make the store convert before you buy ads. A repeatable Shopify admin audit and setup — variants, price, weight, shipping — so operational friction stops killing conversion."
+          "a": "A system so your online store converts, gets found in Google and AI search, and recovers sales. Built for Shopify in Mexico. Measurable results. No inflated retainer."
         },
         {
           "q": "Who is STORE OS for?",
-          "a": "Founder or ecommerce lead on a direct-to-consumer Shopify store with operational friction, who wants ads but the store does not convert yet."
+          "a": "Owners and operators of online stores — especially Shopify in Mexico — whose store already sells, but does not convert what it should, and who want visibility and a system they keep."
         },
         {
           "q": "How does STORE OS work?",
-          "a": "1) Diagnose friction in the Shopify admin. 2) Audit: variants, price, weight, shipping. 3) Configure the admin, with no theme file edits. 4) Delivery list handed to your team. 5) Ads and creatives are out of scope (NEXUS OS)."
+          "a": "Four steps: diagnosis of conversion, catalog, speed, and visibility; catalog structure; visibility in Google and AI search; delivery to your team. Ads and creatives are out of scope (NEXUS OS)."
+        },
+        {
+          "q": "What are the prices?",
+          "a": "Diagnosis: $3,900 MXN + IVA (16%), 100% credited if you hire the implementation. STORE OS (full implementation): from $14,900 MXN + IVA (16%)."
         },
         {
           "q": "What is STORE OS not?",
-          "a": "Editing Shopify theme files. An ads agency. Someone else’s catalog defaults or shipping rates. Bots placing purchase orders."
+          "a": "Not an ads agency. It does not include ads or creatives (that is NEXUS OS). Not an inflated monthly retainer. Not a theme-only job."
         }
       ]
     }
@@ -293,34 +314,36 @@
   },
   "local": {
     "eyebrow": "LOCAL OS",
-    "ctaPrimary": "Book your diagnosis",
-    "ctaEmail": "Email us",
+    "ctaPrimary": "Talk to us",
+    "ctaEmail": "Email",
     "hero": {
       "headline": "Your clients already recommend you. Let’s make it possible for new ones to book.",
-      "subhead": "We set up your Google profile, page, and calendar so anyone searching for you in Tijuana can find you, understand what you do, and book without calling three times. No brand redesign, no ads, and no endless contracts."
+      "subhead": "Real visibility on Google Maps and in local search, a clear listing, and a path to appointments or messages for local businesses in Mexico — clinics, studios, firms, and services. No ads and no inflated retainer."
     },
     "problems": {
-      "title": "What we see in many Tijuana businesses",
-      "note": "Each of those gaps is a booking that goes to a competitor.",
+      "title": "What we see in many local businesses in Mexico",
+      "note": "Each of those gaps is an appointment or a message that goes to a competitor.",
       "items": [
-        "They have hundreds of good reviews, but their Google profile links to no page, or only to Facebook.",
-        "People ask for an appointment, but there is no way to book online: everything depends on someone answering the phone.",
-        "They have a site, but it has faults nobody sees: a map that pins another city, buttons that go nowhere, or a tag that tells Google not to show it."
+        "They have good reviews, but the Google Maps listing links to no page, or only to a social network.",
+        "People ask for an appointment or information, but there is no clear way to write or book: everything depends on someone answering the phone.",
+        "They show up late — or not at all — when someone searches for the service nearby.",
+        "They have a site, but it does not explain what they do or lead to an appointment or a message."
       ]
     },
     "whatWeDo": {
       "title": "What we do",
       "items": [
-        "Your complete Google profile: services, hours, photos, and a link to your page.",
-        "A clear page with your services, reference prices, and one button to book.",
-        "Online booking connected to your WhatsApp and calendar, with reminders.",
-        "Copy that explains what you do in your clients’ words.",
+        "A complete Google Maps listing: services, hours, photos, and a link to your page.",
+        "Clear presence in local search, so people looking nearby can find you.",
+        "A clear page with services, reference prices, and one path to book or message.",
+        "Online booking or contact connected to WhatsApp and calendar, with reminders.",
+        "Copy that explains the business in your clients’ words.",
         "If you serve clients from the United States, the page in English too."
       ]
     },
     "notWhat": {
       "title": "What we don’t do",
-      "body": "We don’t make logos, graphic design, or branding, and we don’t run ads. We work with what you already have and leave it running."
+      "body": "We don’t make logos, graphic design, or branding, and we don’t run ads. We work with what you already have and leave it running. This is not STORE OS: there is no online store with a cart here."
     },
     "how": {
       "title": "How we work",
@@ -328,7 +351,7 @@
       "items": [
         {
           "title": "Diagnosis",
-          "body": "we review how a new client finds you and tell you what is costing you bookings. $3,900 MXN + IVA; credited if you hire the implementation."
+          "body": "we review how a new client finds you and what is costing you bookings or messages. $3,900 MXN + IVA; credited if you hire the implementation."
         },
         {
           "title": "Fix",
@@ -343,22 +366,25 @@
     "who": {
       "title": "Who it’s for",
       "items": [
-        "Clinics, veterinary practices, opticians, studios, firms, and workshops in Tijuana.",
-        "Businesses that already have happy clients and want new ones to arrive without depending on ads."
+        "Clinics, studios, firms, and local services in Mexico.",
+        "Brick-and-mortar businesses — no online store — that already have clients and want new ones to book or write without depending on ads."
       ]
     },
     "notFor": {
       "title": "Not for you if",
       "items": [
-        "You have a franchise with corporate marketing, or your calendar is already full for weeks."
+        "You have a franchise with corporate marketing, or your calendar is already full for weeks.",
+        "You have an online store with a cart: that is STORE OS."
       ]
     },
     "prices": {
       "title": "Prices (Mexican pesos, plus IVA)",
+      "headers": ["Item", "Price"],
+      "iva": "Current IVA is 16%. The diagnosis is 100% credited if you hire the implementation.",
       "items": [
         {
           "title": "Diagnosis",
-          "body": "$3,900 MXN + IVA (credited if you hire the implementation)"
+          "body": "$3,900 MXN + IVA"
         },
         {
           "title": "LOCAL OS (full implementation)",
@@ -380,6 +406,10 @@
         {
           "q": "What do you need from me?",
           "a": "Access to your Google profile and your page, if you have one. Everything stays in your name."
+        },
+        {
+          "q": "What are the prices?",
+          "a": "Diagnosis: $3,900 MXN + IVA (16%), 100% credited if you hire the implementation. LOCAL OS (full implementation): from $14,900 MXN + IVA (16%)."
         },
         {
           "q": "How long does it take?",
@@ -783,12 +813,12 @@
     "hubDescription": "Installable operating systems — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, and LEARN OS. Pick the bottleneck. One page, one system.",
     "gtmTitle": "RutinHQ — GTM OS — outbound that stays yours",
     "gtmDescription": "Outbound that stays yours. A cold B2B prospecting system installed in your team.",
-    "storeTitle": "RutinHQ — STORE OS — convert before you buy ads",
-    "storeDescription": "Make the store convert before you buy ads. A repeatable Shopify admin audit and setup.",
+    "storeTitle": "RutinHQ — STORE OS — convert, get found, and recover sales",
+    "storeDescription": "Make the store convert, get found, and recover sales. Conversion, catalog, speed, and visibility in Google and AI search for Shopify in Mexico.",
     "nexusTitle": "RutinHQ — NEXUS OS — paper first, Ads only when signed",
     "nexusDescription": "Agentic marketing — paper first, Ads only when signed. Strategy → Social → Ads.",
-    "localTitle": "More bookings for your Tijuana business · RutinHQ",
-    "localDescription": "We set up your Google profile, page, and online booking so people who search for you can find you and book. No brand redesign and no ads. Tijuana.",
+    "localTitle": "RutinHQ — LOCAL OS — local visibility and bookings in Mexico",
+    "localDescription": "Real visibility on Google Maps and in local search, a clear listing, and a path to appointments or messages for local businesses in Mexico. No ads and no inflated retainer.",
     "businessTitle": "RutinHQ — BUSINESS OS — validate the idea with data",
     "businessDescription": "Before you invest, know with data whether the idea has a future. Analysis, sources, and a custom business plan. It comes from LEARN OS.",
     "learnTitle": "RutinHQ — LEARN OS — learn AI to run the business",

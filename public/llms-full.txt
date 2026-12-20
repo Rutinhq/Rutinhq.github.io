@@ -28,9 +28,10 @@ Catalog: https://docs.rutinhq.com/catalog/gtm-os/
 
 ### STORE OS
 URL: https://www.rutinhq.com/store-os
-Hub thesis: Shopify Admin audit + config so the store converts before you spend on ads.
-Headline: Make the store convert before you buy ads.
-Subhead: Replicable Shopify Admin audit + config — variants, price, weight, shipping — so ops friction stops killing conversion.
+Spanish: https://www.rutinhq.com/es/store-os
+Hub thesis: Conversion, catalog, speed, and visibility in Google and AI search for online stores — especially Shopify in Mexico.
+Headline: Make the store convert, get found, and recover sales.
+Subhead: We improve conversion, catalog structure, speed, and visibility in Google and AI search for online stores — especially Shopify in Mexico. Measurable results. No inflated retainer.
 Catalog: https://docs.rutinhq.com/catalog/store-os/
 
 ### NEXUS OS
@@ -42,7 +43,7 @@ Catalog: https://docs.rutinhq.com/catalog/nexus-os/
 
 ### LOCAL OS
 URL: https://www.rutinhq.com/local-os
-Spanish: https://www.rutinhq.com/negocios-locales (`lang="es-MX"`). For local businesses in Tijuana: Google profile, page, and online booking so new clients can find you and book. No brand redesign and no ads.
+Spanish: https://www.rutinhq.com/es/local-os (`lang="es-MX"`). Alias: https://www.rutinhq.com/negocios-locales. Real visibility on Google Maps and in local search, a clear listing, and a path to appointments or messages for local businesses in Mexico. No ads and no inflated retainer.
 
 ### BUSINESS OS
 URL: https://www.rutinhq.com/business-os
@@ -71,6 +72,7 @@ Two-minute client-side diagnostic of how the business uses artificial intelligen
 - https://www.rutinhq.com/es/nexus-os
 - https://www.rutinhq.com/negocios-locales
 - https://www.rutinhq.com/local-os
+- https://www.rutinhq.com/es/local-os
 - https://www.rutinhq.com/business-os
 - https://www.rutinhq.com/es/business-os
 - https://www.rutinhq.com/learn-os

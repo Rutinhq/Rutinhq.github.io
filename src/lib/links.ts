@@ -13,7 +13,8 @@ export const WWW_STORE_ES_URL = `${SITE_URL}/es/store-os`
 export const WWW_NEXUS_ES_URL = `${SITE_URL}/es/nexus-os`
 export const WWW_BUSINESS_ES_URL = `${SITE_URL}/es/business-os`
 export const WWW_LEARN_ES_URL = `${SITE_URL}/es/learn-os`
-export const WWW_LOCAL_OS_URL = `${SITE_URL}/negocios-locales`
+export const WWW_LOCAL_OS_URL = `${SITE_URL}/es/local-os`
+export const WWW_LOCAL_OS_LEGACY_ES_URL = `${SITE_URL}/negocios-locales`
 export const WWW_LOCAL_OS_EN_URL = `${SITE_URL}/local-os`
 export const AGENTS_URL = `${SITE_URL}/agents`
 export const AGENTS_AUTH_URL = `${SITE_URL}/agents/auth`
@@ -50,13 +51,14 @@ export const MAILTO_LOCAL_EN = mailto('LOCAL OS — diagnosis')
 
 export function talkMailtoForPath(pathname: string): string {
   const path = pathname.split('?')[0]?.replace(/\/$/, '') || '/'
-  const es = path === '/es' || path.startsWith('/es/') || path === '/negocios-locales'
+  const es =
+    path === '/es' || path.startsWith('/es/') || path === '/negocios-locales'
   if (path.includes('/gtm-os')) return es ? MAILTO_GTM_ES : MAILTO_GTM
   if (path.includes('/store-os')) return es ? MAILTO_STORE_ES : MAILTO_STORE
   if (path.includes('/nexus-os')) return es ? MAILTO_NEXUS_ES : MAILTO_NEXUS
   if (path.includes('/business-os')) return es ? MAILTO_BUSINESS_ES : MAILTO_BUSINESS
   if (path.includes('/learn-os')) return es ? MAILTO_LEARN_ES : MAILTO_LEARN
-  if (path === '/negocios-locales') return MAILTO_LOCAL
+  if (path === '/negocios-locales' || path === '/es/local-os') return MAILTO_LOCAL
   if (path === '/local-os') return MAILTO_LOCAL_EN
   if (path === '/' || path === '/es') return MAILTO_HUB
   return MAILTO_EMAIL

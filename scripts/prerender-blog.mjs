@@ -1083,7 +1083,7 @@ const MARKETING_ROUTES = [
     image: OG_IMAGE.hub,
     alternates: [
       { hreflang: 'en', href: `${SITE}/local-os` },
-      { hreflang: 'es', href: `${SITE}/negocios-locales` },
+      { hreflang: 'es', href: `${SITE}/es/local-os` },
       { hreflang: 'x-default', href: `${SITE}/local-os` },
     ],
     jsonLd: skuJsonLd(
@@ -1092,6 +1092,27 @@ const MARKETING_ROUTES = [
       enLocale.seo.localDescription,
       'LOCAL OS',
       enLocale.local.faq.items,
+    ),
+  },
+  {
+    path: '/es/local-os',
+    file: 'prerender/es-local-os.html',
+    title: esLocale.seo.localTitle,
+    description: esLocale.seo.localDescription,
+    ogType: 'website',
+    locale: 'es',
+    image: OG_IMAGE.hub,
+    alternates: [
+      { hreflang: 'en', href: `${SITE}/local-os` },
+      { hreflang: 'es', href: `${SITE}/es/local-os` },
+      { hreflang: 'x-default', href: `${SITE}/local-os` },
+    ],
+    jsonLd: skuJsonLd(
+      '/es/local-os',
+      esLocale.seo.localTitle,
+      esLocale.seo.localDescription,
+      'LOCAL OS',
+      esLocale.local.faq.items,
     ),
   },
   {
@@ -1552,7 +1573,10 @@ async function main() {
       const { html, head, htmlAttributes } = await render(route.path, route.locale)
       if (htmlAttributes) {
         page = page.replace(/<html[^>]*>/, `<html ${htmlAttributes}>`)
-      } else if (route.path === '/negocios-locales') {
+      } else if (
+        route.path === '/negocios-locales' ||
+        route.path === '/es/local-os'
+      ) {
         page = page.replace('<html lang="en">', '<html lang="es-MX">')
       } else if (route.locale === 'es') {
         page = page.replace('<html lang="en">', '<html lang="es">')
@@ -1624,6 +1648,7 @@ function stampSitemapLastmod() {
     'https://www.rutinhq.com/es/nexus-os': CONTENT_STAMP,
     'https://www.rutinhq.com/negocios-locales': CONTENT_STAMP,
     'https://www.rutinhq.com/local-os': CONTENT_STAMP,
+    'https://www.rutinhq.com/es/local-os': CONTENT_STAMP,
     'https://www.rutinhq.com/business-os': CONTENT_STAMP,
     'https://www.rutinhq.com/es/business-os': CONTENT_STAMP,
     'https://www.rutinhq.com/learn-os': CONTENT_STAMP,
