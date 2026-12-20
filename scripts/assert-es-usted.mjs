@@ -21,6 +21,7 @@ if (files.length < 8) {
 }
 
 const LOCKED_ADS = 'Estrategia → Social → Ads'
+const LOCKED_SCORECARD = 'Scorecard v1'
 
 const bannedEnglish = [
   { id: 'retainer', re: /\bretainers?\b/i },
@@ -78,6 +79,7 @@ const bannedTu = [
 function maskCopy(html) {
   return html
     .replaceAll(LOCKED_ADS, 'ESTRATEGIA_SOCIAL_ADS')
+    .replaceAll(LOCKED_SCORECARD, 'SCORECARD_V1')
     // Legal notices (Writing v1.5, verbatim) mention "Google Ads" by name.
     .replaceAll('Google Ads', 'GOOGLE_ADS')
     .replace(/https?:\/\/[^\s"'<>]+/gi, ' ')
@@ -140,6 +142,21 @@ const requiredOnEsStore = [
   { id: 'No incluye anuncios ni creatividades', re: /No incluye anuncios ni creatividades/ },
 ]
 
+const requiredOnEsBusiness = [
+  { id: 'Business OS', re: /Business OS/ },
+  { id: 'Scorecard v1', re: /Scorecard v1/ },
+  { id: 'diagnóstico 3900', re: /\$3,900 MXN \+ IVA/ },
+  { id: 'paquete A 14900', re: /\$14,900 MXN \+ IVA/ },
+  { id: 'paquete B 29900', re: /\$29,900 MXN \+ IVA/ },
+  { id: 'paquete C 49900', re: /\$49,900 MXN \+ IVA/ },
+  { id: 'mentoría 4900', re: /\$4,900 MXN\/mes \+ IVA/ },
+  { id: 'IVA 16', re: /IVA 16/ },
+  { id: 'Go ≥ 75', re: /Go \(≥ 75\)/ },
+  { id: 'Ajustar 50–74', re: /Ajustar \(50–74\)/ },
+  { id: 'No-Go < 50', re: /No-Go/ },
+  { id: 'pesos 25/20/20/15/10/10', re: /25 % \/ 20 % \/ 20 % \/ 15 % \/ 10 % \/ 10 %/ },
+]
+
 const hits = []
 for (const file of files) {
   const html = fs.readFileSync(file, 'utf8')
@@ -156,6 +173,13 @@ for (const file of files) {
   if (path.basename(file) === 'es-store-os.html') {
     for (const rule of requiredOnEsStore) {
       if (!rule.re.test(masked)) {
+        hits.push(`${file}: missing ${rule.id}`)
+      }
+    }
+  }
+  if (path.basename(file) === 'es-business-os.html') {
+    for (const rule of requiredOnEsBusiness) {
+      if (!rule.re.test(html)) {
         hits.push(`${file}: missing ${rule.id}`)
       }
     }

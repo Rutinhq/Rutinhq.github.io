@@ -392,10 +392,10 @@
     }
   },
   "business": {
-    "eyebrow": "BUSINESS OS",
+    "eyebrow": "Business OS",
     "hero": {
       "headline": "Antes de invertir, sepa con datos si su idea tiene futuro.",
-      "subhead": "Servicio 1:1 que analiza una idea de negocio, la valida con datos y fuentes, y entrega un plan de negocios a la medida para ejecutarla de forma rentable. Nace de LEARN OS: ahí se capacita; aquí se decide con evidencia."
+      "subhead": "Business OS valida ideas y modelos de negocio con datos reales y fuentes citadas. Sin intuición. Sin humo. Entrega una decisión explícita y, si conviene seguir, el plan para ejecutarla. Nace de LEARN OS: ahí se capacita; aquí se decide con evidencia."
     },
     "who": {
       "title": "Para quién",
@@ -419,14 +419,99 @@
         "1) Levantamiento: sesión 1:1, hipótesis de negocio e hipótesis críticas",
         "2) Investigación con fuentes: demanda, competencia, precios publicados y economía local, citadas",
         "3) Análisis: mercado, oferta, cliente ideal y escenarios",
-        "4) Modelo económico: inversión, costos, punto de equilibrio y matriz de riesgo",
+        "4) Modelo económico y Scorecard v1: inversión, costos, punto de equilibrio y matriz de riesgo",
         "5) Plan de negocios a la medida y sesión de entrega 1:1"
+      ]
+    },
+    "scorecard": {
+      "title": "Metodología Scorecard v1",
+      "note": "Transparencia ejecutiva: seis criterios ponderados y un semáforo de decisión. Los pesos son 25 % / 20 % / 20 % / 15 % / 10 % / 10 %.",
+      "colCriterion": "Criterio",
+      "colWeight": "Peso",
+      "colEvaluates": "Qué evalúa",
+      "criteria": [
+        {
+          "name": "Demanda y problema",
+          "weight": "25 %",
+          "body": "Si el problema existe y hay quien pague por resolverlo."
+        },
+        {
+          "name": "Propuesta y precio",
+          "weight": "20 %",
+          "body": "Claridad, diferenciación y precio aceptable."
+        },
+        {
+          "name": "Economía de cada venta",
+          "weight": "20 %",
+          "body": "Margen, punto de equilibrio y recuperación de la inversión."
+        },
+        {
+          "name": "Mercado y competencia",
+          "weight": "15 %",
+          "body": "Tamaño, saturación y espacio para diferenciarse."
+        },
+        {
+          "name": "Capacidad de ejecución",
+          "weight": "10 %",
+          "body": "Recursos, habilidades y tiempo de quien va a operar."
+        },
+        {
+          "name": "Riesgos",
+          "weight": "10 %",
+          "body": "Regulatorios, operativos y de dependencia."
+        }
+      ],
+      "decisionTitle": "Semáforo de decisión",
+      "decision": [
+        {
+          "label": "Go (≥ 75)",
+          "body": "Viable. Se diseña el plan de ejecución."
+        },
+        {
+          "label": "Ajustar (50–74)",
+          "body": "Viable con cambios. El plan incluye ajustes obligatorios y pruebas previas."
+        },
+        {
+          "label": "No-Go (< 50)",
+          "body": "No conviene en su forma actual. Se explica por qué y, si aplica, se proponen alternativas."
+        }
+      ]
+    },
+    "prices": {
+      "title": "Precios vigentes (MXN + IVA 16 %)",
+      "note": "Montos en pesos mexicanos. El IVA 16 % va aparte: cada precio se indica como + IVA.",
+      "items": [
+        {
+          "title": "Diagnóstico inicial",
+          "price": "$3,900 MXN + IVA",
+          "body": "100 % bonificable al contratar cualquier paquete A, B o C."
+        },
+        {
+          "title": "Paquete A (Validación Core)",
+          "price": "$14,900 MXN + IVA",
+          "body": "Decisión Go / Ajustar / No-Go, plan resumido e informes integrados."
+        },
+        {
+          "title": "Paquete B (Plan Ejecutivo + Dossier)",
+          "price": "$29,900 MXN + IVA",
+          "body": "Kit completo digital e incluye dossier físico impreso."
+        },
+        {
+          "title": "Paquete C (Arquitectura Integral + Go-to-Market + Dossier)",
+          "price": "$49,900 MXN + IVA",
+          "body": "Arquitectura de ejecución y go-to-market. Incluye dossier físico impreso."
+        },
+        {
+          "title": "Mentoría mensual opcional",
+          "price": "$4,900 MXN/mes + IVA",
+          "body": "Dos sesiones al mes de seguimiento y ejecución."
+        }
       ]
     },
     "outcomes": {
       "title": "Qué se lleva",
       "items": [
-        "Una decisión fundada: seguir, ajustar o no seguir",
+        "Una decisión fundada: Go, Ajustar o No-Go",
         "Plan de negocios a la medida, no una plantilla genérica",
         "Investigación con fuentes y formatos listos para ejecutar",
         "Puente natural a LOCAL OS, STORE OS o GTM OS cuando el negocio ya opera"
@@ -436,8 +521,8 @@
       "title": "Qué no es",
       "items": [
         "No es una agencia de anuncios ni un rediseño de marca",
-        "No publica tarifas ni promete resultados de ventas",
-        "No sustituye LEARN OS: LEARN OS capacita; BUSINESS OS decide con datos"
+        "No promete resultados de ventas ni un número de clientes",
+        "No sustituye LEARN OS: LEARN OS capacita; Business OS decide con datos"
       ]
     },
     "learnBridge": "La entrada educativa es",
@@ -445,20 +530,24 @@
       "title": "Preguntas frecuentes",
       "items": [
         {
-          "q": "¿Qué es BUSINESS OS?",
-          "a": "Un servicio 1:1 de RutinHQ que analiza una idea de negocio, la valida con datos y fuentes, y entrega un plan de negocios a la medida. Nace de LEARN OS."
+          "q": "¿Qué es Business OS?",
+          "a": "El servicio 1:1 de RutinHQ que valida ideas y modelos de negocio con datos reales, sin intuición ni humo, y entrega un plan a la medida cuando conviene seguir. Nace de LEARN OS."
         },
         {
           "q": "¿Qué pregunta responde?",
           "a": "¿Mi idea es viable y cómo la ejecuto con datos? Es el paso anterior a operar o invertir."
         },
         {
-          "q": "¿Publican precios aquí?",
-          "a": "No. El alcance se confirma en una llamada de 30 min. No hay tarifas, descuentos ni garantías en esta página."
+          "q": "¿Cuáles son los precios vigentes?",
+          "a": "Diagnóstico inicial: $3,900 MXN + IVA (100 % bonificable al contratar cualquier paquete A, B o C). Paquete A (Validación Core): $14,900 MXN + IVA. Paquete B (Plan Ejecutivo + Dossier): $29,900 MXN + IVA, incluye dossier físico impreso. Paquete C (Arquitectura Integral + Go-to-Market + Dossier): $49,900 MXN + IVA, incluye dossier físico impreso. Mentoría mensual opcional: $4,900 MXN/mes + IVA (2 sesiones al mes de seguimiento y ejecución). El IVA 16 % va aparte."
+        },
+        {
+          "q": "¿Cómo se decide Go, Ajustar o No-Go?",
+          "a": "Con la metodología Scorecard v1: seis criterios ponderados 25 % / 20 % / 20 % / 15 % / 10 % / 10 %. Go (≥ 75), Ajustar (50–74), No-Go (menos de 50)."
         },
         {
           "q": "¿Qué relación tiene con LEARN OS?",
-          "a": "LEARN OS es la rama educativa: contenido, talleres y consultoría 1:1. BUSINESS OS se ofrece cuando ya hay una idea concreta que validar."
+          "a": "LEARN OS es la rama educativa: contenido, talleres y consultoría 1:1. Business OS se ofrece cuando ya hay una idea concreta que validar."
         }
       ]
     }
