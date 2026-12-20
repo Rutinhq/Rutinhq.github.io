@@ -118,7 +118,7 @@ Title: Shopify Admin audit before you buy ads
 Description: Replicable Shopify Admin audit + config — variants, price, weight, shipping — so ops friction stops killing conversion.
 
 Index ES: https://www.rutinhq.com/es/blog
-Title: Blog — sistemas que posees
+Title: Blog — sistemas que usted posee
 
 Article ES: https://www.rutinhq.com/es/blog/outbound-frio-con-icp-sin-sdr-rentado
 Title: Outbound frío con ICP — sin SDR rentado

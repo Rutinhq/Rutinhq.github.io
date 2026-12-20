@@ -16,7 +16,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 isolate z-50 h-16 border-b border-border bg-background">
-      <div className="container mx-auto flex h-full flex-nowrap items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6 md:gap-4 md:px-10">
+      <div className="container mx-auto flex h-full flex-nowrap items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 md:gap-4 md:px-10">
         <Link
           to={withLocale('/', currentLang)}
           aria-label="RutinHQ"
@@ -58,7 +58,11 @@ export function Header() {
             href={CALENDLY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(buttonVariants({ size: 'sm' }), 'relative z-10 shrink-0 px-3 md:px-4')}
+            aria-label={t('common.ctaPrimary')}
+            className={cn(
+              buttonVariants({ size: 'sm' }),
+              'relative z-10 shrink-0 px-2.5 tracking-wide sm:px-3 sm:tracking-widest md:px-4 max-sm:text-[10px]',
+            )}
           >
             {t('common.ctaPrimary')}
           </a>

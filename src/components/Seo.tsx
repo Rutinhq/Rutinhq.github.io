@@ -49,6 +49,8 @@ const OFFER_CATALOG_NAMES = [
   'Sprint GTM OS',
   'Operación mensual',
   'LOCAL OS',
+  'BUSINESS OS',
+  'LEARN OS',
 ] as const
 
 export function organizationNode(locale: 'en' | 'es' = 'en') {
@@ -276,8 +278,8 @@ export function hubJsonLd(
       name: 'RutinHQ',
       description:
         locale === 'es'
-          ? 'RutinHQ instala sistemas operativos B2B — GTM OS, STORE OS, NEXUS OS y LOCAL OS — que los equipos fundadores poseen.'
-          : 'RutinHQ installs B2B operating systems — GTM OS, STORE OS, NEXUS OS, and LOCAL OS — that founding teams own.',
+          ? 'RutinHQ instala sistemas operativos B2B — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS y LEARN OS — que los equipos fundadores poseen.'
+          : 'RutinHQ installs B2B operating systems — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, and LEARN OS — that founding teams own.',
       inLanguage: ['en', 'es'],
       publisher: { '@id': `${SITE}/#organization` },
     },

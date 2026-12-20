@@ -95,6 +95,10 @@ const HTML_CACHE_REQUEST_PATHS = [
   '/business-os/',
   '/learn-os',
   '/learn-os/',
+  '/es/business-os',
+  '/es/business-os/',
+  '/es/learn-os',
+  '/es/learn-os/',
   '/es/blog',
   '/blog',
   '/blog/icp-gated-cold-outbound-without-rented-sdr',
@@ -1492,6 +1496,7 @@ const mustDiffer = [
   'seo.nexusTitle',
   'seo.nexusDescription',
   'seo.localTitle',
+  'seo.localDescription',
   'seo.businessTitle',
   'seo.learnTitle',
   'hub.faq.title',
@@ -1516,6 +1521,17 @@ for (const key of mustDiffer) {
 const linksSource = fs.readFileSync('src/lib/links.ts', 'utf8')
 if (!linksSource.includes('https://calendly.com/rutinhq/30min')) {
   console.error('Guide/blog may keep https://calendly.com/rutinhq/30min in links.ts.')
+  process.exit(1)
+}
+const pathsSource = fs.readFileSync('src/lib/i18n/paths.ts', 'utf8')
+if (
+  !pathsSource.includes('ARTICLE01_PATHS') ||
+  !pathsSource.includes('ARTICLE02_PATHS') ||
+  !pathsSource.includes('ARTICLE03_PATHS')
+) {
+  console.error(
+    'src/lib/i18n/paths.ts localePath must map all three EN/ES blog article slug pairs.',
+  )
   process.exit(1)
 }
 const headerSource = fs.readFileSync('src/layouts/parts/Header.tsx', 'utf8')
@@ -1602,6 +1618,10 @@ const llmsRequired = [
   'https://www.rutinhq.com/gtm-os',
   'https://www.rutinhq.com/store-os',
   'https://www.rutinhq.com/nexus-os',
+  'https://www.rutinhq.com/local-os',
+  'https://www.rutinhq.com/negocios-locales',
+  'https://www.rutinhq.com/business-os',
+  'https://www.rutinhq.com/learn-os',
   'https://www.rutinhq.com/blog',
   'https://www.rutinhq.com/blog/icp-gated-cold-outbound-without-rented-sdr',
   'https://www.rutinhq.com/blog/shopify-admin-audit-before-ads',
@@ -1620,6 +1640,8 @@ const llmsFullRequired = [
   'https://www.rutinhq.com/es/blog/outbound-frio-con-icp-sin-sdr-rentado',
   'https://www.rutinhq.com/es/blog/auditoria-panel-shopify-antes-de-anuncios',
   'https://www.rutinhq.com/es/blog/marketing-agentico-en-papel-antes-de-anuncios',
+  'https://www.rutinhq.com/es/business-os',
+  'https://www.rutinhq.com/es/learn-os',
   'https://docs.rutinhq.com/catalog/gtm-os/',
   'https://docs.rutinhq.com/catalog/store-os/',
   'https://docs.rutinhq.com/catalog/nexus-os/',
@@ -1914,6 +1936,48 @@ for (const spec of [
     process.exit(1)
   }
 }
+
+const articleLocalePairs = [
+  {
+    file: article02Shell,
+    esHref: '/es/blog/auditoria-panel-shopify-antes-de-anuncios',
+    badHref: '/es/blog/shopify-admin-audit-before-ads',
+  },
+  {
+    file: article02EsShellEarly,
+    enHref: '/blog/shopify-admin-audit-before-ads',
+  },
+  {
+    file: article03Shell,
+    esHref: '/es/blog/marketing-agentico-en-papel-antes-de-anuncios',
+    badHref: '/es/blog/agentic-marketing-paper-first-before-ads',
+  },
+  {
+    file: article03EsShell,
+    enHref: '/blog/agentic-marketing-paper-first-before-ads',
+  },
+]
+for (const pair of articleLocalePairs) {
+  const bar = headerInner(fs.readFileSync(pair.file, 'utf8'))
+  if (pair.esHref && !bar.includes(`href="${pair.esHref}"`)) {
+    console.error(
+      `${pair.file} header ES switcher must point to ${pair.esHref}.`,
+    )
+    process.exit(1)
+  }
+  if (pair.enHref && !bar.includes(`href="${pair.enHref}"`)) {
+    console.error(
+      `${pair.file} header EN switcher must point to ${pair.enHref}.`,
+    )
+    process.exit(1)
+  }
+  if (pair.badHref && bar.includes(`href="${pair.badHref}"`)) {
+    console.error(
+      `${pair.file} header must not invent a prefixed EN slug ${pair.badHref}.`,
+    )
+    process.exit(1)
+  }
+}
 if (
   !hubHtml.includes('Installable operating systems') ||
   !hubHtml.includes('BUSINESS OS') ||
@@ -2147,8 +2211,17 @@ if (prerenderSource.includes('#os-landings')) {
   )
   process.exit(1)
 }
-if (!homepage.includes('GTM OS') || !homepage.includes('STORE OS') || !homepage.includes('NEXUS OS')) {
-  console.error('dist/index.html JSON-LD must name the three OS landings.')
+if (
+  !homepage.includes('GTM OS') ||
+  !homepage.includes('STORE OS') ||
+  !homepage.includes('NEXUS OS') ||
+  !homepage.includes('LOCAL OS') ||
+  !homepage.includes('BUSINESS OS') ||
+  !homepage.includes('LEARN OS')
+) {
+  console.error(
+    'dist/index.html JSON-LD must name the public OS lines: GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, LEARN OS.',
+  )
   process.exit(1)
 }
 

@@ -43,8 +43,20 @@ export const ARTICLE01_PATHS = {
   en: '/blog/icp-gated-cold-outbound-without-rented-sdr',
   es: '/es/blog/outbound-frio-con-icp-sin-sdr-rentado',
 } as const
+export const ARTICLE02_PATHS = {
+  en: '/blog/shopify-admin-audit-before-ads',
+  es: '/es/blog/auditoria-panel-shopify-antes-de-anuncios',
+} as const
+export const ARTICLE03_PATHS = {
+  en: '/blog/agentic-marketing-paper-first-before-ads',
+  es: '/es/blog/marketing-agentico-en-papel-antes-de-anuncios',
+} as const
 
-const ARTICLE_PAIRS = [ARTICLE01_PATHS] as const
+const ARTICLE_PAIRS = [
+  ARTICLE01_PATHS,
+  ARTICLE02_PATHS,
+  ARTICLE03_PATHS,
+] as const
 
 export function normalizePathname(pathname: string): string {
   const trimmed = pathname.split('?')[0]?.replace(/\/$/, '') ?? ''

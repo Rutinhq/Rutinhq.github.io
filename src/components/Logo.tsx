@@ -13,7 +13,7 @@ export function Logo({ className }: { className?: string }) {
       aria-hidden="true"
       focusable="false"
       className={cn(
-        'pointer-events-none block h-7 w-auto shrink-0 overflow-hidden md:h-8',
+        'pointer-events-none block h-6 w-auto shrink-0 overflow-hidden sm:h-7 md:h-8',
         className,
       )}
     >

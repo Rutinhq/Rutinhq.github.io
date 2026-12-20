@@ -708,7 +708,7 @@
     "public": {
       "title": "Public — no credentials",
       "items": [
-        "www.rutinhq.com — hub, three OS landings, blog",
+        "www.rutinhq.com — hub, OS landings (GTM, STORE, NEXUS, LOCAL, BUSINESS, LEARN), blog",
         "docs.rutinhq.com/catalog — public curriculum only",
         "llms.txt, llms-full.txt, sitemap.xml, robots.txt",
         "/.well-known/api-catalog and /auth.md",
