@@ -707,7 +707,7 @@
     "public": {
       "title": "Público — sin credenciales",
       "items": [
-        "www.rutinhq.com — hub, tres páginas de sistema, blog",
+        "www.rutinhq.com — hub, páginas de sistema (GTM, STORE, NEXUS, LOCAL, BUSINESS, LEARN), blog",
         "docs.rutinhq.com/catalog — solo temario público",
         "llms.txt, llms-full.txt, sitemap.xml, robots.txt",
         "/.well-known/api-catalog y /auth.md",

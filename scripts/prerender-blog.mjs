@@ -69,6 +69,8 @@ const OFFER_CATALOG_NAMES = [
   'Sprint GTM OS',
   'Operación mensual',
   'LOCAL OS',
+  'BUSINESS OS',
+  'LEARN OS',
 ]
 
 function jsonLdTypes(node) {
@@ -241,7 +243,7 @@ const ROUTES = [
           },
           {
             q: 'Where do the systems live?',
-            a: 'GTM OS, STORE OS, and NEXUS OS on this site. Catalog curriculum also lives at docs.rutinhq.com/catalog.',
+            a: 'GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, and LEARN OS on this site. Catalog curriculum also lives at docs.rutinhq.com/catalog.',
           },
         ]),
       ].filter(Boolean),
@@ -507,7 +509,7 @@ const ROUTES = [
           },
           {
             q: '¿Dónde viven los sistemas?',
-            a: 'GTM OS, STORE OS y NEXUS OS en este sitio. El temario del catálogo también vive en docs.rutinhq.com/catalog.',
+            a: 'GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS y LEARN OS en este sitio. El temario del catálogo también vive en docs.rutinhq.com/catalog.',
           },
         ]),
       ].filter(Boolean),
@@ -1197,7 +1199,7 @@ const HUB_JSON_LD = {
       url: `${SITE}/`,
       name: 'RutinHQ',
       description:
-        'RutinHQ installs B2B operating systems — GTM OS, STORE OS, NEXUS OS, and LOCAL OS — that founding teams own.',
+        'RutinHQ installs B2B operating systems — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, and LEARN OS — that founding teams own.',
       inLanguage: ['en', 'es'],
       publisher: { '@id': `${SITE}/#organization` },
     },
@@ -1237,7 +1239,7 @@ if (esHub) {
             return {
               ...node,
               description:
-                'RutinHQ instala sistemas operativos B2B — GTM OS, STORE OS, NEXUS OS y LOCAL OS — que los equipos fundadores poseen.',
+                'RutinHQ instala sistemas operativos B2B — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS y LEARN OS — que los equipos fundadores poseen.',
             }
           }
           return node
