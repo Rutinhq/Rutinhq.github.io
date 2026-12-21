@@ -76,29 +76,36 @@ export default function LearnOsPage() {
 
       <Section>
         <MonoTitle>{t('learn.tools.title')}</MonoTitle>
-        <p className="mt-4 max-w-2xl text-[16px] text-muted-foreground">
+        <p className="mt-4 max-w-2xl text-[16px] leading-7 text-muted-foreground">
           {t('learn.tools.subhead')}
         </p>
-        <div className="mt-10 space-y-12">
+        <div data-learn-tools className="mt-10 space-y-8">
           {groups.map((group) => (
-            <div key={group.title}>
-              <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-foreground">
+            <div
+              key={group.title}
+              className="border border-border bg-[#101010]"
+            >
+              <h2 className="flex items-center gap-3 break-normal border-b border-border bg-[#161616] px-4 py-3 font-mono text-[12px] font-medium uppercase leading-5 tracking-[0.12em] text-primary md:px-5">
+                <span
+                  className="inline-block h-px w-5 shrink-0 bg-primary/80"
+                  aria-hidden="true"
+                />
                 {group.title}
               </h2>
-              <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-3 p-3 sm:grid-cols-2 sm:gap-4 sm:p-4">
                 {group.items.map((item) => (
                   <li
                     key={item.id}
-                    className="flex gap-4 border border-border bg-card p-4"
+                    className="flex gap-4 border border-border bg-[#0c0c0c] p-4 transition-colors hover:border-[#2a2a2a]"
                   >
                     {isToolMarkId(item.id) ? (
                       <ToolMark id={item.id} label={item.name} />
                     ) : null}
                     <div className="min-w-0">
-                      <p className="font-heading text-[16px] font-extrabold tracking-[-0.02em]">
+                      <p className="font-heading text-[16px] font-bold leading-snug tracking-[-0.015em] text-[#e6e4dc]">
                         {item.name}
                       </p>
-                      <p className="mt-1 text-[14px] text-muted-foreground">
+                      <p className="mt-1.5 text-[14px] leading-6 text-[#9a9a94]">
                         {item.line}
                       </p>
                     </div>

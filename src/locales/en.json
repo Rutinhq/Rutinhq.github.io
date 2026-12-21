@@ -423,10 +423,10 @@
     }
   },
   "business": {
-    "eyebrow": "BUSINESS OS",
+    "eyebrow": "Business OS",
     "hero": {
       "headline": "Before you invest, know with data whether the idea has a future.",
-      "subhead": "A 1:1 service that analyzes a business idea, validates it with data and sources, and delivers a custom business plan you can run profitably. It comes from LEARN OS: that track trains you; this one decides with evidence."
+      "subhead": "Business OS validates business ideas and models with real data and cited sources. No intuition. No smoke. You get an explicit decision and, if it is worth going, the plan to run it. It comes from LEARN OS: that track trains you; this one decides with evidence."
     },
     "who": {
       "title": "For whom",
@@ -450,14 +450,99 @@
         "1) Intake: 1:1 session, business hypothesis, and critical hypotheses",
         "2) Research with sources: demand, competitors, published prices, and local economy, cited",
         "3) Analysis: market, offer, ideal customer, and scenarios",
-        "4) Economic model: investment, costs, break-even, and a risk matrix",
+        "4) Economic model and Scorecard v1: investment, costs, break-even, and a risk matrix",
         "5) Custom business plan and a 1:1 delivery session"
+      ]
+    },
+    "scorecard": {
+      "title": "Scorecard v1 methodology",
+      "note": "Executive transparency: six weighted criteria and a clear decision light. Weights are 25 % / 20 % / 20 % / 15 % / 10 % / 10 %.",
+      "colCriterion": "Criterion",
+      "colWeight": "Weight",
+      "colEvaluates": "What it evaluates",
+      "criteria": [
+        {
+          "name": "Demand and problem",
+          "weight": "25 %",
+          "body": "Whether the problem exists and people will pay to solve it."
+        },
+        {
+          "name": "Offer and price",
+          "weight": "20 %",
+          "body": "Clarity, differentiation, and an acceptable price."
+        },
+        {
+          "name": "Unit economics",
+          "weight": "20 %",
+          "body": "Margin, break-even, and time to recover the investment."
+        },
+        {
+          "name": "Market and competition",
+          "weight": "15 %",
+          "body": "Size, saturation, and room to differentiate."
+        },
+        {
+          "name": "Execution capacity",
+          "weight": "10 %",
+          "body": "Resources, skills, and time of the person who will operate."
+        },
+        {
+          "name": "Risks",
+          "weight": "10 %",
+          "body": "Regulatory, operating, and dependency risk."
+        }
+      ],
+      "decisionTitle": "Decision light",
+      "decision": [
+        {
+          "label": "Go (≥ 75)",
+          "body": "Viable. The execution plan is designed."
+        },
+        {
+          "label": "Adjust (50–74)",
+          "body": "Viable with changes. The plan includes required adjustments and prior tests."
+        },
+        {
+          "label": "No-Go (< 50)",
+          "body": "Not viable in its current form. We explain why and, if useful, outline alternatives."
+        }
+      ]
+    },
+    "prices": {
+      "title": "Current prices (MXN + 16 % IVA)",
+      "note": "Amounts are in Mexican pesos. 16 % IVA is extra: every price is shown as + IVA.",
+      "items": [
+        {
+          "title": "Initial diagnosis",
+          "price": "$3,900 MXN + IVA",
+          "body": "100 % credited when you hire any package A, B, or C."
+        },
+        {
+          "title": "Package A (Core Validation)",
+          "price": "$14,900 MXN + IVA",
+          "body": "Go / Adjust / No-Go decision, a summarized plan, and integrated reports."
+        },
+        {
+          "title": "Package B (Executive Plan + Dossier)",
+          "price": "$29,900 MXN + IVA",
+          "body": "Full digital kit. Includes a printed physical dossier."
+        },
+        {
+          "title": "Package C (Full Architecture + Go-to-Market + Dossier)",
+          "price": "$49,900 MXN + IVA",
+          "body": "Execution architecture and go-to-market. Includes a printed physical dossier."
+        },
+        {
+          "title": "Optional monthly mentorship",
+          "price": "$4,900 MXN/mes + IVA",
+          "body": "Two follow-up and execution sessions per month."
+        }
       ]
     },
     "outcomes": {
       "title": "What you leave with",
       "items": [
-        "A founded decision: go, adjust, or do not go",
+        "A founded decision: Go, Adjust, or No-Go",
         "A custom business plan, not a generic template",
         "Research with sources and ready-to-run formats",
         "A natural bridge to LOCAL OS, STORE OS, or GTM OS once the business is operating"
@@ -467,8 +552,8 @@
       "title": "What it is not",
       "items": [
         "Not an ads agency and not a brand redesign",
-        "Does not publish rates or promise sales results",
-        "Does not replace LEARN OS: LEARN OS trains; BUSINESS OS decides with data"
+        "Does not promise sales results or a set number of customers",
+        "Does not replace LEARN OS: LEARN OS trains; Business OS decides with data"
       ]
     },
     "learnBridge": "The educational entry is",
@@ -476,20 +561,24 @@
       "title": "FAQ",
       "items": [
         {
-          "q": "What is BUSINESS OS?",
-          "a": "A RutinHQ 1:1 service that analyzes a business idea, validates it with data and sources, and delivers a custom business plan. It comes from LEARN OS."
+          "q": "What is Business OS?",
+          "a": "RutinHQ’s 1:1 service that validates business ideas and models with real data — no intuition, no smoke — and delivers a custom plan when it is worth going. It comes from LEARN OS."
         },
         {
           "q": "What question does it answer?",
           "a": "Is my idea viable, and how do I execute it with data? It is the step before you operate or invest."
         },
         {
-          "q": "Do you publish prices here?",
-          "a": "No. Scope is confirmed on a 30-min call. This page has no rates, discounts, or guarantees."
+          "q": "What are the current prices?",
+          "a": "Initial diagnosis: $3,900 MXN + IVA (100 % credited when you hire any package A, B, or C). Package A (Core Validation): $14,900 MXN + IVA. Package B (Executive Plan + Dossier): $29,900 MXN + IVA, includes a printed physical dossier. Package C (Full Architecture + Go-to-Market + Dossier): $49,900 MXN + IVA, includes a printed physical dossier. Optional monthly mentorship: $4,900 MXN/mes + IVA (2 follow-up and execution sessions per month). 16 % IVA is extra."
+        },
+        {
+          "q": "How is Go, Adjust, or No-Go decided?",
+          "a": "With Scorecard v1: six weighted criteria at 25 % / 20 % / 20 % / 15 % / 10 % / 10 %. Go (≥ 75), Adjust (50–74), No-Go (below 50)."
         },
         {
           "q": "How does it relate to LEARN OS?",
-          "a": "LEARN OS is the educational track: content, workshops, and 1:1 consulting. BUSINESS OS is offered when there is a concrete idea to validate."
+          "a": "LEARN OS is the educational track: content, workshops, and 1:1 consulting. Business OS is offered when there is a concrete idea to validate."
         }
       ]
     }
