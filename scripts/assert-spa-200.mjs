@@ -87,6 +87,8 @@ const HTML_CACHE_REQUEST_PATHS = [
   '/es/gtm-os',
   '/es/store-os',
   '/es/nexus-os',
+  '/es/local-os',
+  '/es/local-os/',
   '/negocios-locales',
   '/negocios-locales/',
   '/local-os',
@@ -431,6 +433,18 @@ if (fs.existsSync('dist/es/diagnostico-ia.html')) {
   )
   process.exit(1)
 }
+if (fs.existsSync('dist/es/local-os/index.html')) {
+  console.error(
+    'dist/es/local-os/index.html must not ship — pretty /es/local-os would 308.',
+  )
+  process.exit(1)
+}
+if (fs.existsSync('dist/es/local-os.html')) {
+  console.error(
+    'dist/es/local-os.html must not ship — html-handling 308s the pretty URL.',
+  )
+  process.exit(1)
+}
 
 if (!fs.existsSync('dist/_redirects')) {
   console.error(
@@ -527,6 +541,24 @@ if (
 ) {
   console.error(
     'dist/_redirects must 200-rewrite /es/diagnostico-ia/ to /prerender/es-diagnostico-ia.',
+  )
+  process.exit(1)
+}
+if (/\/es\/local-os\s+\/negocios-locales\s+301/.test(redirects)) {
+  console.error(
+    'dist/_redirects must not 301 /es/local-os to /negocios-locales — /es/local-os is the official Spanish LOCAL OS page.',
+  )
+  process.exit(1)
+}
+if (!/\/es\/local-os\s+\/prerender\/es-local-os\s+200/.test(redirects)) {
+  console.error(
+    'dist/_redirects must 200-rewrite /es/local-os to /prerender/es-local-os.',
+  )
+  process.exit(1)
+}
+if (!/\/es\/local-os\/\s+\/prerender\/es-local-os\s+200/.test(redirects)) {
+  console.error(
+    'dist/_redirects must 200-rewrite /es/local-os/ to /prerender/es-local-os.',
   )
   process.exit(1)
 }
@@ -701,6 +733,7 @@ const expectedLocs = [
   'https://www.rutinhq.com/es/nexus-os',
   'https://www.rutinhq.com/negocios-locales',
   'https://www.rutinhq.com/local-os',
+  'https://www.rutinhq.com/es/local-os',
   'https://www.rutinhq.com/business-os',
   'https://www.rutinhq.com/es/business-os',
   'https://www.rutinhq.com/learn-os',
@@ -832,6 +865,7 @@ if (
 }
 for (const loc of [
   'https://www.rutinhq.com/local-os',
+  'https://www.rutinhq.com/es/local-os',
   'https://www.rutinhq.com/business-os',
   'https://www.rutinhq.com/es/business-os',
   'https://www.rutinhq.com/learn-os',
@@ -875,6 +909,7 @@ const crawlHtml = [
   'dist/prerender/nexus-os.html',
   'dist/prerender/es.html',
   'dist/prerender/negocios-locales.html',
+  'dist/prerender/es-local-os.html',
   'dist/prerender/local-os.html',
   'dist/prerender/business-os.html',
   'dist/prerender/es-business-os.html',
@@ -1398,9 +1433,16 @@ const esMarketing = [
   {
     file: 'dist/prerender/es-store-os.html',
     path: '/es/store-os',
-    title: 'RutinHQ — STORE OS — la tienda convierte antes de los anuncios',
+    title: 'RutinHQ — STORE OS — la tienda convierte, se encuentra y recupera ventas',
     description:
-      'Haga que la tienda convierta antes de comprar anuncios. Auditoría y configuración replicable del panel de Shopify.',
+      'Haga que la tienda convierta, se encuentre y recupere ventas. Conversión, catálogo, velocidad y visibilidad en Google y buscadores de IA para Shopify en México.',
+  },
+  {
+    file: 'dist/prerender/es-local-os.html',
+    path: '/es/local-os',
+    title: 'RutinHQ — LOCAL OS — visibilidad local y citas en México',
+    description:
+      'Visibilidad real en Google Maps y en la búsqueda local, ficha clara, y un camino a citas o mensajes para negocios locales en México. Sin anuncios y sin iguala inflada.',
   },
   {
     file: 'dist/prerender/es-nexus-os.html',
@@ -1463,8 +1505,10 @@ for (const route of esMarketing) {
     console.error(`${route.file} must set og:locale es_MX.`)
     process.exit(1)
   }
-  if (!html.includes('<html lang="es">')) {
-    console.error(`${route.file} must set <html lang="es">.`)
+  const expectedLang =
+    route.path === '/es/local-os' ? '<html lang="es-MX">' : '<html lang="es">'
+  if (!html.includes(expectedLang)) {
+    console.error(`${route.file} must set ${expectedLang}.`)
     process.exit(1)
   }
   esTitles.add(route.title)
@@ -1495,8 +1539,7 @@ function lookup(obj, path) {
 
 const enKeys = keyTree(enJson).sort()
 const esKeys = keyTree(esJson).sort()
-const allowedMissingOnEs = new Set(['store.how.items[4]'])
-const enOnly = enKeys.filter((key) => !esKeys.includes(key) && !allowedMissingOnEs.has(key))
+const enOnly = enKeys.filter((key) => !esKeys.includes(key))
 const esOnly = esKeys.filter((key) => !enKeys.includes(key))
 if (enOnly.length || esOnly.length) {
   console.error('src/locales/es.json must have the same key tree as en.json.')
@@ -1504,13 +1547,9 @@ if (enOnly.length || esOnly.length) {
   for (const key of esOnly) console.error(`  extra on ES: ${key}`)
   process.exit(1)
 }
-if (!enKeys.includes('store.how.items[4]')) {
-  console.error('en store.how must keep source step 5 (ads/creatives = out of scope).')
-  process.exit(1)
-}
-if (esKeys.includes('store.how.items[4]')) {
+if (enKeys.includes('store.how.items[4]') || esKeys.includes('store.how.items[4]')) {
   console.error(
-    'es store.how must not keep ads/creatives as a fifth how-step; that exclusion lives in notWhat/FAQ.',
+    'store.how must not keep ads/creatives as a fifth how-step; that exclusion lives in notWhat/FAQ.',
   )
   process.exit(1)
 }
@@ -1673,6 +1712,8 @@ const llmsRequired = [
   'https://www.rutinhq.com/store-os',
   'https://www.rutinhq.com/nexus-os',
   'https://www.rutinhq.com/local-os',
+  'https://www.rutinhq.com/es/local-os',
+  'https://www.rutinhq.com/es/store-os',
   'https://www.rutinhq.com/negocios-locales',
   'https://www.rutinhq.com/business-os',
   'https://www.rutinhq.com/learn-os',
@@ -1697,6 +1738,7 @@ const llmsFullRequired = [
   'https://www.rutinhq.com/es/blog/marketing-agentico-en-papel-antes-de-anuncios',
   'https://www.rutinhq.com/es/business-os',
   'https://www.rutinhq.com/es/learn-os',
+  'https://www.rutinhq.com/es/local-os',
   'https://www.rutinhq.com/es/diagnostico-ia',
   'https://docs.rutinhq.com/catalog/gtm-os/',
   'https://docs.rutinhq.com/catalog/store-os/',
@@ -1764,7 +1806,7 @@ const skuShells = [
   },
   {
     file: 'dist/prerender/store-os.html',
-    title: 'RutinHQ — STORE OS — convert before you buy ads',
+    title: 'RutinHQ — STORE OS — convert, get found, and recover sales',
     canonical: 'https://www.rutinhq.com/store-os',
   },
   {
@@ -1784,7 +1826,7 @@ const skuShells = [
   },
   {
     file: 'dist/prerender/es-store-os.html',
-    title: 'RutinHQ — STORE OS — la tienda convierte antes de los anuncios',
+    title: 'RutinHQ — STORE OS — la tienda convierte, se encuentra y recupera ventas',
     canonical: 'https://www.rutinhq.com/es/store-os',
   },
   {
@@ -1794,12 +1836,17 @@ const skuShells = [
   },
   {
     file: 'dist/prerender/negocios-locales.html',
-    title: 'Más citas para tu negocio en Tijuana · RutinHQ',
+    title: 'RutinHQ — LOCAL OS — visibilidad local y citas en México',
     canonical: 'https://www.rutinhq.com/negocios-locales',
   },
   {
+    file: 'dist/prerender/es-local-os.html',
+    title: 'RutinHQ — LOCAL OS — visibilidad local y citas en México',
+    canonical: 'https://www.rutinhq.com/es/local-os',
+  },
+  {
     file: 'dist/prerender/local-os.html',
-    title: 'More bookings for your Tijuana business · RutinHQ',
+    title: 'RutinHQ — LOCAL OS — local visibility and bookings in Mexico',
     canonical: 'https://www.rutinhq.com/local-os',
   },
   {
@@ -1882,10 +1929,32 @@ if (!localOsHtml.includes('property="og:locale" content="es_MX"')) {
 }
 if (
   !localOsHtml.includes(
-    'content="Configuramos tu perfil de Google, tu página y tu agenda en línea para que quien te busca te encuentre y reserve. Sin rediseño de tu marca y sin anuncios. Tijuana."',
+    'content="Visibilidad real en Google Maps y en la búsqueda local, ficha clara, y un camino a citas o mensajes para negocios locales en México. Sin anuncios y sin iguala inflada."',
   )
 ) {
   console.error(`${localOsShell} must ship the approved meta description.`)
+  process.exit(1)
+}
+const officialLocalOsEsShell = 'dist/prerender/es-local-os.html'
+const officialLocalOsEsHtml = fs.readFileSync(officialLocalOsEsShell, 'utf8')
+if (!officialLocalOsEsHtml.includes('<html lang="es-MX">')) {
+  console.error(`${officialLocalOsEsShell} must set <html lang="es-MX">.`)
+  process.exit(1)
+}
+if (!officialLocalOsEsHtml.includes('href="/local-os"')) {
+  console.error(`${officialLocalOsEsShell} language switch must point EN to /local-os.`)
+  process.exit(1)
+}
+if (!fs.readFileSync('dist/prerender/local-os.html', 'utf8').includes('href="/es/local-os"')) {
+  console.error('dist/prerender/local-os.html language switch must point ES to /es/local-os.')
+  process.exit(1)
+}
+if (!fs.readFileSync('dist/prerender/store-os.html', 'utf8').includes('href="/es/store-os"')) {
+  console.error('dist/prerender/store-os.html language switch must point ES to /es/store-os.')
+  process.exit(1)
+}
+if (!fs.readFileSync('dist/prerender/es-store-os.html', 'utf8').includes('href="/store-os"')) {
+  console.error('dist/prerender/es-store-os.html language switch must point EN to /store-os.')
   process.exit(1)
 }
 if (
@@ -1906,8 +1975,8 @@ if (!fs.readFileSync('dist/index.html', 'utf8').includes('href="/local-os"')) {
   console.error('dist/index.html must link the LOCAL OS card to /local-os.')
   process.exit(1)
 }
-if (!fs.readFileSync('dist/prerender/es.html', 'utf8').includes('href="/negocios-locales"')) {
-  console.error('dist/prerender/es.html must link the LOCAL OS card to /negocios-locales.')
+if (!fs.readFileSync('dist/prerender/es.html', 'utf8').includes('href="/es/local-os"')) {
+  console.error('dist/prerender/es.html must link the LOCAL OS card to /es/local-os.')
   process.exit(1)
 }
 for (const href of [
@@ -1922,6 +1991,20 @@ for (const href of [
     console.error(`${localOsShell} header/footer must link LOCAL OS visitors to ${href}.`)
     process.exit(1)
   }
+  if (!officialLocalOsEsHtml.includes(`href="${href}"`)) {
+    console.error(`${officialLocalOsEsShell} header/footer must link LOCAL OS visitors to ${href}.`)
+    process.exit(1)
+  }
+}
+if (
+  /\bCapo\b/i.test(officialLocalOsEsHtml) ||
+  /Gutiérrez Legal/i.test(officialLocalOsEsHtml) ||
+  /Raíz Estudio/i.test(officialLocalOsEsHtml)
+) {
+  console.error(
+    `${officialLocalOsEsShell} must not mention Capo, Gutiérrez Legal, or Raíz Estudio.`,
+  )
+  process.exit(1)
 }
 const reverseLocalOsEnShells = [
   'dist/index.html',
@@ -1948,8 +2031,8 @@ const reverseLocalOsEsShells = [
   'dist/prerender/es-diagnostico-ia.html',
 ]
 for (const file of reverseLocalOsEsShells) {
-  if (!fs.readFileSync(file, 'utf8').includes('href="/negocios-locales"')) {
-    console.error(`${file} must keep a reverse link to /negocios-locales.`)
+  if (!fs.readFileSync(file, 'utf8').includes('href="/es/local-os"')) {
+    console.error(`${file} must keep a reverse link to /es/local-os.`)
     process.exit(1)
   }
 }
@@ -2443,6 +2526,7 @@ for (const route of [
   '/es/gtm-os',
   '/es/store-os',
   '/es/nexus-os',
+  '/es/local-os',
   '/negocios-locales',
   '/local-os',
   '/business-os',
@@ -2519,7 +2603,13 @@ const bodyRoutes = [
   },
   {
     file: 'dist/prerender/store-os.html',
-    needles: ['Make the store convert before you buy ads.', 'What is STORE OS?'],
+    needles: [
+      'Make the store convert, get found, and recover sales.',
+      'What is STORE OS?',
+      '$3,900 MXN + IVA',
+      'from $14,900 MXN + IVA',
+      'Current IVA is 16%',
+    ],
   },
   {
     file: 'dist/prerender/nexus-os.html',
@@ -2549,10 +2639,13 @@ const bodyRoutes = [
   {
     file: 'dist/prerender/es-store-os.html',
     needles: [
-      'Haga que la tienda convierta antes de comprar anuncios.',
+      'Haga que la tienda convierta, se encuentre y recupere ventas.',
       '¿Qué es STORE OS?',
-      '1) Ficha de diagnóstico de fricción en el panel de Shopify',
+      '1) Diagnóstico de conversión, catálogo, velocidad y visibilidad',
       'Anuncios y creatividades (fuera de alcance; viven en NEXUS OS)',
+      '$3,900 MXN + IVA',
+      'desde $14,900 MXN + IVA',
+      'El IVA vigente es 16 %',
     ],
   },
   {
@@ -2565,20 +2658,38 @@ const bodyRoutes = [
   {
     file: 'dist/prerender/negocios-locales.html',
     needles: [
-      'Tus clientes ya te recomiendan. Hagamos que los nuevos puedan agendar.',
-      'Pide tu diagnóstico',
-      'Escríbenos',
+      'Sus clientes ya lo recomiendan. Hagamos que los nuevos puedan agendar.',
+      'Hablar con nosotros',
       'strategy@rutinhq.com',
       'https://calendly.com/rutinhq/30min',
       'LOCAL OS (implementación completa)',
+      '$3,900 MXN + IVA',
+      'desde $14,900 MXN + IVA',
+      'El IVA vigente es 16 %',
+    ],
+  },
+  {
+    file: 'dist/prerender/es-local-os.html',
+    needles: [
+      'Sus clientes ya lo recomiendan. Hagamos que los nuevos puedan agendar.',
+      'Hablar con nosotros',
+      'strategy@rutinhq.com',
+      'https://calendly.com/rutinhq/30min',
+      'LOCAL OS (implementación completa)',
+      '$3,900 MXN + IVA',
+      'desde $14,900 MXN + IVA',
+      'El IVA vigente es 16 %',
     ],
   },
   {
     file: 'dist/prerender/local-os.html',
     needles: [
       'Your clients already recommend you. Let’s make it possible for new ones to book.',
-      'Book your diagnosis',
+      'Talk to us',
       'LOCAL OS',
+      '$3,900 MXN + IVA',
+      'from $14,900 MXN + IVA',
+      'Current IVA is 16%',
     ],
   },
   {
@@ -2942,6 +3053,7 @@ const twitterShells = [
   'dist/prerender/es-store-os.html',
   'dist/prerender/es-nexus-os.html',
   'dist/prerender/negocios-locales.html',
+  'dist/prerender/es-local-os.html',
   'dist/prerender/local-os.html',
   'dist/prerender/business-os.html',
   'dist/prerender/es-business-os.html',
@@ -3018,6 +3130,7 @@ const osServiceShells = [
   { file: 'dist/prerender/es-store-os.html', type: 'STORE OS' },
   { file: 'dist/prerender/es-nexus-os.html', type: 'NEXUS OS' },
   { file: 'dist/prerender/negocios-locales.html', type: 'LOCAL OS' },
+  { file: 'dist/prerender/es-local-os.html', type: 'LOCAL OS' },
   { file: 'dist/prerender/local-os.html', type: 'LOCAL OS' },
   { file: 'dist/prerender/business-os.html', type: 'BUSINESS OS' },
   { file: 'dist/prerender/es-business-os.html', type: 'BUSINESS OS' },
@@ -3444,6 +3557,10 @@ const ogShells = [
     image: 'https://www.rutinhq.com/og/og-hub.png',
   },
   {
+    file: 'dist/prerender/es-local-os.html',
+    image: 'https://www.rutinhq.com/og/og-hub.png',
+  },
+  {
     file: 'dist/prerender/local-os.html',
     image: 'https://www.rutinhq.com/og/og-hub.png',
   },
@@ -3743,12 +3860,12 @@ for (const file of beaconHtmlFiles) {
 }
 
 const esStoreHtml = fs.readFileSync('dist/prerender/es-store-os.html', 'utf8')
-if (!esStoreHtml.includes('1) Ficha de diagnóstico de fricción en el panel de Shopify')) {
-  console.error('es-store-os must list the diagnosis sheet as STORE how-step 1.')
+if (!esStoreHtml.includes('1) Diagnóstico de conversión, catálogo, velocidad y visibilidad')) {
+  console.error('es-store-os must list conversion diagnosis as STORE how-step 1.')
   process.exit(1)
 }
-if (!esStoreHtml.includes('4) Lista de entrega al equipo')) {
-  console.error('es-store-os must list the delivery list as STORE how-step 4.')
+if (!esStoreHtml.includes('4) Entrega del sistema a su equipo, con resultados medibles')) {
+  console.error('es-store-os must list delivery to the team as STORE how-step 4.')
   process.exit(1)
 }
 if (!esStoreHtml.includes('Anuncios y creatividades (fuera de alcance; viven en NEXUS OS)')) {

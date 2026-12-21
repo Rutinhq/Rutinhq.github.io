@@ -151,50 +151,68 @@
   "store": {
     "eyebrow": "STORE OS",
     "hero": {
-      "headline": "Haga que la tienda convierta antes de comprar anuncios.",
-      "subhead": "Auditoría y configuración del panel de Shopify — variantes, precio, peso, envío — para que la tienda convierta antes de gastar en anuncios."
+      "headline": "Haga que la tienda convierta, se encuentre y recupere ventas.",
+      "subhead": "Optimizamos la conversión, el catálogo, la velocidad y la visibilidad en Google y en buscadores de IA para tiendas en línea — en especial Shopify en México. Resultados medibles. Sin iguala inflada."
     },
     "who": {
       "title": "Para quién",
       "items": [
-        "Marcas que venden directo al consumidor en Shopify",
-        "Hay fricción en la operación de la tienda",
-        "Quiere anuncios, pero la tienda aún no convierte"
+        "Dueños y responsables de tiendas en línea, en especial Shopify en México",
+        "La tienda ya vende, pero no convierte lo que debería",
+        "Quiere aparecer en Google y en buscadores de IA, no solo pagar anuncios",
+        "Busca un sistema propio, no una agencia con iguala mensual"
       ]
     },
     "notFor": {
       "title": "No es para",
       "items": [
-        "Solo trabajo de plantilla",
-        "Anuncios sin una tienda que convierta",
-        "Solo creatividades",
-        "Shopify Plus de gran empresa sin alguien dueño del panel"
+        "Quien solo quiere anuncios o creatividades",
+        "Quien pide solo un cambio de plantilla",
+        "Quien espera una iguala mensual que desaparece al dejar de pagar",
+        "Shopify Plus de gran empresa sin alguien dueño de la tienda"
       ]
     },
     "how": {
       "title": "Cómo funciona",
       "items": [
-        "1) Ficha de diagnóstico de fricción en el panel de Shopify",
-        "2) Auditoría: variantes, precio, peso, envío",
-        "3) Configuración del panel de Shopify según el patrón del sistema (sin editar archivos de plantilla)",
-        "4) Lista de entrega al equipo"
+        "1) Diagnóstico de conversión, catálogo, velocidad y visibilidad",
+        "2) Estructura de catálogo para que el cliente encuentre y compre",
+        "3) Visibilidad en Google y en buscadores de IA",
+        "4) Entrega del sistema a su equipo, con resultados medibles"
       ]
     },
     "outcomes": {
       "title": "Resultados",
       "items": [
-        "Tienda que convierte con menos fricción de operación",
-        "Configuración del panel de Shopify coherente",
-        "Una base lista antes de gastar en anuncios"
+        "Más conversión con la misma demanda",
+        "Catálogo claro y compra más simple",
+        "Tienda visible en Google y en buscadores de IA",
+        "Recuperación de ventas que hoy se pierden",
+        "Un sistema que se queda con usted, sin iguala inflada"
+      ]
+    },
+    "prices": {
+      "title": "Precios (pesos mexicanos, más IVA)",
+      "headers": ["Concepto", "Precio"],
+      "iva": "El IVA vigente es 16 %. El diagnóstico se descuenta al 100 % si contrata la implementación.",
+      "items": [
+        {
+          "title": "Diagnóstico",
+          "body": "$3,900 MXN + IVA"
+        },
+        {
+          "title": "STORE OS (implementación completa)",
+          "body": "desde $14,900 MXN + IVA"
+        }
       ]
     },
     "notWhat": {
       "title": "Qué no es",
       "items": [
-        "Edición de archivos de plantilla de Shopify",
-        "Anuncios y creatividades (fuera de alcance; viven en NEXUS OS); no es una agencia de anuncios",
-        "Valores por defecto de catálogo o tarifas de envío de otro",
-        "Bots que hacen pedidos por su cuenta"
+        "Una agencia de anuncios",
+        "Anuncios y creatividades (fuera de alcance; viven en NEXUS OS)",
+        "Una iguala mensual inflada",
+        "Solo cambio de plantilla o rediseño de marca"
       ]
     },
     "faq": {
@@ -202,19 +220,23 @@
       "items": [
         {
           "q": "¿Qué es STORE OS?",
-          "a": "Auditoría y configuración del panel de Shopify para que la tienda convierta antes de gastar en anuncios."
+          "a": "Un sistema para que su tienda en línea convierta, se encuentre en Google y en buscadores de IA, y recupere ventas. En especial para Shopify en México. Resultados medibles. Sin iguala inflada."
         },
         {
           "q": "¿Para quién es STORE OS?",
-          "a": "Marcas que venden directo al consumidor en Shopify. Hay fricción en la operación de la tienda. Quiere anuncios, pero la tienda aún no convierte."
+          "a": "Dueños y responsables de tiendas en línea — en especial Shopify en México — cuya tienda ya vende, pero no convierte lo que debería, y quieren visibilidad y un sistema propio."
         },
         {
           "q": "¿Cómo funciona STORE OS?",
-          "a": "Entrega en cuatro pasos separados: 1) ficha de diagnóstico de fricción en el panel de Shopify; 2) auditoría de variantes, precio, peso y envío; 3) configuración del panel, sin editar archivos de plantilla; 4) lista de entrega al equipo. No incluye anuncios ni creatividades — quedan fuera de alcance y viven en NEXUS OS."
+          "a": "En cuatro pasos: diagnóstico de conversión, catálogo, velocidad y visibilidad; estructura de catálogo; visibilidad en Google y en buscadores de IA; entrega del sistema a su equipo. No incluye anuncios ni creatividades — quedan fuera de alcance y viven en NEXUS OS."
+        },
+        {
+          "q": "¿Cuáles son los precios?",
+          "a": "Diagnóstico: $3,900 MXN + IVA (16 %), 100 % bonificable si contrata la implementación. STORE OS (implementación completa): desde $14,900 MXN + IVA (16 %)."
         },
         {
           "q": "¿Qué no es STORE OS?",
-          "a": "No es edición de plantilla de Shopify. No es una agencia de anuncios. No trae anuncios ni creatividades (eso es NEXUS OS). No usa valores por defecto de catálogo o tarifas de envío de otro. No son bots que hacen pedidos por su cuenta."
+          "a": "No es una agencia de anuncios. No incluye anuncios ni creatividades (eso es NEXUS OS). No es una iguala mensual inflada. No es solo un cambio de plantilla."
         }
       ]
     }
@@ -292,72 +314,77 @@
   },
   "local": {
     "eyebrow": "LOCAL OS",
-    "ctaPrimary": "Pide tu diagnóstico",
-    "ctaEmail": "Escríbenos",
+    "ctaPrimary": "Hablar con nosotros",
+    "ctaEmail": "Escribir",
     "hero": {
-      "headline": "Tus clientes ya te recomiendan. Hagamos que los nuevos puedan agendar.",
-      "subhead": "Configuramos tu perfil de Google, tu página y tu agenda para que quien te busca en Tijuana te encuentre, entienda lo que haces y reserve sin tener que llamarte tres veces. Sin rediseño de tu marca, sin anuncios y sin contratos eternos."
+      "headline": "Sus clientes ya lo recomiendan. Hagamos que los nuevos puedan agendar.",
+      "subhead": "Visibilidad real en Google Maps y en la búsqueda local, ficha clara, y un camino a citas o mensajes para negocios locales en México — clínicas, estudios, despachos y servicios. Sin anuncios y sin iguala inflada."
     },
     "problems": {
-      "title": "Lo que vemos en muchos negocios de Tijuana",
-      "note": "Cada una de esas fallas es una cita que se va con la competencia.",
+      "title": "Lo que vemos en muchos negocios locales de México",
+      "note": "Cada una de esas fallas es una cita o un mensaje que se va con la competencia.",
       "items": [
-        "Tienen cientos de reseñas buenas, pero su perfil de Google no enlaza a ninguna página, o solo a Facebook.",
-        "Piden cita, pero no hay forma de agendar en línea: todo depende de que alguien conteste el teléfono.",
-        "Tienen sitio, pero tiene fallas que nadie ve: un mapa que marca otra ciudad, botones que no llevan a ningún lado o una etiqueta que le pide a Google no mostrarlo."
+        "Tienen reseñas buenas, pero la ficha de Google Maps no enlaza a ninguna página, o solo a una red social.",
+        "Piden cita o información, pero no hay forma clara de escribir o agendar: todo depende de que alguien conteste el teléfono.",
+        "Aparecen tarde — o no aparecen — cuando alguien busca el servicio cerca.",
+        "Tienen sitio, pero no explica qué hacen ni lleva a una cita o a un mensaje."
       ]
     },
     "whatWeDo": {
       "title": "Qué hacemos",
       "items": [
-        "Tu perfil de Google completo: servicios, horarios, fotos y enlace a tu página.",
-        "Una página clara con tus servicios, precios de referencia y un solo botón para agendar.",
-        "Agenda en línea conectada a tu WhatsApp y a tu calendario, con recordatorios.",
-        "Textos que explican lo que haces en palabras de tus clientes.",
-        "Si atiendes a clientes de Estados Unidos, la página también en inglés."
+        "Ficha de Google Maps completa: servicios, horarios, fotos y enlace a su página.",
+        "Presencia clara en la búsqueda local, para que quien busca cerca lo encuentre.",
+        "Una página clara con servicios, precios de referencia y un solo camino a cita o mensaje.",
+        "Agenda o contacto en línea conectado a WhatsApp y calendario, con recordatorios.",
+        "Textos que explican el negocio en palabras de sus clientes.",
+        "Si atiende a clientes de Estados Unidos, la página también en inglés."
       ]
     },
     "notWhat": {
       "title": "Qué no hacemos",
-      "body": "No hacemos logos, diseño gráfico ni branding, y no manejamos anuncios. Trabajamos con lo que ya tienes y lo dejamos funcionando."
+      "body": "No hacemos logos, diseño gráfico ni branding, y no manejamos anuncios. Trabajamos con lo que ya tiene y lo dejamos funcionando. No es STORE OS: aquí no hay tienda en línea con carrito."
     },
     "how": {
       "title": "Cómo trabajamos",
-      "note": "Sistemas que son tuyos, no servicios que desaparecen.",
+      "note": "Sistemas que se quedan con usted, no servicios que desaparecen.",
       "items": [
         {
           "title": "Diagnóstico",
-          "body": "revisamos cómo te encuentra un cliente nuevo y te decimos qué te está costando citas. $3,900 MXN + IVA; se descuenta si contratas la implementación."
+          "body": "revisamos cómo lo encuentra un cliente nuevo y qué le está costando citas o mensajes. $3,900 MXN + IVA; se descuenta si contrata la implementación."
         },
         {
           "title": "Arreglo",
-          "body": "configuramos lo que encontramos, con un precio cerrado antes de empezar."
+          "body": "configuramos lo encontrado, con un precio cerrado antes de empezar."
         },
         {
-          "title": "Queda en tus manos",
-          "body": "todo se queda a tu nombre y te enseñamos a usarlo. Si quieres, lo revisamos cada mes."
+          "title": "Queda en sus manos",
+          "body": "todo se queda a su nombre y le enseñamos a usarlo. La revisión mensual es opcional."
         }
       ]
     },
     "who": {
       "title": "Para quién es",
       "items": [
-        "Consultorios, clínicas, veterinarias, ópticas, estéticas, estudios, despachos y talleres de Tijuana.",
-        "Negocios que ya tienen clientes contentos y quieren que los nuevos lleguen sin depender de anuncios."
+        "Clínicas, consultorios, estudios, despachos y servicios locales en México.",
+        "Negocios con local — sin tienda en línea — que ya tienen clientes y quieren que los nuevos agenden o escriban sin depender de anuncios."
       ]
     },
     "notFor": {
-      "title": "No es para ti si",
+      "title": "No es para usted si",
       "items": [
-        "Tienes una franquicia con marketing corporativo o tu agenda ya está llena por semanas."
+        "Tiene una franquicia con marketing corporativo, o la agenda ya está llena por semanas.",
+        "Tiene una tienda en línea con carrito: eso es STORE OS."
       ]
     },
     "prices": {
-      "title": "Precios (En pesos mexicanos, más IVA)",
+      "title": "Precios (pesos mexicanos, más IVA)",
+      "headers": ["Concepto", "Precio"],
+      "iva": "El IVA vigente es 16 %. El diagnóstico se descuenta al 100 % si contrata la implementación.",
       "items": [
         {
           "title": "Diagnóstico",
-          "body": "$3,900 MXN + IVA (se descuenta si contratas la implementación)"
+          "body": "$3,900 MXN + IVA"
         },
         {
           "title": "LOCAL OS (implementación completa)",
@@ -370,19 +397,23 @@
       "items": [
         {
           "q": "¿Tengo que cambiar mi logo o mi diseño?",
-          "a": "No. Trabajamos con tu imagen actual."
+          "a": "No. Trabajamos con su imagen actual."
         },
         {
           "q": "¿Me amarran a un contrato?",
-          "a": "No. El arreglo es de pago único. La revisión mensual es opcional y se cancela cuando quieras."
+          "a": "No. El arreglo es de pago único. La revisión mensual es opcional y se cancela cuando usted quiera."
         },
         {
           "q": "¿Qué necesito darles?",
-          "a": "Acceso a tu perfil de Google y a tu página, si la tienes. Todo sigue a tu nombre."
+          "a": "Acceso a su perfil de Google y a su página, si la tiene. Todo sigue a su nombre."
+        },
+        {
+          "q": "¿Cuáles son los precios?",
+          "a": "Diagnóstico: $3,900 MXN + IVA (16 %), 100 % bonificable si contrata la implementación. LOCAL OS (implementación completa): desde $14,900 MXN + IVA (16 %)."
         },
         {
           "q": "¿Cuánto tarda?",
-          "a": "El diagnóstico te lo entregamos en 3 días hábiles. El arreglo toma de 1 a 3 semanas, según lo que incluya, y te damos la fecha antes de empezar."
+          "a": "El diagnóstico se entrega en 3 días hábiles. El arreglo toma de 1 a 3 semanas, según lo que incluya, y le damos la fecha antes de empezar."
         }
       ]
     },
@@ -871,12 +902,12 @@
     "hubDescription": "Sistemas operativos instalables — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS y LEARN OS. Elija el cuello de botella. Una página, un sistema.",
     "gtmTitle": "RutinHQ — GTM OS — prospección en frío que se queda con usted",
     "gtmDescription": "Prospección en frío que se queda con usted. Un sistema de prospección B2B en frío instalado en su equipo.",
-    "storeTitle": "RutinHQ — STORE OS — la tienda convierte antes de los anuncios",
-    "storeDescription": "Haga que la tienda convierta antes de comprar anuncios. Auditoría y configuración replicable del panel de Shopify.",
+    "storeTitle": "RutinHQ — STORE OS — la tienda convierte, se encuentra y recupera ventas",
+    "storeDescription": "Haga que la tienda convierta, se encuentre y recupere ventas. Conversión, catálogo, velocidad y visibilidad en Google y buscadores de IA para Shopify en México.",
     "nexusTitle": "RutinHQ — NEXUS OS — marketing agéntico en papel primero",
     "nexusDescription": "Marketing agéntico — primero en papel, anuncios solo con aprobación explícita. Estrategia → Social → Ads.",
-    "localTitle": "Más citas para tu negocio en Tijuana · RutinHQ",
-    "localDescription": "Configuramos tu perfil de Google, tu página y tu agenda en línea para que quien te busca te encuentre y reserve. Sin rediseño de tu marca y sin anuncios. Tijuana.",
+    "localTitle": "RutinHQ — LOCAL OS — visibilidad local y citas en México",
+    "localDescription": "Visibilidad real en Google Maps y en la búsqueda local, ficha clara, y un camino a citas o mensajes para negocios locales en México. Sin anuncios y sin iguala inflada.",
     "businessTitle": "RutinHQ — BUSINESS OS — valide su idea con datos",
     "businessDescription": "Antes de invertir, sepa con datos si su idea tiene futuro. Análisis, fuentes y un plan de negocios a la medida. Nace de LEARN OS.",
     "learnTitle": "RutinHQ — LEARN OS — aprenda IA para operar su negocio",

@@ -91,7 +91,21 @@ addDoc(
     'LOCAL OS',
     localesEs.cards?.local?.name,
     localesEs.cards?.local?.thesis,
-    'Spanish landing for local businesses in Tijuana: Google profile, page, and online booking so new clients can find you and book. No brand redesign and no ads. English pair: https://www.rutinhq.com/local-os',
+    'Spanish alias for LOCAL OS. Official pair: https://www.rutinhq.com/es/local-os ↔ https://www.rutinhq.com/local-os. Google Maps, local search, and a path to appointments or messages for local businesses in Mexico. No ads.',
+  ]
+    .filter(Boolean)
+    .join('\n'),
+  'locale',
+)
+addDoc(
+  'locale-local-os-es',
+  'https://www.rutinhq.com/es/local-os',
+  'LOCAL OS (site copy ES official)',
+  [
+    'LOCAL OS',
+    localesEs.local?.hero?.headline,
+    localesEs.local?.hero?.subhead,
+    'Official Spanish landing. English pair: https://www.rutinhq.com/local-os. Alias: https://www.rutinhq.com/negocios-locales.',
   ]
     .filter(Boolean)
     .join('\n'),

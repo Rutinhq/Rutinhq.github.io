@@ -35,6 +35,8 @@ const requiredPaths = [
   '/business-os',
   '/learn-os',
   '/es',
+  '/es/store-os',
+  '/es/local-os',
   '/es/business-os',
   '/es/learn-os',
 ]

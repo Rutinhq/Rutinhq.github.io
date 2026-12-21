@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://www.rutinhq.com/store-os</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.rutinhq.com/store-os" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.rutinhq.com/es/store-os" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rutinhq.com/store-os" />
@@ -45,7 +45,7 @@
   </url>
   <url>
     <loc>https://www.rutinhq.com/es/store-os</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.rutinhq.com/store-os" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.rutinhq.com/es/store-os" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rutinhq.com/store-os" />
@@ -59,16 +59,23 @@
   </url>
   <url>
     <loc>https://www.rutinhq.com/negocios-locales</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.rutinhq.com/local-os" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.rutinhq.com/negocios-locales" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rutinhq.com/local-os" />
   </url>
   <url>
     <loc>https://www.rutinhq.com/local-os</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.rutinhq.com/local-os" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://www.rutinhq.com/negocios-locales" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.rutinhq.com/es/local-os" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rutinhq.com/local-os" />
+  </url>
+  <url>
+    <loc>https://www.rutinhq.com/es/local-os</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.rutinhq.com/local-os" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.rutinhq.com/es/local-os" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rutinhq.com/local-os" />
   </url>
   <url>

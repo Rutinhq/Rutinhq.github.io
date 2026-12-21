@@ -1,48 +1,38 @@
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router-dom'
+import { Ctas } from '@/components/Ctas'
 import { EmailLink } from '@/components/EmailLink'
 import { FaqSection } from '@/components/Faq'
-import { BulletList, MonoTitle, Section } from '@/components/Section'
-import { OG_IMAGE, Seo, skuJsonLd } from '@/components/Seo'
-import { buttonVariants } from '@/components/ui/button'
+import { BulletList, MonoTitle, Section, SimpleTable } from '@/components/Section'
+import { hreflangPair, OG_IMAGE, Seo, skuJsonLd } from '@/components/Seo'
 import { useObjectList } from '@/lib/i18n/lists'
-import { LOCAL_OS_PATHS } from '@/lib/i18n/paths'
+import {
+  LOCAL_OS_LEGACY_ES_PATH,
+  LOCAL_OS_PATHS,
+  normalizePathname,
+} from '@/lib/i18n/paths'
 import { usePageLocale } from '@/lib/i18n/usePageLocale'
-import { CALENDLY_URL, EMAIL, MAILTO_EMAIL } from '@/lib/links'
-import { cn } from '@/lib/utils'
+import { EMAIL, MAILTO_EMAIL, talkMailtoForPath } from '@/lib/links'
 
-function LocalCtas({ className }: { className?: string }) {
-  const { t } = useTranslation()
-  return (
-    <div className={cn('flex flex-wrap items-center gap-3', className)}>
-      <a
-        href={CALENDLY_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={buttonVariants({ size: 'lg' })}
-      >
-        {t('local.ctaPrimary')}
-      </a>
-      <EmailLink
-        href={MAILTO_EMAIL}
-        className={buttonVariants({ size: 'lg', variant: 'outline' })}
-      >
-        {t('local.ctaEmail')}
-      </EmailLink>
-    </div>
-  )
-}
+type PriceRow = { title: string; body: string }
 
 export default function NegociosLocalesPage() {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
   const { locale, alternatesFor } = usePageLocale()
-  const path = LOCAL_OS_PATHS[locale]
+  const path = normalizePathname(pathname)
   const problems = useObjectList<string>('local.problems.items')
   const whatWeDo = useObjectList<string>('local.whatWeDo.items')
   const who = useObjectList<string>('local.who.items')
   const notFor = useObjectList<string>('local.notFor.items')
   const how = useObjectList<{ title: string; body: string }>('local.how.items')
-  const prices = useObjectList<{ title: string; body: string }>('local.prices.items')
+  const prices = useObjectList<PriceRow>('local.prices.items')
+  const priceHeaders = useObjectList<string>('local.prices.headers')
   const faq = useObjectList<{ q: string; a: string }>('local.faq.items')
+  const alternates =
+    path === LOCAL_OS_LEGACY_ES_PATH
+      ? hreflangPair(LOCAL_OS_PATHS.en, LOCAL_OS_LEGACY_ES_PATH)
+      : alternatesFor('/local-os')
 
   return (
     <>
@@ -52,7 +42,7 @@ export default function NegociosLocalesPage() {
         path={path}
         locale={locale}
         htmlLang={locale === 'es' ? 'es-MX' : 'en'}
-        alternates={alternatesFor('/local-os')}
+        alternates={alternates}
         image={OG_IMAGE.hub}
         jsonLd={skuJsonLd(
           path,
@@ -76,7 +66,7 @@ export default function NegociosLocalesPage() {
         <p className="mt-6 max-w-2xl text-[17px] text-muted-foreground md:text-[18px]">
           {t('local.hero.subhead')}
         </p>
-        <LocalCtas className="mt-10" />
+        <Ctas className="mt-10" mailtoHref={talkMailtoForPath(path)} />
       </Section>
 
       <Section>
@@ -136,16 +126,13 @@ export default function NegociosLocalesPage() {
 
       <Section>
         <MonoTitle>{t('local.prices.title')}</MonoTitle>
-        <ul className="mt-6 max-w-2xl space-y-5">
-          {prices.map((item) => (
-            <li key={item.title} className="text-[16px]">
-              <p className="font-heading font-extrabold tracking-[-0.02em] text-foreground">
-                {item.title}
-              </p>
-              <p className="mt-1 text-muted-foreground">{item.body}</p>
-            </li>
-          ))}
-        </ul>
+        <SimpleTable
+          headers={priceHeaders}
+          rows={prices.map((item) => [item.title, item.body])}
+        />
+        <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
+          {t('local.prices.iva')}
+        </p>
       </Section>
 
       <FaqSection title={t('local.faq.title')} items={faq} />
@@ -163,7 +150,7 @@ export default function NegociosLocalesPage() {
             {EMAIL}
           </EmailLink>
         </p>
-        <LocalCtas className="mt-8" />
+        <Ctas className="mt-8" mailtoHref={talkMailtoForPath(path)} />
       </Section>
     </>
   )

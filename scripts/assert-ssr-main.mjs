@@ -21,7 +21,7 @@ const shells = [
   },
   {
     file: 'dist/prerender/store-os.html',
-    h1: 'Make the store convert before you buy ads.',
+    h1: 'Make the store convert, get found, and recover sales.',
   },
   {
     file: 'dist/prerender/nexus-os.html',
@@ -37,7 +37,7 @@ const shells = [
   },
   {
     file: 'dist/prerender/es-store-os.html',
-    h1: 'Haga que la tienda convierta antes de comprar anuncios.',
+    h1: 'Haga que la tienda convierta, se encuentre y recupere ventas.',
   },
   {
     file: 'dist/prerender/es-nexus-os.html',
@@ -45,7 +45,11 @@ const shells = [
   },
   {
     file: 'dist/prerender/negocios-locales.html',
-    h1: 'Tus clientes ya te recomiendan. Hagamos que los nuevos puedan agendar.',
+    h1: 'Sus clientes ya lo recomiendan. Hagamos que los nuevos puedan agendar.',
+  },
+  {
+    file: 'dist/prerender/es-local-os.html',
+    h1: 'Sus clientes ya lo recomiendan. Hagamos que los nuevos puedan agendar.',
   },
   {
     file: 'dist/prerender/local-os.html',

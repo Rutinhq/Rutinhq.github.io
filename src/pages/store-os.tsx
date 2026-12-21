@@ -2,12 +2,14 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Ctas } from '@/components/Ctas'
 import { FaqSection } from '@/components/Faq'
-import { BulletList, MonoTitle, Section } from '@/components/Section'
+import { BulletList, MonoTitle, Section, SimpleTable } from '@/components/Section'
 import { OG_IMAGE, Seo, skuJsonLd } from '@/components/Seo'
 import { ARTICLE02, ARTICLE02_ES } from '@/lib/blog'
 import { useObjectList } from '@/lib/i18n/lists'
 import { usePageLocale } from '@/lib/i18n/usePageLocale'
 import { DOCS_STORE_URL, talkMailtoForPath } from '@/lib/links'
+
+type PriceRow = { title: string; body: string }
 
 export default function StoreOsPage() {
   const { t } = useTranslation()
@@ -18,6 +20,8 @@ export default function StoreOsPage() {
   const how = useObjectList<string>('store.how.items')
   const outcomes = useObjectList<string>('store.outcomes.items')
   const notWhat = useObjectList<string>('store.notWhat.items')
+  const prices = useObjectList<PriceRow>('store.prices.items')
+  const priceHeaders = useObjectList<string>('store.prices.headers')
   const faq = useObjectList<{ q: string; a: string }>('store.faq.items')
 
   return (
@@ -75,6 +79,17 @@ export default function StoreOsPage() {
       <Section>
         <MonoTitle>{t('store.outcomes.title')}</MonoTitle>
         <BulletList items={outcomes} />
+      </Section>
+
+      <Section>
+        <MonoTitle>{t('store.prices.title')}</MonoTitle>
+        <SimpleTable
+          headers={priceHeaders}
+          rows={prices.map((item) => [item.title, item.body])}
+        />
+        <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
+          {t('store.prices.iva')}
+        </p>
       </Section>
 
       <Section>

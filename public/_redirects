@@ -70,8 +70,8 @@
 /ai-check/ /prerender/ai-check 200
 /es/diagnostico-ia /prerender/es-diagnostico-ia 200
 /es/diagnostico-ia/ /prerender/es-diagnostico-ia 200
-/es/local-os /negocios-locales 301
-/es/local-os/ /negocios-locales 301
+/es/local-os /prerender/es-local-os 200
+/es/local-os/ /prerender/es-local-os 200
 /es/blog /prerender/es-blog 200
 /es/blog/ /prerender/es-blog 200
 /es/blog/outbound-frio-con-icp-sin-sdr-rentado /prerender/es-blog-outbound-frio-con-icp-sin-sdr-rentado 200
