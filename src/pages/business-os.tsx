@@ -2,11 +2,15 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Ctas } from '@/components/Ctas'
 import { FaqSection } from '@/components/Faq'
-import { BulletList, MonoTitle, Section } from '@/components/Section'
+import { BulletList, MonoTitle, Section, SimpleTable } from '@/components/Section'
 import { OG_IMAGE, Seo, skuJsonLd } from '@/components/Seo'
 import { useObjectList } from '@/lib/i18n/lists'
 import { usePageLocale } from '@/lib/i18n/usePageLocale'
 import { talkMailtoForPath } from '@/lib/links'
+
+type ScorecardRow = { name: string; weight: string; body: string }
+type DecisionItem = { label: string; body: string }
+type PriceItem = { title: string; price: string; body: string }
 
 export default function BusinessOsPage() {
   const { t } = useTranslation()
@@ -15,6 +19,9 @@ export default function BusinessOsPage() {
   const who = useObjectList<string>('business.who.items')
   const notFor = useObjectList<string>('business.notFor.items')
   const how = useObjectList<string>('business.how.items')
+  const criteria = useObjectList<ScorecardRow>('business.scorecard.criteria')
+  const decision = useObjectList<DecisionItem>('business.scorecard.decision')
+  const prices = useObjectList<PriceItem>('business.prices.items')
   const outcomes = useObjectList<string>('business.outcomes.items')
   const notWhat = useObjectList<string>('business.notWhat.items')
   const faq = useObjectList<{ q: string; a: string }>('business.faq.items')
@@ -69,6 +76,56 @@ export default function BusinessOsPage() {
       <Section>
         <MonoTitle>{t('business.how.title')}</MonoTitle>
         <BulletList items={how} />
+      </Section>
+
+      <Section>
+        <MonoTitle>{t('business.scorecard.title')}</MonoTitle>
+        <p className="mt-4 max-w-2xl text-[16px] text-muted-foreground">
+          {t('business.scorecard.note')}
+        </p>
+        <SimpleTable
+          headers={[
+            t('business.scorecard.colCriterion'),
+            t('business.scorecard.colWeight'),
+            t('business.scorecard.colEvaluates'),
+          ]}
+          rows={criteria.map((row) => [row.name, row.weight, row.body])}
+        />
+      </Section>
+
+      <Section>
+        <MonoTitle>{t('business.scorecard.decisionTitle')}</MonoTitle>
+        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {decision.map((item) => (
+            <article key={item.label} className="flex flex-col border-t border-border pt-6">
+              <p className="font-mono text-[11px] tracking-[0.12em] text-primary">
+                {item.label}
+              </p>
+              <p className="mt-3 text-[16px] text-muted-foreground">{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <Section>
+        <MonoTitle>{t('business.prices.title')}</MonoTitle>
+        <p className="mt-4 max-w-2xl text-[16px] text-muted-foreground">
+          {t('business.prices.note')}
+        </p>
+        <ul className="mt-6 max-w-2xl space-y-6">
+          {prices.map((item) => (
+            <li key={item.title} className="text-[16px]">
+              <p className="font-heading font-extrabold tracking-[-0.02em] text-foreground">
+                {item.title}
+              </p>
+              <p className="mt-1 font-mono text-[13px] tracking-[0.04em] text-primary">
+                {item.price}
+              </p>
+              <p className="mt-1 text-muted-foreground">{item.body}</p>
+            </li>
+          ))}
+        </ul>
+        <Ctas className="mt-10" mailtoHref={talkMailtoForPath(path)} />
       </Section>
 
       <Section>
