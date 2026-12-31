@@ -85,6 +85,11 @@ function maskCopy(html) {
     .replace(/https?:\/\/[^\s"'<>]+/gi, ' ')
     .replace(/\b(?:href|src|to|class|id)=["'][^"']*["']/gi, ' ')
     .replace(/\/(?:es\/)?blog\/[a-z0-9-]+/gi, ' ')
+    // schema.org keys stay English (`founder`); they are not visible ES copy.
+    .replace(
+      /<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi,
+      ' ',
+    )
 }
 
 /** Visible leftover English on the /es/blog index only — not URL slugs. */

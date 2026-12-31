@@ -73,6 +73,13 @@ const OFFER_CATALOG_NAMES = [
   'LEARN OS',
 ]
 
+const FOUNDER_NAME = 'Rafael Mejia Flores'
+const FOUNDER_SAME_AS = [
+  'https://contra.com/rutin_hq_b5btvofp/about',
+  'https://www.superme.ai/rmejia',
+  'https://mx.linkedin.com/in/rmejia-mx',
+]
+
 function jsonLdTypes(node) {
   const type = node?.['@type']
   if (Array.isArray(type)) return type
@@ -96,8 +103,8 @@ function organizationNode(locale = 'en') {
     },
     image: OG_IMAGE.hub,
     description: es
-      ? 'RutinHQ es un estudio de sistemas B2B. Instalamos GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS y LEARN OS — sistemas operativos que los equipos poseen, no iguala mensual que desaparece.'
-      : 'RutinHQ is a B2B systems studio. We install GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, and LEARN OS — operating systems teams own, not retainers that vanish.',
+      ? 'RutinHQ diseña sistemas de IA, automatización y e-commerce para negocios en México, desde Tijuana. Fundador: Rafael Mejia Flores. Instalamos GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS y LEARN OS — sistemas operativos que los equipos poseen, no iguala mensual que desaparece.'
+      : 'RutinHQ builds AI systems, automation, and e-commerce for businesses in Mexico, from Tijuana. Founder: Rafael Mejia Flores. We install GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, and LEARN OS — operating systems teams own, not retainers that vanish.',
     knowsAbout: [
       'GTM OS',
       'STORE OS',
@@ -107,7 +114,15 @@ function organizationNode(locale = 'en') {
       'LEARN OS',
       es ? 'prospección en frío B2B' : 'B2B outbound',
     ],
-    sameAs: [LINKEDIN_URL],
+    sameAs: [LINKEDIN_URL, ...FOUNDER_SAME_AS],
+    founder: {
+      '@type': 'Person',
+      '@id': `${SITE}/#founder`,
+      name: FOUNDER_NAME,
+      jobTitle: es ? 'Fundador' : 'Founder',
+      worksFor: { '@id': `${SITE}/#organization` },
+      sameAs: [...FOUNDER_SAME_AS],
+    },
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Tijuana',
@@ -115,6 +130,7 @@ function organizationNode(locale = 'en') {
       addressCountry: 'MX',
     },
     areaServed: [
+      { '@type': 'Country', name: 'Mexico' },
       ...AREA_SERVED_CITIES.map((name) => ({ '@type': 'City', name })),
       { '@type': 'Country', name: 'MX' },
       { '@type': 'Country', name: 'US' },
@@ -1258,7 +1274,7 @@ const HUB_JSON_LD = {
       url: `${SITE}/`,
       name: 'RutinHQ',
       description:
-        'RutinHQ installs B2B operating systems — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, and LEARN OS — that founding teams own.',
+        'RutinHQ builds AI systems, automation and e-commerce for businesses in Mexico. Tijuana. Founder: Rafael Mejia Flores.',
       inLanguage: ['en', 'es'],
       publisher: { '@id': `${SITE}/#organization` },
     },
@@ -1267,7 +1283,7 @@ const HUB_JSON_LD = {
       '@type': 'WebPage',
       '@id': `${SITE}/#webpage`,
       url: `${SITE}/`,
-      name: 'RutinHQ — systems you own',
+      name: enLocale.seo.hubTitle,
       isPartOf: { '@id': `${SITE}/#website` },
       about: { '@id': `${SITE}/#organization` },
     },
@@ -1298,7 +1314,7 @@ if (esHub) {
             return {
               ...node,
               description:
-                'RutinHQ instala sistemas operativos B2B — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS y LEARN OS — que los equipos fundadores poseen.',
+                'RutinHQ: sistemas de IA, automatización y e-commerce para negocios en México. Tijuana. Fundador: Rafael Mejia Flores.',
             }
           }
           return node
@@ -1329,10 +1345,6 @@ function stripHomepageSeo(html) {
     .replace(/<meta\s+name="twitter:[^"]+"[\s\S]*?\/?>/gi, '')
     .replace(/<meta\b[^>]*\bname=["']robots["'][^>]*>/gi, '')
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/gi, '')
-}
-
-function helmetHasRobots(head) {
-  return /<meta\b[^>]*\bname=["']robots["'][^>]*>/i.test(head || '')
 }
 
 function stripHelmetAlternates(head) {
@@ -1413,8 +1425,25 @@ function mergeJsonLd(routeLd, extraBlocks) {
   }
 }
 
+function helmetHasRobots(head) {
+  return /<meta\b[^>]*\bname=["']robots["'][^>]*>/i.test(head || '')
+}
+
+function stripHelmetCrawlDuplicates(head) {
+  return (head || '')
+    .replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi, '')
+    .replace(/<meta\b[^>]*\bname=["']description["'][^>]*>/gi, '')
+    .replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>/gi, '')
+    .replace(/<meta\b[^>]*\bproperty=["']og:[^"']+["'][^>]*>/gi, '')
+    .replace(/<meta\b[^>]*\bname=["']twitter:[^"']+["'][^>]*>/gi, '')
+}
+
 function helmetHeadWithoutJsonLd(head) {
-  return stripHelmetAlternates(stripJsonLdScripts(head))
+  // Helmet still emits title/canonical/description for the client.
+  // seoHead writes the crawl copy, so the prerender shell must keep one of each.
+  return stripHelmetCrawlDuplicates(
+    stripHelmetAlternates(stripJsonLdScripts(head)),
+  )
 }
 
 function seoHead(route, { omitRobots = false } = {}) {
