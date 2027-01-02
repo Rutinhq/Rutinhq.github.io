@@ -4,6 +4,12 @@ const SITE = 'https://www.rutinhq.com'
 const EMAIL = 'strategy@rutinhq.com'
 const CALENDLY_URL = 'https://calendly.com/rutinhq/30min'
 const LINKEDIN_URL = 'https://www.linkedin.com/company/rutinhq'
+const FOUNDER_NAME = 'Rafael Mejia Flores'
+const FOUNDER_SAME_AS = [
+  'https://contra.com/rutin_hq_b5btvofp/about',
+  'https://www.superme.ai/rmejia',
+  'https://mx.linkedin.com/in/rmejia-mx',
+]
 const LOGO_PNG = `${SITE}/apple-touch-icon.png`
 const OG_HUB = `${SITE}/og/og-hub.png`
 
@@ -54,6 +60,7 @@ const SCHEMA_ORG_TYPES = new Set([
   'OfferCatalog',
   'OpeningHoursSpecification',
   'Organization',
+  'Person',
   'PostalAddress',
   'ProfessionalService',
   'Question',
@@ -202,6 +209,22 @@ function assertEntity(file, entity) {
   if (!Array.isArray(entity.sameAs) || !entity.sameAs.includes(LINKEDIN_URL)) {
     fail(`${file} entity sameAs must include ${LINKEDIN_URL}.`)
   }
+  for (const url of FOUNDER_SAME_AS) {
+    if (!entity.sameAs.includes(url)) {
+      fail(`${file} entity sameAs must include ${url}.`)
+    }
+  }
+  const founder = entity.founder
+  if (
+    founder?.['@type'] !== 'Person' ||
+    founder.name !== FOUNDER_NAME ||
+    !Array.isArray(founder.sameAs) ||
+    FOUNDER_SAME_AS.some((url) => !founder.sameAs.includes(url))
+  ) {
+    fail(
+      `${file} founder must be Person ${FOUNDER_NAME} with Contra, SuperMe, and LinkedIn sameAs.`,
+    )
+  }
   const address = entity.address
   if (
     address?.['@type'] !== 'PostalAddress' ||
@@ -223,8 +246,12 @@ function assertEntity(file, entity) {
   if (cities.join('|') !== AREA_SERVED_CITIES.join('|')) {
     fail(`${file} areaServed City list must match the GBP service-area set.`)
   }
-  if (!countries.includes('MX') || !countries.includes('US')) {
-    fail(`${file} areaServed must include Country MX and US.`)
+  if (
+    !countries.includes('Mexico') ||
+    !countries.includes('MX') ||
+    !countries.includes('US')
+  ) {
+    fail(`${file} areaServed must include Country Mexico, MX, and US.`)
   }
   const hours = entity.openingHoursSpecification
   const days = hours?.dayOfWeek || []
@@ -330,7 +357,12 @@ for (const hub of hubs) {
   const html = fs.readFileSync(hub.file, 'utf8')
   const [data] = parseJsonLdBlocks(html, hub.file)
   assertStructural(hub.file, data)
-  const entity = findEntity(graphNodes(data), hub.file)
+  const nodes = graphNodes(data)
+  const websites = nodes.filter((node) => jsonLdTypes(node).includes('WebSite'))
+  if (websites.length !== 1 || websites[0].name !== 'RutinHQ') {
+    fail(`${hub.file} must emit one WebSite named RutinHQ.`)
+  }
+  const entity = findEntity(nodes, hub.file)
   assertEntity(hub.file, entity)
   assertFooter(hub.file, html)
 }

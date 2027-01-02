@@ -15,6 +15,28 @@ function robotsContents(html) {
   )
 }
 
+function crawlTagCount(html, pattern) {
+  return [...html.matchAll(pattern)].length
+}
+
+function assertSingleCrawlTags(file, html) {
+  const titles = crawlTagCount(html, /<title\b[^>]*>/gi)
+  const descriptions = crawlTagCount(
+    html,
+    /<meta\b[^>]*\bname=["']description["'][^>]*>/gi,
+  )
+  const canonicals = crawlTagCount(
+    html,
+    /<link\b[^>]*\brel=["']canonical["'][^>]*>/gi,
+  )
+  if (titles !== 1 || descriptions !== 1 || canonicals !== 1) {
+    console.error(
+      `${file} must emit one title, description, and canonical (got title=${titles} description=${descriptions} canonical=${canonicals}).`,
+    )
+    process.exit(1)
+  }
+}
+
 function assertBlogPublishRobots(file) {
   if (!fs.existsSync(file)) {
     console.error(`${file} missing — blog publish shell must prerender.`)
@@ -1283,7 +1305,9 @@ if (
   process.exit(1)
 }
 
-const homepageTitle = 'RutinHQ — systems you own'
+const homepageTitle = 'RutinHQ Tijuana: AI, automation and e-commerce'
+const homepageDescription =
+  'RutinHQ builds AI systems, automation and e-commerce for businesses in Mexico. Based in Tijuana. Founder: Rafael Mejia.'
 const blogShell = 'dist/prerender/blog.html'
 const articleShell =
   'dist/prerender/blog-icp-gated-cold-outbound-without-rented-sdr.html'
@@ -1419,9 +1443,9 @@ const esMarketing = [
   {
     file: 'dist/prerender/es.html',
     path: '/es',
-    title: 'RutinHQ — sistemas que usted posee',
+    title: 'RutinHQ Tijuana: IA, automatización y e-commerce',
     description:
-      'Sistemas operativos instalables — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS y LEARN OS. Elija el cuello de botella. Una página, un sistema.',
+      'RutinHQ: sistemas de IA, automatización y e-commerce para negocios en México. Tijuana. Fundador: Rafael Mejia.',
   },
   {
     file: 'dist/prerender/es-gtm-os.html',
@@ -1816,7 +1840,7 @@ const skuShells = [
   },
   {
     file: 'dist/prerender/es.html',
-    title: 'RutinHQ — sistemas que usted posee',
+    title: 'RutinHQ Tijuana: IA, automatización y e-commerce',
     canonical: 'https://www.rutinhq.com/es',
   },
   {
@@ -2303,14 +2327,13 @@ if (!homepage.includes('rel="canonical" href="https://www.rutinhq.com/"')) {
   console.error('dist/index.html must canonical the hub.')
   process.exit(1)
 }
-if (!homepage.includes('name="twitter:title" content="RutinHQ — systems you own"')) {
+assertSingleCrawlTags('dist/index.html', homepage)
+if (!homepage.includes(`name="twitter:title" content="${homepageTitle}"`)) {
   console.error('dist/index.html must emit twitter:title matching the hub title.')
   process.exit(1)
 }
 if (
-  !homepage.includes(
-    'name="twitter:description" content="Installable operating systems — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, and LEARN OS. Pick the bottleneck. One page, one system."',
-  )
+  !homepage.includes(`name="twitter:description" content="${homepageDescription}"`)
 ) {
   console.error('dist/index.html must emit twitter:description matching the hub description.')
   process.exit(1)
@@ -2503,7 +2526,7 @@ assertGoogleFaviconLinks('dist/index.html')
 assertGoogleFaviconLinks('index.html')
 
 const hubShell = fs.readFileSync('index.html', 'utf8')
-if (!hubShell.includes('name="twitter:title" content="RutinHQ — systems you own"')) {
+if (!hubShell.includes(`name="twitter:title" content="${homepageTitle}"`)) {
   console.error('index.html must ship twitter:title on the EN hub shell.')
   process.exit(1)
 }
@@ -3879,6 +3902,18 @@ if (!esStoreHtml.includes('No incluye anuncios ni creatividades')) {
 if (/5\)\s*Ads\b/i.test(esStoreHtml) || /Ads \/ creatives/i.test(esStoreHtml)) {
   console.error('es-store-os must not keep source how-step 5 (ads/creatives) as a deliverable.')
   process.exit(1)
+}
+
+for (const file of [
+  'dist/index.html',
+  'dist/404.html',
+  ...fs
+    .readdirSync('dist/prerender')
+    .filter((name) => name.endsWith('.html'))
+    .map((name) => `dist/prerender/${name}`),
+]) {
+  if (!fs.existsSync(file)) continue
+  assertSingleCrawlTags(file, fs.readFileSync(file, 'utf8'))
 }
 
 console.log(

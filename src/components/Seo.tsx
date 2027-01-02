@@ -53,6 +53,13 @@ const OFFER_CATALOG_NAMES = [
   'LEARN OS',
 ] as const
 
+const FOUNDER_NAME = 'Rafael Mejia Flores'
+const FOUNDER_SAME_AS = [
+  'https://contra.com/rutin_hq_b5btvofp/about',
+  'https://www.superme.ai/rmejia',
+  'https://mx.linkedin.com/in/rmejia-mx',
+] as const
+
 export function organizationNode(locale: 'en' | 'es' = 'en') {
   const es = locale === 'es'
   return {
@@ -70,8 +77,8 @@ export function organizationNode(locale: 'en' | 'es' = 'en') {
     },
     image: OG_IMAGE.hub,
     description: es
-      ? 'RutinHQ es un estudio de sistemas B2B. Instalamos GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS y LEARN OS — sistemas operativos que los equipos poseen, no iguala mensual que desaparece.'
-      : 'RutinHQ is a B2B systems studio. We install GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, and LEARN OS — operating systems teams own, not retainers that vanish.',
+      ? 'RutinHQ diseña sistemas de IA, automatización y e-commerce para negocios en México, desde Tijuana. Fundador: Rafael Mejia Flores. Instalamos GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS y LEARN OS — sistemas operativos que los equipos poseen, no iguala mensual que desaparece.'
+      : 'RutinHQ builds AI systems, automation, and e-commerce for businesses in Mexico, from Tijuana. Founder: Rafael Mejia Flores. We install GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, and LEARN OS — operating systems teams own, not retainers that vanish.',
     knowsAbout: [
       'GTM OS',
       'STORE OS',
@@ -81,7 +88,15 @@ export function organizationNode(locale: 'en' | 'es' = 'en') {
       'LEARN OS',
       es ? 'prospección en frío B2B' : 'B2B outbound',
     ],
-    sameAs: [LINKEDIN_URL],
+    sameAs: [LINKEDIN_URL, ...FOUNDER_SAME_AS],
+    founder: {
+      '@type': 'Person',
+      '@id': `${SITE}/#founder`,
+      name: FOUNDER_NAME,
+      jobTitle: es ? 'Fundador' : 'Founder',
+      worksFor: { '@id': `${SITE}/#organization` },
+      sameAs: [...FOUNDER_SAME_AS],
+    },
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Tijuana',
@@ -89,6 +104,7 @@ export function organizationNode(locale: 'en' | 'es' = 'en') {
       addressCountry: 'MX',
     },
     areaServed: [
+      { '@type': 'Country', name: 'Mexico' },
       ...AREA_SERVED_CITIES.map((name) => ({ '@type': 'City', name })),
       { '@type': 'Country', name: 'MX' },
       { '@type': 'Country', name: 'US' },
@@ -265,7 +281,7 @@ export function faqPageNode(path: string, faq: readonly FaqItem[]) {
 
 export function hubJsonLd(
   path = '/',
-  name = 'RutinHQ — systems you own',
+  name = 'RutinHQ Tijuana: AI, automation and e-commerce',
   faq: readonly FaqItem[] = [],
   locale: 'en' | 'es' = 'en',
 ) {
@@ -278,8 +294,8 @@ export function hubJsonLd(
       name: 'RutinHQ',
       description:
         locale === 'es'
-          ? 'RutinHQ instala sistemas operativos B2B — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS y LEARN OS — que los equipos fundadores poseen.'
-          : 'RutinHQ installs B2B operating systems — GTM OS, STORE OS, NEXUS OS, LOCAL OS, BUSINESS OS, and LEARN OS — that founding teams own.',
+          ? 'RutinHQ: sistemas de IA, automatización y e-commerce para negocios en México. Tijuana. Fundador: Rafael Mejia Flores.'
+          : 'RutinHQ builds AI systems, automation and e-commerce for businesses in Mexico. Tijuana. Founder: Rafael Mejia Flores.',
       inLanguage: ['en', 'es'],
       publisher: { '@id': `${SITE}/#organization` },
     },
